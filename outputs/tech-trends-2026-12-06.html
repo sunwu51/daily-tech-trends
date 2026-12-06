@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Morning Brief</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fa;--paper:#fff;--ink:#182638;--muted:#485c70;--accent:#075e80;--line:#dce5ed}
+@media(prefers-color-scheme:dark){:root{--bg:#101722;--paper:#182331;--ink:#ecf2f8;--muted:#b0bfd0;--accent:#81d5f2;--line:#35465a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:2.5rem 1.1rem}h1,h2,h3{line-height:1.35}h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0}h2{margin:1.5em 0 .65em}h3{margin:.25em 0 .65em;font-size:1.22rem}a{color:var(--accent);overflow-wrap:anywhere}article,.overview{background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:1rem clamp(1rem,3vw,1.6rem);margin:0 0 1rem}p{margin:.55em 0}nav{margin:1em 0}.meta,footer{color:var(--muted);font-size:.87rem}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header>
+<p class="meta">TECH MORNING BRIEF · <time datetime="2026-12-06">2026-12-06</time></p>
+<h1>科技趋势晨报</h1>
+<p>主观察窗口：北京时间 2026 年 12 月 5 日 07:00 至 12 月 6 日 07:00，共 24 小时。这是编辑聚焦窗口；窗口外的近期技术公告及生成时榜单另作标注。</p>
+<nav aria-label="本期导航"><a href="#main">今日重点</a> · <a href="#watch">值得继续观察</a> · <a href="../index.html">历史归档</a></nav>
+</header>
+<section class="overview" aria-labelledby="overview-heading">
+<h2 id="overview-heading">中文编辑概览</h2>
+<p>今天几条技术线索都在解决同一个工程问题：怎样减少每次请求要重新做的工作。Meta 在广告排序前筛选相关旧记录，oMLX 复用已算过的提示词前缀，FASTJSON 2 允许直接取出经常使用的字段。这三种做法分别省下排序输入、推理计算和对象构建，适用条件各不相同。</p>
+<p>本期收录 10 项，含 5 个日榜项目和 2 个观察对象。经核验的入选材料均为补充信号：三则原始公告略早于窗口，其余来自生成时的 GitHub Trending Daily 或截止后提交到 Hacker News 的讨论。榜单涵盖全语言和中文语种视图各前 10，经仓库去重后筛选；它不代表截止时的历史排名或项目新发布。</p>
+</section>
+<section id="main" aria-labelledby="main-heading">
+<h2 id="main-heading">今日重点 · 8 项</h2>
+<article data-type="official">
+<p class="meta">01 · AWS 公告 · 近期补充：北京时间 12 月 5 日 06:55</p>
+<h3>Megaport 接入 AWS Interconnect：把末段专线交给托管服务</h3>
+<p><strong>事件简介：</strong>AWS 宣布 Megaport 的 Interconnect－last mile 接入从预览转为正式可用。需要把自有机房、分支机构或托管设施连到 AWS 的团队，可以通过 Megaport 网络申请私有连接，由服务处理原本需要单独订购的交叉连接与路由器配置。</p>
+<p><strong>技术机制：</strong>每条连接默认在两个物理位置部署四条冗余链路，AWS 与合作方边缘设备之间默认用 MACsec 加密链路。带宽可在控制台按需调整，范围为 1 到 100 Gbps。</p>
+<p><strong>实际影响：</strong>例如迁移期间流量上涨时，网络团队可以先评估在控制台扩容，少做一轮物理端口协调。公告所列接入都市区是圣何塞和北弗吉尼亚；99.99% 可用性承诺的边界到 Direct Connect 端口，不能据此推算整条应用路径的可用性。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/">AWS 公告与接入范围</a></p>
+</article>
+<article data-type="official">
+<p class="meta">02 · AWS 公告 · 近期补充：北京时间 12 月 5 日 05:43</p>
+<h3>GLM 5.4 进入 Bedrock：同一组层运行两遍</h3>
+<p><strong>事件简介：</strong>AWS 宣布在 Amazon Bedrock 正式提供 Z.ai 的 GLM 5.4。符合条件的企业客户可以通过控制台或受支持的 API 使用；公告列出美国和全球两种跨区域推理配置。</p>
+<p><strong>技术机制：</strong>据公告，模型采用 Loop Transformer，让基础模型的 28 层迭代两次，借重复计算增加推理深度，无须增加同等数量的参数。服务提供三级推理强度，输入上下文上限为 100 万个词元（模型处理的文本单位），最长输出为 12.8 万词元。</p>
+<p><strong>实际影响：</strong>工程团队处理包含大量设计资料的任务时，可以先测较低档位是否能完成引用和归纳，再为复杂步骤提高推理档位，比较响应时间及词元消耗。上限不等于长文理解质量；公告引用的模型能力对比来自 Z.ai，也不能直接当作业务基准。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/">Bedrock 公告与使用条件</a></p>
+</article>
+<article data-type="official">
+<p class="meta">03 · Meta 工程披露 · 近期补充：北京时间 12 月 5 日 02:56</p>
+<h3>Meta 广告排序：先从长期历史中检索相关片段</h3>
+<p><strong>事件简介：</strong>Meta 公开了已在主要广告排序模型中部署的长历史检索做法。只看最近若干次互动容易遗漏季节性需求，但把每条旧记录都交给在线排序又会抬高计算和延迟成本。</p>
+<p><strong>技术机制：</strong>系统提前把符合条件的互动按时段整理为紧凑的数值表示，并建立索引。广告请求到来后，系统以广告类别等信号查询索引；选取结果时同时考虑相关性与差异，给与已选记录过于相似的结果降分。检索结果既可成为在线排序特征，也可在训练时用来重放有用的旧样本。</p>
+<p><strong>实际影响：</strong>例如同一兴趣最近反复出现时，筛选可以避免重复记录占掉所有名额，为更早出现的周期性兴趣留下空间。Meta 报告 Facebook Feed 和 Reels 的广告点击率提升 1%；这是其生产环境数据，不能外推到别的平台。<a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/">Meta 工程原文</a></p>
+</article>
+<article data-type="project_trending">
+<p class="meta">04 · GitHub Trending Daily 全语言 · 生成时榜单</p>
+<h3>oMLX：把计算过的提示词前缀留在内存和 SSD</h3>
+<p><strong>简介：</strong>oMLX 是面向 Apple Silicon Mac 的本地模型推理服务，供希望在自己的电脑上运行语言或视觉模型的开发者使用。它从指定目录发现模型，用菜单栏或命令行管理服务，并提供兼容 OpenAI 的本地接口。</p>
+<p><strong>技术特点：</strong>生成文本时，模型会把已处理内容的注意力键和值保存为 KV 缓存。oMLX 按块保留常用缓存，内存空间不足时把块以 safetensors 格式写入 SSD。下次请求若有相同前缀，可以恢复对应块；并发请求则由 mlx-lm 的批处理器持续合批。</p>
+<p><strong>适用场景与价值：</strong>例如本地代码助手连续带着同一批仓库说明发问，若两次请求的开头一致，服务可以复用这部分计算，少做一次长输入预处理。实际收益取决于前缀命中和磁盘恢复成本。</p>
+<p><strong>限制与来源：</strong>需要 Apple Silicon 和 macOS 15 或以上版本。README 写明，部分模型缺少专用计算内核时会走较慢的通用路径。<a href="https://github.com/jundot/omlx#install">安装条件</a> · <a href="https://github.com/jundot/omlx#features">缓存与调度</a></p>
+</article>
+<article data-type="project_trending">
+<p class="meta">05 · GitHub Trending Daily 全语言 · 生成时榜单</p>
+<h3>OpenUI：先限定组件，再把模型输出逐步渲染成界面</h3>
+<p><strong>简介：</strong>OpenUI 面向开发聊天助手或交互应用的前端团队。模型可以输出表格、图表、表单等界面描述，客户端一边接收，一边用应用注册的组件显示结果。</p>
+<p><strong>技术特点：</strong>开发者先定义组件及属性类型，用这些定义生成给模型的系统提示。模型返回紧凑的 OpenUI Lang 文本流，由核心解析器逐步读入，再交给 React、Vue、Svelte 或 Angular 的渲染层；React 另提供现成聊天界面与组件库。</p>
+<p><strong>适用场景与价值：</strong>例如做运营分析助手时，团队可以给模型登记一套已有的指标卡和趋势图。分析结果能按应用已有样式陆续出现，前端也能复用自己的组件，无须把每类聊天结果再写成新的页面模板。</p>
+<p><strong>限制与来源：</strong>可生成的组件由注册库限定。项目的词元节省数据来自七个示例与指定编码器，不代表任何模型或业务请求都有同等收益。<a href="https://github.com/thesysdev/openui#how-it-works">工作流程</a> · <a href="https://github.com/thesysdev/openui#token-efficiency-benchmarks">测试口径</a></p>
+</article>
+<article data-type="project_trending">
+<p class="meta">06 · GitHub Trending Daily 全语言 · 生成时榜单</p>
+<h3>Unsloth：把数据准备、微调和导出放进一条工作流</h3>
+<p><strong>简介：</strong>Unsloth 面向希望在自己的设备上试跑和训练模型的开发者，提供 Windows、macOS、Linux 桌面应用，也有 Studio 网页界面和供脚本使用的 Core。它既能运行现有模型，也能从 CSV、PDF 等资料构建训练数据。</p>
+<p><strong>技术特点：</strong>项目支持全量微调，也支持 LoRA 和 QLoRA。LoRA 给模型加一组较小的可训练参数、保留基础权重；QLoRA 还以较低精度载入基础模型。项目可把训练结果导出为 GGUF 等格式，供支持相应格式的推理工具加载。</p>
+<p><strong>适用场景与价值：</strong>例如团队拿一批已标注的客服工单验证分类微调，可先从表格准备样本、用小规模训练跑通流程，再用保留的工单比较微调前后的结果。低秩微调让这个试验不必更新整套权重。</p>
+<p><strong>限制与来源：</strong>README 的示例表中，不同模型的显存和耗时改善各异；作者所列数字不是所有硬件或训练方法的保证。<a href="https://github.com/unslothai/unsloth#-features">功能与导出</a> · <a href="https://github.com/unslothai/unsloth#-free-notebooks">训练示例</a></p>
+</article>
+<article data-type="project_trending">
+<p class="meta">07 · GitHub Trending Daily 中文语种 · 生成时榜单</p>
+<h3>FASTJSON 2：只取需要的字段，避免构建整棵对象树</h3>
+<p><strong>简介：</strong>FASTJSON 2 是 Java 的 JSON 读写库，可把接口请求或文件转成 Java 对象，也可把对象写为 JSON 文本或项目支持的 JSONB 二进制格式，面向服务端、Android 客户端和数据处理任务。</p>
+<p><strong>技术特点：</strong>只需部分字段时，可以把路径表达式预先编译为可复用的 JSONPath，由 JSONReader 读入字符串、字节或 JSONB 数据，再提取目标值。读取 JSONB 时须使用对应的读取入口；这条路径无需先把文档反序列化成完整对象。</p>
+<p><strong>适用场景与价值：</strong>例如日志归档程序只靠事件 ID 和时间分流，即可先提取这两个字段，按需再把完整记录交给下游，减少为用不到的内容分配对象。收益应以真实负载测量。</p>
+<p><strong>限制与来源：</strong>库提供 1.x 兼容包，但 README 不保证完全兼容；迁移时应验证现有的序列化规则和样本。<a href="https://github.com/alibaba/fastjson2#32-jsonpath">JSONPath 示例</a> · <a href="https://github.com/alibaba/fastjson2#12-fastjson-v1-compatibility-module">兼容包说明</a></p>
+</article>
+<article data-type="project_trending">
+<p class="meta">08 · GitHub Trending Daily 中文语种 · 生成时榜单</p>
+<h3>MusicFree：播放器包办界面和缓存，插件负责连接音源</h3>
+<p><strong>简介：</strong>这个仓库维护的是 Android 和 HarmonyOS 的 MusicFree 播放器。应用可直接扫描并播放设备或 SD 卡上的音频。在线检索、播放和导入歌单由用户安装的插件提供，应用本身不附带平台音源。</p>
+<p><strong>技术特点：</strong>插件是遵循约定的 CommonJS 模块，用 JavaScript 实现搜索、播放、歌词或导入等函数。插件处理各音源的数据输入与输出，应用管理分页、缓存以及手机、平板和车机上各自的界面布局。</p>
+<p><strong>适用场景与价值：</strong>例如自己维护一个已获授权的音乐库，可以给现有接口写一个适配模块，在同一个界面里检索音库和播放本机文件，不必为原有接口再做一套移动端浏览和播放界面。</p>
+<p><strong>限制与来源：</strong>特定音源能否使用以及插件的安全性取决于第三方实现，维护者也说明更新频率不固定。<a href="https://github.com/maotoumao/MusicFree#插件">README 插件协议概览与安装方式</a></p>
+</article>
+</section>
+<section id="watch" aria-labelledby="watch-heading">
+<h2 id="watch-heading">值得继续观察 · 2 项</h2>
+<article data-type="discussion">
+<p class="meta">09 · Hacker News 当前讨论 · 北京时间 12 月 6 日 08:37 提交，晚于窗口</p>
+<h3>Nugget Linux：把命令行和桌面装进 Macintosh Plus 的软盘</h3>
+<p><strong>简介：</strong>Nugget Linux 是给复古计算爱好者做的 Linux 移植，目标是标准的 Macintosh Plus：68000 处理器、无内存管理单元、只有 4 MB 内存，从 800 KB 软盘启动。</p>
+<p><strong>技术特点：</strong>项目修改 Mac Plus 的启动和硬件驱动，并以 BusyBox 把常用命令集中在小型程序里。单盘可启动到命令行，但不带网络；联网内核放不进同一张盘，所以完整桌面版本用两张盘，界面基于轻量图形库 Nano-X。</p>
+<p><strong>适用场景与价值：</strong>对研究旧机启动和驱动的人来说，两种镜像可以把排查拆开：先用单盘确认机器能启动，再到双盘版本验证窗口系统和网络，不用一次调通所有部件。</p>
+<p><strong>限制与观察：</strong>引导会检查 4 MB 内存；联网需文档列出的 SCSI 网卡或串口连接。发行软盘里的 FrogSurf 浏览器不在仓库源码内。后续值得看不同真机和软驱组合的独立启动记录，以及双盘版网络驱动的复现结果。<a href="https://github.com/ActionRetro/nugget-linux#the-disks">README 镜像与硬件说明</a> · <a href="https://news.ycombinator.com/item?id=50779630">HN 讨论</a></p>
+</article>
+<article data-type="discussion">
+<p class="meta">10 · Hacker News 当前讨论 · 北京时间 12 月 6 日 10:25 提交，晚于窗口</p>
+<h3>bebox：用请求实际读过的数据决定何时清除缓存</h3>
+<p><strong>简介：</strong>bebox 是面向后端开发者的单程序运行环境。在 Linux 或 macOS 上把路由、鉴权、数据库和后台任务写进同一个 TOML 配置文件，再用 TypeScript、Rust 等语言实现接口。</p>
+<p><strong>技术特点：</strong>缓存一个 GET 响应时，ReadSetCache 记录请求读过的键和 SQL 范围；写入提交时清除读过相应数据的缓存项。后端还能用 <code>tx.enqueue</code> 在写入 SQL 数据的同一事务里登记后台任务。</p>
+<p><strong>适用场景与价值：</strong>比如小型库存系统读取可售数量后生成缓存，库存更新应使相关查询重新执行。按读取记录清除缓存能少写一层应用侧的缓存刷新逻辑。把任务和库存记录一起提交，也能少处理一种“数据写成了、任务没入队”的失败。</p>
+<p><strong>限制与观察：</strong>项目演示和基准由作者提供，公开的性能样本注明了硬件环境。值得等第三方用混合读写、进程重启和多节点故障复测，量出缓存正确性、尾延迟与恢复时间。<a href="https://bebox.run/#capabilities">项目机制与演示</a> · <a href="https://github.com/j4crev/bebox#quick-start">README 快速入门</a> · <a href="https://news.ycombinator.com/item?id=50780266">HN 讨论</a></p>
+</article>
+</section>
+<footer>
+<p>已核对 11 月 29 日至 12 月 5 日的六份现存报告；12 月 2 日缺档。按正式条目的主链接、仓库和主题去重，未把历史核验失败清单视为已报道条目。</p>
+<p>来源读取：MCP 在非交互运行中未能发出请求，全语言榜单页面、Strata README 和 OpenAI 联合声明未通过该渠道取得正文。全语言榜单候选由工作流采集器提供；两条主来源未入选。其余入选来源使用工作流提供的带重试命令读取正文。</p>
+</footer>
+</main></body>
+</html>
