@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:36px 20px}h1,h2,h3{line-height:1.4}h1{font-size:36px}h2{margin-top:32px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px;margin:20px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}p{margin:10px 0}nav{margin:18px 0}</style></head><body><main>
+<header><p class="meta">TECH MORNING BRIEF · 2026-12-07</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-06 07:00 至 2026-12-07 07:00，共 24 小时。工作流截止值：2026-12-07T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界。</p><nav><a href="#main">今日重点</a> · <a href="#watch">值得继续观察</a> · <a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天的共同线索是让自动化过程更容易检查：密钥在调用边界注入，浏览器把运行现场交给助手，任务目录保留交接状态，桌面代理记录审批来源。另一条线索是把“可运行”与“可靠有效”分开：用系统内存容纳模型，还要看延迟；用 AI 发现密码结构，还要有可复现的核验。</p><p>本期共 10 项：今日重点 6 项，值得继续观察 4 项，其中 7 个不同的 project_trending 仓库，每组织或发布方最多两项。全部入选材料属于补充信号：项目来自生成时当前日榜，三则公告或研究早于主窗口；本期没有核验到窗口内的新公告，不将旧材料写成今日发布。</p><p>采集器读取 GitHub Trending Daily 全语言和中文语种各前十，合并为 20 个仓库。本期按技术内容筛选，榜单仅表示当前发现，不代表七点截止时的历史排名，候选中的时间锚点也不是项目发布日期。HN 当前列表同样只作发现线索，未把提交时间当作原文发布时间。</p></section>
+<section id="main"><h2>今日重点 · 6 项</h2>
+<article data-type="project_trending" data-publisher="Infisical" data-primary-url="https://github.com/Infisical/infisical"><p class="meta">01 · 当前 GitHub Trending Daily 全语言前十 · 项目发现</p><h3>Infisical：让代理通过代理服务调用 API，不接触真实凭证</h3>
+<p><strong>简介：</strong>Infisical 是面向开发和平台团队的安全基础设施平台，可自托管，管理应用密钥、证书和特权访问。本期关注其中的 Agent Vault：让 AI 代理调用外部 API，同时把真实服务凭证留在代理进程之外。</p>
+<p><strong>技术特点：</strong>管理员用 Access Bundle 登记允许访问的服务主机、认证方式和凭证，再为每次运行签发有时限的会话授权。请求经过代理服务，在网络边界附加真实凭证；请求日志可加密存入用户自己的 S3 存储桶。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：为定时运行的代码助手开放指定 API 时，团队可按任务发放短期授权，减少把长期密钥复制到助手环境变量的操作。即使模型输出了环境内容，这条设计也减少真实服务密钥直接暴露的机会。</p>
+<p><strong>限制与来源：</strong>README 列出的能力不等于均免费；ee 目录中的企业功能另需许可。本文未独立验证代理覆盖率，也不把“不给凭证”理解为禁止所有获授权的 API 操作。</p>
+<p class="meta"><a href="https://github.com/Infisical/infisical">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="project_trending" data-publisher="Google" data-primary-url="https://github.com/ChromeDevTools/chrome-devtools-mcp"><p class="meta">02 · 当前 GitHub Trending Daily 全语言前十 · 项目发现</p><h3>Chrome DevTools MCP：把浏览器现场接入编码助手</h3>
+<p><strong>简介：</strong>chrome-devtools-mcp 让编码助手控制和检查真实 Chrome 浏览器，既提供 MCP（模型与外部工具连接协议）服务，也提供命令行入口。它适合排查网页错误、自动操作页面和分析性能，输入是操作任务，输出包括截图、请求记录和性能轨迹。</p>
+<p><strong>技术特点：</strong>操作自动化基于 Puppeteer，并等待操作结果；调试可读取网络请求及带源码映射的控制台堆栈。性能工具记录 Chrome trace，即页面运行时间线，再提取性能线索，必要时补充 CrUX 的真实用户体验数据。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：助手修改页面后，可打开实际页面，检查报错与请求，再记录轨迹定位慢步骤，减少开发者反复手工截图、复制日志来回传递现场的工作。是否修好仍需按真实任务验收。</p>
+<p><strong>限制与来源：</strong>官方仅支持 Chrome 与 Chrome for Testing，要求 Node.js LTS。浏览器内容会暴露给客户端；用量统计默认开启，可关闭，性能工具的 CrUX 查询也有独立关闭开关。</p>
+<p class="meta"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="project_trending" data-publisher="CowAgent" data-primary-url="https://github.com/zhayujie/CowAgent"><p class="meta">03 · 当前 GitHub Trending Daily 中文语种前十 · 项目发现</p><h3>CowAgent：把聊天入口、任务工具和长期记忆分层连接</h3>
+<p><strong>简介：</strong>zhayujie/CowAgent 当前是个人 AI 代理与可扩展的代理运行框架，前身是 chatgpt-on-wechat。用户可在自己的电脑或服务器持续运行，通过网页、飞书等渠道交办任务，连接不同模型，并调用文件、终端、浏览器和调度工具。</p>
+<p><strong>技术特点：</strong>消息先由渠道层进入 Agent Core，核心结合工具与记忆规划步骤，再由模型生成回复并送回原渠道。记忆分为会话上下文、每日记录和 MEMORY.md 长期条目；夜间 Deep Dream 流程整理记录，检索结合关键词与向量匹配。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：个人连续几天跟进资料整理任务时，可从聊天入口交办，再由本机工具处理文件，后续借每日记录找回进度，少手工搬运同一背景。该机制是否准确保留事实仍须检查实际记录。</p>
+<p><strong>限制与来源：</strong>作者明确代理模式比普通聊天消耗更多词元，并要求部署于可信环境，因为工具可访问操作系统。移动端仍为公开测试；服务端对外开放控制台须配置密码。</p>
+<p class="meta"><a href="https://github.com/zhayujie/CowAgent">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="project_trending" data-publisher="Bitcoin Core" data-primary-url="https://github.com/bitcoin/bitcoin"><p class="meta">04 · 当前 GitHub Trending Daily 全语言前十 · 项目发现，非版本发布</p><h3>Bitcoin Core：下载账本后由本机完整核验</h3>
+<p><strong>简介：</strong>bitcoin/bitcoin 是 Bitcoin Core 的集成与开发仓库。软件连接比特币点对点网络，下载并完整验证区块和交易，面向需要自行运行节点的开发者及运营人员；钱包和图形界面可以选择编译。这里关注节点软件，不据榜单推断市场或密码安全事件。</p>
+<p><strong>技术特点：</strong>客户端取得网络数据后在本地核验，默认保存完整交易历史。Unix 可用 bitcoin-qt 启动图形界面、bitcoind 运行无界面节点，也有 bitcoin 包装命令区分节点、界面和 RPC 调用，方便把运行与程序访问分开。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：需要自行检查链上交易的服务，可维护自己的节点作为核验基础，减少把第三方浏览器的显示直接当作本地验证结果的依赖。代价是自行承担同步、存储与升级维护。</p>
+<p><strong>限制与来源：</strong>运行文档提示默认存储需数百 GB 或更多，初始同步可能数小时至数天以上。master 虽持续构建测试，却不保证完全稳定；立即使用应选择正式稳定发行版本。</p>
+<p class="meta"><a href="https://github.com/bitcoin/bitcoin">原始正文：定位、机制与边界</a> <a href="https://github.com/bitcoin/bitcoin/blob/master/doc/README.md">运行方式与同步成本</a></p></article>
+<article data-type="official" data-publisher="AWS" data-primary-url="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/"><p class="meta">05 · 近期补充 · RSS 北京时间 12 月 3 日 04:00，早于主窗口</p><h3>Cloud WAN Policy Dry Run：部署前比较各处路由变化</h3>
+<p><strong>事件简介：</strong>AWS Cloud WAN 新增 Policy Dry Run，供核心网络所有者在发布网络策略前预览影响。全球网络横跨多个区域和分段，一条策略可能同时改变多处连通性；这次变化直接针对发布前的路由检查，不重复此前的网络排障专家预览。</p>
+<p><strong>技术机制：</strong>系统把待部署策略将生成的路由，与当前各分段、网络功能组和边缘位置的路由比较，标为新增、移除、修改或不变，并标记重叠路由。可经控制台、CLI 或 SDK 运行；接入网络 Ops Agent 后还能查看影响摘要。</p>
+<p><strong>实际影响：</strong>编辑判断：修改跨区域分段规则时，管理员可先检查哪些连接与路由受影响，再安排审批和部署，减少靠人工逐处比对配置的工作。差异清单能帮助聚焦检查，但仍应验证业务路径。</p>
+<p><strong>限制与来源：</strong>Dry Run 为只读，不改变转发，也不会阻止发布；检查结果不能自动充当发布门禁。支持 Cloud WAN 已开放的全部 AWS 区域，且策略版本须处于可部署状态。</p>
+<p class="meta"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="official" data-publisher="Cloudflare" data-primary-url="https://blog.cloudflare.com/project-quantum-leap/"><p class="meta">06 · 近期补充 · RSS 北京时间 12 月 3 日 20:13，早于主窗口</p><h3>Cloudflare 提前迁移计划：加密之外，还要替换身份认证</h3>
+<p><strong>事件简介：</strong>Cloudflare 把全面采用后量子密码的目标从 2029 年提前到 2027 年。这是具体迁移时间表的新公告，区别于近七日已报的格密码研究风险解读；后量子密码指抵御已知量子攻击方法的密码方案。</p>
+<p><strong>技术机制：</strong>已有连接加密与身份认证需要分别迁移。公告称浏览器连接中已有 73% 使用后量子加密，但证书仍依赖传统密码；后续通过 Merkle Tree Certificates（基于默克尔树的证书方案）推进网页证书，并覆盖 JWT 令牌、TLS 和 SSH 的认证。</p>
+<p><strong>实际影响：</strong>编辑判断：依赖 Cloudflare 的团队应分别盘点访客到边缘、边缘到源站的加密和证书链，避免只看到入口加密已升级，就遗漏源站身份认证或内部访问凭证。</p>
+<p><strong>限制与来源：</strong>2027 年一季度具备签发新证书能力、二季度接口支持等均是计划，不能写成已经完成。跨系统迁移仍需浏览器、供应商和标准生态配合；本文未独立验证覆盖比例。</p>
+<p class="meta"><a href="https://blog.cloudflare.com/project-quantum-leap/">原始正文：定位、机制与边界</a> </p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 4 项</h2>
+<article data-type="project_trending" data-publisher="RinDig" data-primary-url="https://github.com/RinDig/icm-architect"><p class="meta">07 · 当前 GitHub Trending Daily 全语言前十 · 方法采用观察</p><h3>ICM Architect：用目录与 Markdown 承载任务状态</h3>
+<p><strong>简介：</strong>icm-architect 是供支持 Agent Skills 格式的助手读取的技能，用于把工作流程设计成目录工作区，或重整现有仓库、资料库。产出是文件夹与 Markdown，适合需要让人和新会话都能看懂任务进度的使用者。</p>
+<p><strong>技术特点：</strong>编号目录表达步骤顺序，目录层级划定上下文，Markdown 保存状态；用序列、同结构文件集合和索引三个基本对象组合流程。重整模式先分类文件与引用、提出迁移图，再经批准迁移；每步设置人工、脚本或小模型检查。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：反复整理研究材料时，可把输入、核验和产出分别放到步骤目录，让新会话从入口 AGENTS.md 找到当前状态，减少重新讲述聊天历史。其 walk test 要求无记忆助手只凭文件完成定位与行动。</p>
+<p><strong>限制与后续观察：</strong>可选检查脚本要求 Python 3，无终端的助手可以跳过。结构能否减少长流程错误仍是作者方法主张；后续看陌生助手恢复任务的成功率、断链率和人工修复次数的可复现实验。</p>
+<p class="meta"><a href="https://github.com/RinDig/icm-architect">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="project_trending" data-publisher="jesdga95" data-primary-url="https://github.com/jesdga95/basalt"><p class="meta">08 · 当前 GitHub Trending Daily 全语言前十 · 硬件适配观察</p><h3>Basalt：让显存放不下的专家权重留在系统内存</h3>
+<p><strong>简介：</strong>jesdga95/basalt 是本地大模型推理引擎，面向拥有 NVIDIA Blackwell 显卡的 Linux、Windows 用户，也支持特定 GB10 Arm64 设备。它提供兼容 OpenAI 和 Anthropic 的服务接口，可供现有助手连接本地模型。</p>
+<p><strong>技术特点：</strong>对于混合专家模型，即每次只启用部分子网络的模型，显存容纳不下的专家权重放在系统 RAM，并可配置更多 GPU。示例用 .basalt 模型包和 basalt_config.json 指定设备、KV 缓存精度与服务端口，再启动 serve；默认监听本机地址。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：模型全部权重超过单卡容量时，团队可先用系统内存补足容量，再测自己的提示词负载，而不必直接转向云端。容量能容纳不等于生成足够快，数据搬运成本仍需测量。</p>
+<p><strong>限制与后续观察：</strong>需 CUDA 13；预编译 Linux 包要求 glibc 2.38，Ubuntu 22.04 应自行构建或用容器。项目由 Strata 分叉，未重复列为另一技术主题；后续看不同内存、显卡组合的独立吞吐与长输入延迟。</p>
+<p class="meta"><a href="https://github.com/jesdga95/basalt">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="project_trending" data-publisher="OpenWorker" data-primary-url="https://github.com/andrewyng/openworker"><p class="meta">09 · 当前 GitHub Trending Daily 全语言前十 · 公开 beta 观察</p><h3>OpenWorker beta：把审批记录与命令隔离接进桌面代理</h3>
+<p><strong>简介：</strong>OpenWorker 是桌面 AI 工作助手，也提供供开发者嵌入的 Harness SDK。桌面版在用户机器运行，可接云端模型或 Ollama 本地模型，处理文件、研究资料与连接工具；本期重点是桌面版，避免把它与单独的 SDK 引擎混同。</p>
+<p><strong>技术特点：</strong>桌面后端是基于 aisuite 的 Python 代理服务，界面使用 React 与 Tauri。工具调用随会话保存审批来源与理由；命令和文件工具可放入 OpenShell 的每代理 Linux 容器，模型密钥、连接器和代理循环留在容器外。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：让助手把一夹会议记录写成简报时，可限定可见文件夹、检查写入审批，再从记录回查动作，减少仅凭最终文档猜测它访问了什么的困难。隔离能力须按实际平台配置。</p>
+<p><strong>限制与后续观察：</strong>桌面版仍在公开 beta，Windows 包尚未代码签名。作者说明审批模型判断并非保证，无人值守请求会等待人工；后续看真实定时任务的审批阻塞率、恢复情况及独立隔离测试。</p>
+<p class="meta"><a href="https://github.com/andrewyng/openworker">原始正文：定位、机制与边界</a> </p></article>
+<article data-type="research" data-publisher="Meta" data-primary-url="https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/"><p class="meta">10 · 近期初步结果 · RSS 北京时间 12 月 3 日 02:00，早于主窗口</p><h3>Meta 的 AEGIS 研究：先反驳模型结论，再测减轮密码</h3>
+<p><strong>事件简介：</strong>Meta 披露用 AI 研究 AEGIS-128L 安全余量的过程。研究针对减少混合轮数的弱化版本，完整十轮算法未发现密码分析突破；因此不能把结果写成正在使用的完整密码已被破解。</p>
+<p><strong>技术机制：</strong>研究改变公开输入 nonce 中被遍历字节的位置，对不同组合运行加密，检查输出按位求和是否为零，以寻找非随机结构。模型提出假设后，另设反驳阶段和独立上下文重建；四轮可观察输出结果用了 65,536 次查询，属于测量。</p>
+<p><strong>实际影响：</strong>编辑判断：密码研究者可借鉴“先设应无发现的对照，再穷举可计算样本”的验证流程，减少把看似合理的模型解释当作证明。复核过程也曾错误否定真结论，复核本身需要再查。</p>
+<p><strong>限制与后续观察：</strong>结果要求攻击者选择 nonce，完整论文仍在准备；内部状态的六轮结论与可观察输出结论证据层级不同。后续看完整证明、第三方复现和实现加固进展，不从弱化实验推导现实攻击能力。</p>
+<p class="meta"><a href="https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/">原始正文：定位、机制与边界</a> </p></article>
+</section>
+<footer><p>七日去重：已逐篇读取 2026-11-30 至 2026-12-06 六份现存报告；12 月 2 日缺档。按去除片段、跟踪参数及尾斜线的主 URL、owner/repository 与底层主题比对；历史失败清单不算正式报道。排除已报的 oMLX、OpenUI、Unsloth、MusicFree、Sequoia-X 及重复公告。Cloudflare 本期新增的是迁移期限与认证路线图，原始新证据见该条链接；Cloud WAN 本期为路由变更预演，区别于此前排障预览。</p><p>来源与失败：采集器收集 108 项，候选 JSON 保留 50 项，未报告来源组失败。14 次 MCP 读取均在调用层返回“interactive approval is unavailable in exec mode”，未发出有效正文请求，不能据此认定网站下线。入选主来源随后通过工作流提供的带内置重试 curl 取得正文，未新增缓存、未反复重试失败来源；全语言榜单以采集器取得的前十为依据。Strata 与 OI Wiki 正文也已读取，前者与分叉项目主题接近，后者在本期取舍中让位于研究材料。</p><p>当前 README 的介绍、机制、使用方式和限制，以及公告支持正文、URL、摘录与去重记录保存在 work/tech-trends-2026-12-07/。作者能力及数据陈述未经本期独立运行验证；编辑推论均作标注。总数、日榜配额与观察栏均无短缺。原始预览和候选 JSON 仅作证据，未改写为成品发布。</p><p>轻量入口与首页索引随本期刷新，文件留在工作树供后续工作流提交；本次未暂存、提交、推送，未执行或验证线上发布。</p></footer></main></body></html>
