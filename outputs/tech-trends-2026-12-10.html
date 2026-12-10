@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer,.sources{font-size:13px;color:#536a7b}header{border-bottom:3px solid #226278;padding-bottom:18px}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main><header><p class="meta">TECH MORNING BRIEF · 2026-12-10</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-09 07:00 至 2026-12-10 07:00，共 24 小时。工作流截止值：2026-12-10T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天的共同线索是给自动化留下可检查的中间证据：安全审计回到源码核对输入控制权，代理评估把专家备注变成测试，迁移工具保存前后截图和响应。记忆、上下文与执行环境也各有边界：保存过不等于记得准确，返回得短不等于任务更可靠，能调用工具也不等于隔离已经生效。</p><p>本期共 10 项：今日重点 8 项，值得继续观察 2 项，含 4 个不同的 project_trending 仓库，每组织或发布方最多两项。六则公告的 RSS 时间位于主窗口内；四个项目来自生成时当前日榜，均为补充发现，不表示新发布，也不代表七点截止时的历史排名。HN 当前列表未入选。</p><p>采集器读取 GitHub Trending Daily 全语言和中文语种各前十，合并为 19 个不同仓库。先预留四个项目与两个观察名额，再按技术正文和前七日报告去重；本期无名额短缺。</p></section><section id="main"><h2>今日重点 · 8 项</h2>
+<article data-type="official" data-publisher="Cloudflare Blog"><p class="meta">窗口内公告 · RSS 2026-12-09T20:27:24+00:00</p><h3>01 · Cloudflare 重写安全审计技能：由脚本安排覆盖，由模型核对漏洞</h3>
+<p><strong>事件简介：</strong>Cloudflare 开源新版 security-audit skill，把原先依赖模型自行规划的审计，改成由脚本负责拆分、合并与报告。它面向要审查自有代码的团队，也支持在持续集成流程中只检查一次变更；这是新版工具公告。</p>
+<p><strong>技术机制：</strong>代码被拆成小单元，只读审查器分别沿现有逻辑和缺失检查找问题，再做跨单元追踪。独立检查器回到源码，核对输入由谁控制、会产生什么结果及前置条件；无法确认时标为 unclear，而非用多模型投票代替证据。</p>
+<p><strong>实际影响：</strong>编辑判断：评审登录或权限代码时，团队可按输入到敏感操作的路径复核发现，并优先修补能打断漏洞链的位置，减少面对长告警清单逐项猜测可利用性的工作。</p>
+<p><strong>限制与来源：</strong>作者盲测十个已修复内部漏洞，一次运行找到七个及第八个的关键部分，两个漏检均在未读取的第三方库中。结果和费用均属厂商测试，不能据此保证依赖覆盖或真实仓库检出率。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/new-security-audit-skill/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="Cloudflare Blog"><p class="meta">窗口内公告 · RSS 2026-12-09T14:00:00+00:00</p><h3>02 · Cloudflare RUM 接入 Zaraz：获得访客同意后再加载性能探针</h3>
+<p><strong>事件简介：</strong>Cloudflare 为标签管理器 Zaraz 增加托管的真实用户监测（RUM）组件，替代原先自行维护的探针加载代码。站主可把性能采集纳入访客同意流程，让原本被免费版默认地域排除的部分访问也能参与测量。</p>
+<p><strong>技术机制：</strong>把 RUM 绑定到 Zaraz 的同意用途，在指定地区只为同意的用户加载浏览器探针；已有第三方同意管理平台可通过 Consent API 传入选择。采集仍在客户端执行，结果仍进入原来的 RUM 面板，并未移到服务器。</p>
+<p><strong>实际影响：</strong>编辑判断：多语言商店若收到德国用户的页面跳动投诉，可收集同意用户的布局偏移数据，再检查修复后的变化，减少仅用办公室设备模拟当地访问的盲区。</p>
+<p><strong>限制与来源：</strong>迁移时原有地域排除设置不会自动继承，必须重新配置同意范围，并移除旧探针以免重复采集。免费 Zaraz 每月一百万事件，超额且未启用付费时会暂停；文章的布局改善数字来自受控演示。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/consent-aware-rum-zaraz/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="Grafana Labs"><p class="meta">窗口内公告 · RSS 2026-12-09T15:25:20+00:00</p><h3>03 · Grafana 13.4：把面板查询链放进同一视图，编辑操作可撤销</h3>
+<p><strong>事件简介：</strong>Grafana 发布 13.4，将重做的查询编辑器在所有版本中正式启用，作为编辑面板的默认体验。它把查询、表达式、数据转换及依赖它们的告警规则放在同一个视图，服务于需要维护多来源可视化的工程师。</p>
+<p><strong>技术机制：</strong>仪表盘当前编辑会话保留最多一百步撤销与重做，即使保存后也可继续；按 Shift 多选面板，可直接分组到行、标签页或批量删除。自托管管理员可用 queryEditorNext=false 保留旧查询编辑器。</p>
+<p><strong>实际影响：</strong>编辑判断：排查一张跨数据源图表时，可沿同一界面的查询和转换定位异常字段，再调整布局并撤销尝试，减少在分散配置间来回寻找依赖的操作。</p>
+<p><strong>限制与来源：</strong>浮动 Assistant 和新表格仍是公开预览；表格需开启 table.refresh。将整列添加到 Assistant 会包含被过滤掉的值，不能把界面筛选当作发送范围；OSS 引导应用也仍需连接 Grafana Cloud 账户。</p>
+<p class="sources"><a href="https://grafana.com/blog/grafana-13-4-release-all-the-latest-features/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="OpenAI News"><p class="meta">窗口内公告 · RSS 2026-12-09T09:00:00+00:00</p><h3>04 · OpenAI 公布请求资源估算：均值与典型值要分开看</h3>
+<p><strong>事件简介：</strong>OpenAI 以 2026 年 7 月实际 ChatGPT、Codex 请求和数据中心记录估算推理资源消耗，12 月 9 日发布结果。样本用电中位数为每请求 0.33 Wh，均值为 2.9 Wh；少量长任务使均值明显上升。</p>
+<p><strong>技术机制：</strong>统计单位包含完成一次请求的多个步骤、搜索和多媒体处理，并计入冷却及备用设备。数据中心直接耗水与发电间接耗水分开报告；各指标中位数并非同一条请求的组成部分，不能直接相加。</p>
+<p><strong>实际影响：</strong>编辑判断：做代理任务预算时，应区分短问答与长流程，按业务请求组合估算资源，而不是用一个典型值乘上全部任务。直接与间接耗水的拆分，也便于解释不同冷却方式与电网条件的影响。</p>
+<p><strong>限制与来源：</strong>这是厂商单月样本，覆盖略多于四分之一推理容量；电网耗水和排放只覆盖美国。标题数字不含训练、API 流量、芯片制造或机房建设，也不能说明某个社区的总体资源压力；本期未独立复核底层记录。</p>
+<p class="sources"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use">官方原始正文</a></p></article>
+<article data-type="project_trending" data-publisher="hindsightai"><p class="meta">GitHub Trending Daily 前十 · 生成时当前榜单补充 · 项目发现</p><h3>05 · Hindsight：把代理历史整理成可检索事实和有证据的记忆</h3>
+<p><strong>简介：</strong>hindsightai/hindsight 是代理长期记忆系统，供需要跨会话保留用户背景、任务经验的开发者使用。可通过 Docker、Python 等方式自托管，也有托管服务；客户端用 retain 写入、recall 查询、reflect 综合分析，不必把全部聊天历史重复放进提示词。</p>
+<p><strong>技术特点：</strong>写入时用模型提取事实、时间、实体与关系并规范化。查询并行做语义向量、BM25 关键词、关系图与时间检索，再融合排序、重排并裁剪到词元预算；后台观察条目保留支持引文，后续证据可修正已有判断。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：客服代理再次遇到同一用户时，可查询此前处理记录及发生时间，再引用相关事实回答，减少逐轮搬运整份历史的工作。按用户或项目分开的 bank 是记忆存储边界。</p>
+<p><strong>限制与来源：</strong>README 提醒简单固定工作流可能用不上这套复杂度；敏感信息扫描须按 bank 主动启用。自托管仍要配置模型及数据库，Intel Mac 的安装包也不同；性能及复现情况为作者陈述，本期未重跑基准。</p>
+<p class="sources"><a href="https://github.com/hindsightai/hindsight">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-type="project_trending" data-publisher="zed-industries"><p class="meta">GitHub Trending Daily 前十 · 生成时当前榜单补充 · 项目发现</p><h3>06 · GPUI：用 Rust 状态直接驱动跨平台 GPU 界面</h3>
+<p><strong>简介：</strong>zed-industries/gpui 是 Zed 团队提供的 Rust 图形界面框架，用于构建 macOS、Windows、Linux 和浏览器应用，浏览器目标通过 WebAssembly 运行。它面向愿意在 Rust 中同时维护界面布局与应用状态的开发者，iOS 支持仍为实验性。</p>
+<p><strong>技术特点：</strong>视图从状态生成元素树，更新普通 Rust 结构体后显式调用 cx.notify() 请求绘制，无须 Virtual DOM 或 hooks。布局用 Flexbox，间距与颜色写成 Rust 方法链；绘制对接 Metal、DirectX 11、wgpu 等平台图形接口。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：开发大量文本和列表交互的桌面工具时，可从虚拟列表、输入框及测试示例起步，让状态修改与重绘通知在同一语言内可追踪，减少在脚本界面与原生核心之间传递状态的代码。</p>
+<p><strong>限制与来源：</strong>尚未到 1.0，发布可能破坏 API，且不保证最低 Rust 版本，跟随最新稳定版。部分间接依赖修复需应用在根 Cargo.toml 添加 patch；文中的 120fps 是项目设计目标描述，并非本期对应用的实测保证。</p>
+<p class="sources"><a href="https://github.com/zed-industries/gpui">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-type="project_trending" data-publisher="AstrBotDevs"><p class="meta">GitHub Trending Daily (Chinese) 前十 · 生成时当前榜单补充 · 项目发现</p><h3>07 · AstrBot：从聊天平台调用工具，并按会话限定执行环境</h3>
+<p><strong>简介：</strong>AstrBotDevs/AstrBot 是开源代理聊天机器人平台，可连接飞书、企业微信、Telegram 等消息渠道及云端或本地模型。个人和团队可自托管，把消息交给模型与插件处理；需要计算或文件操作时，再启用“使用电脑能力”。</p>
+<p><strong>技术特点：</strong>执行环境可选本机或第三方沙箱。Shipyard Neo 由 Bay 管理沙箱、Ship 提供 Python、Shell 与文件能力、Gull 提供浏览器能力；同一消息会话通常复用沙箱，持久卷 Cargo 挂到 /workspace，使容器会话重建后仍能保留文件。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：让群聊助手连续处理表格时，消息入口和计算工作区可保持关联，后续请求继续读取已生成的文件，减少人工下载、重新上传中间产物；浏览器操作需选择带对应能力的 profile。</p>
+<p><strong>限制与来源：</strong>第三方沙箱仍为技术预览，需额外部署，文档建议至少四核、8 GB 内存。本机模式在 Docker 中指容器本身；隔离是否可用取决于系统探测。Neo 的默认一小时 TTL 不会因普通保活自动延长。</p>
+<p class="sources"><a href="https://github.com/AstrBotDevs/AstrBot">当前 README：定位、机制、用法与边界</a> · <a href="https://docs.astrbot.app/use/astrbot-agent-sandbox.html">官方文档：执行权限、Neo 架构、复用及 TTL</a></p></article>
+<article data-type="official" data-publisher="Grafana Labs"><p class="meta">窗口内公告 · RSS 2026-12-09T19:12:32+00:00</p><h3>08 · Grafana 人工评审预览：先找失效方式，再校准自动评分</h3>
+<p><strong>事件简介：</strong>Grafana Cloud Agent Observability 为代理可观测平台增加公开预览的人工评审，把领域专家判断与模型、代码评分放在一起。它解决的是回答看起来完整、却可能违反领域事实的问题，并不意味着所有线上回答都由人检查。</p>
+<p><strong>技术机制：</strong>评审队列保存问题、备注、评审者、问题版本和代理版本。团队可把失败样本与随机样本送审，将确认的问题提升为测试用例，再用代码或模型评委对新版本做实验；人和模型分歧时，也要检查评委是否读到完整对话。</p>
+<p><strong>实际影响：</strong>编辑判断：专业咨询团队可从少量真实对话归纳遗漏条件，再把数据库可查的规则交给代码，把剩余语境判断留给专家，减少反复人工检查同一种已知错误。</p>
+<p><strong>限制与来源：</strong>人工问题仅用于评审队列，不能直接用于实验；同一队列每段对话每个问题只能有一个答案。记录随对话保留，默认三十天，可导出 CSV。文中农业案例、产品及通过率均为虚构示例，不能当作生产成效。</p>
+<p class="sources"><a href="https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/">官方原始正文</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-type="project_trending" data-publisher="mksglu"><p class="meta">GitHub Trending Daily 前十 · 生成时当前榜单补充 · 项目发现</p><h3>09 · Context Mode：把长工具输出留在本地索引，按需取回</h3>
+<p><strong>简介：</strong>mksglu/context-mode 是供多种编码代理使用的本地插件，处理长日志、文件和网页占满上下文的问题。安装后把完整工具输出存入项目级 SQLite 数据库，模型先接收所需片段，再查询其他内容；本地插件与另收费的托管 Gateway 是两种服务。</p>
+<p><strong>技术特点：</strong>输出按至多 4,096 字节分块，分别进入词干和三元字符 FTS5 全文索引，关键词搜索后融合排名。ctx_execute 让脚本先处理数据、仅返回打印结果；会话压缩后可用 ctx_resume 恢复状态，再用 ctx_search 找回原输出。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：定位依赖安装失败时，可先提取报错行，再查询对应上下文，减少把全部正常日志送进模型的成本，同时保留回查原文的路径。</p>
+<p><strong>限制与后续观察：</strong>这里的 sandbox 只隔离输出，不提供操作系统安全隔离，代码仍按本机用户权限运行；许可为 ELv2，并非不受限的开源许可。作者的输出字节缩减不等于同幅度的费用或准确率改善，后续看独立长任务中的漏检、回查成功率与总费用。</p>
+<p class="sources"><a href="https://github.com/mksglu/context-mode">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-type="official" data-publisher="AWS News"><p class="meta">窗口内公告 · RSS 2026-12-09T17:00:00+00:00</p><h3>10 · AWS Transform 验证预览：让迁移前后的应用并排运行比较</h3>
+<p><strong>事件简介：</strong>AWS Transform 为 .NET 应用现代化增加验证预览，检查转换后的代码是否保留原有行为。除了代码完整性，它还能比较网页界面与 Web API 响应，并在发现差异时修改代码，报告中保留验证证据。</p>
+<p><strong>技术机制：</strong>启动任务时选择 Run and validate applications，本地构建验证后运行原应用和转换结果。界面验证逐页截图，对比外观与布局；功能验证调用各端点，比较前后响应，报告将截图与响应并排展示。网页发起的任务也在 Visual Studio 中验证。</p>
+<p><strong>实际影响：</strong>编辑判断：维护旧 .NET 服务的团队，可先沿已有页面和接口检查迁移回归，减少手动收集两套环境截图、响应的工作；完整性检查还能暴露遗失代码或占位实现。</p>
+<p><strong>限制与后续观察：</strong>预览在东京、孟买、首尔、悉尼、北弗吉尼亚、加拿大中部、法兰克福和伦敦开放，验证能力不另收费。公告未给出业务语义、异常路径或并发状态的覆盖数据；后续应看真实迁移中遗漏回归的比例、自动修复后的复测证据及人工返工量。</p>
+<p class="sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation">官方原始正文</a></p></article>
+</section>
+<footer><p>七日去重：逐篇读取 2026-12-03 至 12-09 全部七份现存报告，比较正式条目的规范化主 URL、GitHub owner/repository 与底层主题。排除重复的 LangBot、Bili23-Downloader、Python 维护版本、Kueue 容量准入等；历史失败清单和候选提及不算已报道。本期没有重复条目。AstrBot 关注会话执行环境与持久化，区别于此前 LangBot 的固定工作流及 CowAgent 的记忆整理。</p><p>来源核验：采集器收集 111 个候选，JSON 保留 49 项，未报告来源组失败。23 次 MCP 读取均被执行环境取消，返回“interactive approval is unavailable in exec mode”，未取得正文，不能据此认定网站下线。随后使用工作流提供的带内置重试 curl 读取 17 个候选主页、一页 AstrBot 文档和中文日榜页，全部成功；未添加缓存或反复重试失败网站。Meta AI 眼镜页面仅有播客简介，未据此扩写技术内容。</p><p>入选项目均核读当前 README 的介绍、机制、用法及相关限制，AstrBot 另读官方沙箱文档。来源全文、URL、支持摘录、MCP 失败和筛选记录保存在 work/tech-trends-2026-12-10/。作者能力及测试结果未经本期独立运行验证，推论标为编辑判断。原始预览和候选 JSON 仅作采集证据。</p><p>报告、轻量入口和索引留在工作树，供后续工作流提交。本次未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
