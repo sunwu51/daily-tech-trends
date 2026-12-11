@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer,.sources{font-size:13px;color:#536a7b}header{border-bottom:3px solid #226278;padding-bottom:18px}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main><header><p class="meta">TECH MORNING BRIEF · 2026-12-11</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-10 07:00 至 2026-12-11 07:00，共 24 小时。工作流截止值：2026-12-11T07:00:00+08:00。这是编辑聚焦窗口，并非严格排除边界；生成时当前榜单及窗口外近期材料会另作标注。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天的技术进展集中在执行路径与证据边界：Git 托管靠流式处理容纳大量小仓库，云安全代理在请求落地前检查参数，隐私中继分开暴露身份与正文。AI 工程则从通用聊天走向专门任务：生成监控查询与评判代理完成度使用不同模型，两者都仍需要业务数据验证。</p><p>本期共 10 项，今日重点 8 项、值得继续观察 2 项，包含 4 个不同的 project_trending 仓库；每组织或发布方最多两项。六篇公告的 RSS 发布时间位于主窗口内，四个项目来自生成时当前日榜，仅为补充发现，不代表新发布或七点截止时的历史排名。无总数、项目或观察名额短缺。</p><p>采集器检查全语言与中文语种 Daily 各前十，合并为 19 个不同仓库；已先预留四个项目与两个观察名额，再按正文实质及七日去重筛选。当前 HN 项目提交时间晚于窗口，未把提交时间当作原文发布日期，也未采用候选中的跨来源评分作为独立佐证。</p></section>
+<section id="main"><h2>今日重点 · 8 项</h2>
+<article data-type="official" data-publisher="Cloudflare Blog"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T14:02:57+00:00</p><h3>01 · Cloudflare Artifacts 正式可用：大量小仓库靠流式读写扩展</h3>
+<p><strong>事件简介：</strong>Cloudflare 宣布 Git 托管服务 Artifacts 向包括免费层在内的客户正式开放，并披露三个月扩至四千万仓库的工程经验。其负载主要是平台和代理按项目、会话创建的小仓库，优化重点是快速创建、仓库隔离和闲置成本。</p>
+<p><strong>技术机制：</strong>每个仓库由一个 Durable Object 承载，即带私有 SQLite 的轻量单线程服务。Git 压缩对象与提交、目录索引共存；推送边接收边校验、分批入库，完成前隐藏临时记录。重写后的 TypeScript 引擎沿用表结构，逐块处理数据，避免将整个推送留在内存。</p>
+<p><strong>实际影响：</strong>编辑判断：在线开发平台可从模板浅分叉出单次任务仓库，再通过 readFile、readTree 直接读取结果，无须仅为查文件启动容器；短期、单仓库令牌则限定每次代理会话的访问范围。</p>
+<p><strong>限制与来源：</strong>规模及延迟均为厂商披露。免费层每天一千次操作、总存储 100 MB、单仓库最多 32 MB；表中的仓库数量限制仍标为即将推出。本文不把其小仓库经验外推为任意大型代码库的性能保证。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="Cloudflare Blog"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T14:00:00+00:00</p><h3>02 · Cloud Workload Security 公测：在云 API 执行前检查参数</h3>
+<p><strong>事件简介：</strong>Cloudflare 推出 Cloud Workload Security（CWS）公开 beta，支持 AWS、Google Cloud 和 Cloudflare API。它把检查点放到请求路径中：部署工具或应用请求违反策略时，先阻断并反馈，而不是等不安全资源创建后再报警。</p>
+<p><strong>技术机制：</strong>代理部署在客户环境，先把请求映射到具体云操作，再按调用者、账号或网络等过滤条件选策略。策略使用 Open Policy Agent 的 Rego 语言，例如拒绝 Redshift 创建请求中的公开访问参数；代理从控制面拉取配置，在本地作决定。</p>
+<p><strong>实际影响：</strong>编辑判断：Terraform 与 Python Boto3 都可能开放同一个安全组端口。按 ec2:AuthorizeSecurityGroupIngress 检查来源范围，可让两条部署路径共用参数规则，减少分别维护工具专用检查脚本的工作；云厂商原生权限仍继续适用。</p>
+<p><strong>限制与来源：</strong>当前为 beta，需部署代理并把相关流量送入它。公告明确由客户决定路由范围，因此未经过代理的请求不在这条检查路径内；操作映射更新与代理版本独立分发。案例是官方演示，本期未验证覆盖率或部署开销。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/introducing-cloud-workload-security/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="Meta Engineering"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T18:00:32+00:00</p><h3>03 · Meta 披露 OHTTP 实现：让请求内容与来源地址分开可见</h3>
+<p><strong>事件简介：</strong>Meta 介绍 WhatsApp 和 Messenger 部分隐私功能使用的 Oblivious HTTP（OHTTP）实现，包括消息私密处理和恶意链接检查。目标是减少单一参与方把用户身份与请求关联的能力，并非宣布所有产品流量都已采用它。</p>
+<p><strong>技术机制：</strong>客户端把内部 HTTP 请求以混合公钥加密 HPKE 封装，经第三方中继交给 Meta 网关。中继看到来源 IP，却不能解密正文；网关解密请求，但看到的是中继地址。匿名凭证负责后续认证，Chunked OHTTP 分块传输响应，以支持较大的 AI 交互。</p>
+<p><strong>实际影响：</strong>编辑判断：实现消息摘要等隐私敏感服务时，可把“有权调用”和“哪位用户调用”分开处理。单一公共入口及第三方分发、由 Meta 签名的密钥配置，还用于减少按特定用户定向路由的机会。</p>
+<p><strong>限制与来源：</strong>中继仍可观察加密请求的大小和时序，增加网络跳数也影响延迟与可靠性。混合后量子 HPKE、多供应商覆盖等仍是后续计划；文章披露的是架构与部署方经验，本期未做独立流量分析。</p>
+<p class="sources"><a href="https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="AWS News"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T21:22:00+00:00</p><h3>04 · OpenSearch 托管域：直接把 S3 结构化记录纳入搜索</h3>
+<p><strong>事件简介：</strong>Amazon OpenSearch Service 的托管域新增 S3 结构化数据智能摄取。管理员在控制台指定域和存储桶，或调用一次 API，即可启动导入，不必另建和运行一条摄取流水线。它面向已有日志、事件和记录需要进入搜索索引的团队。</p>
+<p><strong>技术机制：</strong>服务读取 JSON、逐行 JSON 的 NDJSON 和 JSON 数组对象，应用所选转换并建立索引。可选的语义增强生成稀疏向量表示，让同批记录同时支持语义搜索、关键词查询与聚合；job 处理迁移或回填，stream 持续跟进新数据。</p>
+<p><strong>实际影响：</strong>编辑判断：将应用归档日志接入检索时，团队可以先回填旧记录，再持续导入新增对象，少维护一套单独的管道服务。来源桶可跨账号，访问控制沿用域的细粒度权限。</p>
+<p><strong>限制与来源：</strong>公告仅列北弗吉尼亚、俄亥俄、俄勒冈、爱尔兰、法兰克福、斯德哥尔摩和东京七个区域。处理能力受域实例计算容量约束，不能把免管流水线理解为无限吞吐；完成后停止消耗处理资源不等于存储或查询免费。</p>
+<p class="sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3">官方原始正文</a></p></article>
+<article data-type="official" data-publisher="Grafana Labs"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T16:54:10+00:00</p><h3>05 · Grafana O11y-1 Flash：开放可观测任务专用模型权重</h3>
+<p><strong>事件简介：</strong>Grafana 发布 O11y-1 Flash，开放 BF16 及较低精度 FP8 权重，采用 Apache 2.0 许可。它基于 Qwen3.8-27B，面向要在自有设施上生成仪表盘、写查询和调查故障的团队；这是专用模型发布。</p>
+<p><strong>技术机制：</strong>项目用 LoRA，即保留基础模型并训练较小附加参数的方式，学习合成可观测任务产生的完整代理轨迹，含工具定义、调用与结果。使用时还需模型服务、代理运行环境和 Grafana MCP 服务；MCP 是模型客户端连接外部工具的协议。</p>
+<p><strong>实际影响：</strong>编辑判断：维护 Loki 日志、Tempo 追踪和 Mimir 指标的团队，可让代理探索现有信号并生成面板初稿，再逐条核对查询，减少手动寻找数据源和拼装面板的起步工作。</p>
+<p><strong>限制与来源：</strong>厂商在 64 项任务上按三次全通过计，BF16 完成 52 项；基线与微调模型由不同供应商托管，无法完全隔离权重效果。FP8 尚未完成完整基准，30.9 GB 文件也不是显存下限；输出仍可能错误，写入权限和验证应由外部系统控制。</p>
+<p class="sources"><a href="https://grafana.com/blog/introducing-grafana-o11y-1-flash/">官方原始正文</a></p></article>
+<article data-type="project_trending" data-publisher="ccfos"><p class="meta">GitHub Trending Daily (Chinese) 前十 · 生成时当前榜单补充 · 项目发现</p><h3>06 · Nightingale：沿已有数据源集中管理告警与通知</h3>
+<p><strong>简介：</strong>ccfos/nightingale 是可自托管的开源告警平台，面向已有监控设施的运维团队。它连接 Prometheus、Loki、ClickHouse 等来源，统一规则计算、事件处理和通知路由；不要求搬走原有监控数据，也可保留 Grafana 面板。</p>
+<p><strong>技术特点：</strong>规则按业务组和权限组织，通过 PromQL、日志查询或 SQL 定义条件。执行记录保存查询与结果，再沿事件流水线改写标签、静默或路由通知；内置 AI 助手可调用工具排查，外部助手也能通过 /mcp 接入，默认只开放读工具。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：收到“告警没发到群里”的工单时，团队可沿规则计算、静默设置、事件处理和投递记录逐段检查，减少跨几个系统拼接证据的工作。内置助手生成或修改已有规则时会呈现拟议变化供确认。</p>
+<p><strong>限制与来源：</strong>README 明确不内置规则修订历史与回滚；Prometheus 规则导入也不等于完整转换 alertmanager.yml。多实例须共用元数据库及 Redis，并使用外部时序存储；排班、升级与响应流程仍需连接专门的值班平台。</p>
+<p class="sources"><a href="https://github.com/ccfos/nightingale">当前 README：介绍、机制、用法与边界</a></p></article>
+<article data-type="project_trending" data-publisher="iDvel"><p class="meta">GitHub Trending Daily (Chinese) 前十 · 生成时当前榜单补充 · 项目发现</p><h3>07 · 雾凇拼音：用可维护词库与配置提供离线中文输入</h3>
+<p><strong>简介：</strong>iDvel/rime-ice 是简体中文 Rime 输入法配置，提供全拼、常见双拼、词库和扩展功能。它供希望离线输入并自行定制的用户使用，适配小狼毫、鼠须管、Fcitx5、iBus 等客户端；须先安装相应 Rime 应用。</p>
+<p><strong>技术特点：</strong>词库分为基础、扩展及英文等层次，维护注音、词频和错别字；Lua 扩展实现日期、拆字反查等输入。个性化可以写入 .custom.yaml 补丁覆盖选项，词库则通过 plum 更新，避免直接修改上游文件后被更新覆盖。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：在 Windows 与 Linux 间工作的开发者，可选同一种双拼和自定义短语，再按各前端配置外观。共用词库、把个人设置留在补丁中，可减少每台机器重新整理词表及更新后恢复偏好的工作。</p>
+<p><strong>限制与来源：</strong>语法模型要额外安装文件和补丁，作者不保证所有输入都更准确。Linux 的部分功能依赖 librime-lua；缺字体会出现方块，皮肤配置也不跨前端通用。项目为 GPL-3.0-only，离线能力与用法以当前 README 为据。</p>
+<p class="sources"><a href="https://github.com/iDvel/rime-ice">当前 README：介绍、机制、用法与边界</a></p></article>
+<article data-type="project_trending" data-publisher="forcedotcom"><p class="meta">GitHub Trending Daily 前十 · 生成时当前榜单补充 · 项目发现</p><h3>08 · Salesforce Skills：把平台开发步骤接入编码助手</h3>
+<p><strong>简介：</strong>forcedotcom/sf-skills 是 Salesforce 与社区维护的技能、插件及示例库，服务于在 Salesforce 平台构建应用的开发者。内容覆盖 Apex 服务端代码、Flow 自动化、对象字段和权限集；可安装独立技能，也可用 Development 插件连接现有 DX 项目与已授权组织。</p>
+<p><strong>技术特点：</strong>技能目录以 SKILL.md 保存流程，另配脚本、参考资料与模板。Development 插件再组合 Salesforce CLI、元数据 MCP 和本地语言服务；在支持的客户端中，启动钩子识别组织上下文，部署钩子检查生产目标与 Apex 诊断。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：为业务新增 Project__c 对象和字段后，可继续按相应技能生成测试、运行检查并验证部署，少重复向助手说明平台元数据格式与命令顺序。插件依赖项目与组织上下文来确定操作对象。</p>
+<p><strong>限制与来源：</strong>库会频繁重命名或调整，不享有正式平台 API 的稳定性保证。独立技能不含插件专用命令；Codex 支持仍为 beta，要求规定版本和 POSIX 环境，且 Claude 专用代理、钩子不会自动迁移到其他客户端。</p>
+<p class="sources"><a href="https://github.com/forcedotcom/sf-skills">当前 README：介绍、机制、用法与边界</a> · <a href="https://github.com/forcedotcom/sf-skills/blob/main/plugins/builder/salesforce-development/README.md">Development 插件：流程、钩子及客户端限制</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-type="project_trending" data-publisher="MiniMax-AI"><p class="meta">GitHub Trending Daily 前十 · 生成时当前榜单补充 · 项目发现</p><h3>09 · MiniMax Code：把批量工具处理与长任务状态放进本地运行时</h3>
+<p><strong>简介：</strong>MiniMax-AI/minimax-code 是编码代理的终端界面、无界面 CLI 与本地运行时，也提供 TypeScript、Python SDK 和编辑器 ACP 接口。开发者可使用 MiniMax 账号或兼容协议的自备密钥，将同类会话接入交互开发及持续集成。</p>
+<p><strong>技术特点：</strong>默认的 run_code 让代理在 QuickJS WebAssembly 执行器里编排工具调用，先批量读取、检索并过滤输出，再把精简结果送给模型。预览中的 Bunny 用 SQLite 保存任务账本，并按段压缩对话，用 Spaces 和交付物浏览器组织长期工作。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：排查大型测试失败时，可先在工具侧筛选多份日志，减少模型逐轮读取重复输出；继续任务时可沿保存的会话和工作状态接续，而不是重述全部背景。</p>
+<p><strong>限制与来源：</strong>README 的节省词元数字是作者评测，本期未复测。公开构建的 Bunny 受账号灰度策略限制，桌面界面源码也不在此库。后续应看第三方长任务中的交付正确率、人工监督时间，以及账本压缩后能否可靠恢复任务。</p>
+<p class="sources"><a href="https://github.com/MiniMax-AI/minimax-code">当前 README：介绍、机制、用法与边界</a></p></article>
+<article data-type="official" data-publisher="Grafana Labs"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-10T16:54:05+00:00</p><h3>10 · Grafana Gavel-1：专门判断代理有没有完成用户要求</h3>
+<p><strong>事件简介：</strong>Grafana 发布 Gavel-1 决策模型系列：最大版本在 Grafana Cloud 私有预览，5B 的 Flash 与 2B 的 Nano 开放 Apache 2.0 权重。它读取代理会话，判断回答是否满足任务，用于发现没有报错却给错结果的静默失败。</p>
+<p><strong>技术机制：</strong>系列在既有决策模型上用 LoRA 微调，以带已知评分的合成会话训练。推断直接给出失败、部分完成、通过三类概率；团队按阈值把可疑会话送人工复核，自托管结果也可作为自定义评分写入 Agent Observability。</p>
+<p><strong>实际影响：</strong>编辑判断：用户只要求严重支付告警，助手却混入普通警告时，HTTP 请求可能全部成功。会话评估可检查任务约束，帮助人工优先阅读可能偏离要求的记录，而非仅看接口成功率。</p>
+<p><strong>限制与来源：</strong>内部 JudgeBench 不能独立复现，概率也未完全校准；作者明确 Nano 会放过 45% 的坏会话，尚不可靠。后续应看自有标注数据上的漏检、误报与阈值校准；自托管成本还须按真实 GPU 利用率核算，不能直接套用满载估计。</p>
+<p class="sources"><a href="https://grafana.com/blog/introducing-gavel-1/">官方原始正文</a></p></article>
+</section>
+<footer><p>七日去重：已逐篇读取 2026-12-04 至 12-10 的全部七份现存报告，按规范化主 URL、GitHub owner/repository 和底层主题比对。排除已报 LangBot、Hindsight、Context Mode、Bili23-Downloader 及 security-audit-skill 等；历史失败清单中的提及不算已报道。本期无重复条目。Gavel-1 是专用决策模型发布，区别于昨日人工评审队列；OHTTP 是请求隐私架构，区别于此前密码分析与广告优化主题。</p><p>来源核验：采集器收集 111 个候选，JSON 保留 49 项，未报告来源组失败。21 次 MCP 读取均被调用环境取消，返回“interactive approval is unavailable in exec mode”，未取得正文，不能据此判定网站下线。随后使用工作流提供的带内置重试 curl，读取 18 个候选主页面、中文日榜和 Salesforce 插件 README，均取得正文；未添加缓存或对失败网站反复重试。</p><p>四个入选仓库均核读当前 README 的介绍、动机、机制、用法与限制，Salesforce 另读插件说明。支持正文、URL、摘录及筛选记录保存在 work/tech-trends-2026-12-11/。能力、规模和评测数字属于原作者披露，本期未运行项目或独立复测，推论已标为编辑判断。原始预览和候选 JSON 仅作证据。</p><p>报告、轻量入口和索引留在工作树，交由后续工作流提交；本次未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
