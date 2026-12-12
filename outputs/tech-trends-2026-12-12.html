@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer,.sources{font-size:13px;color:#536a7b}header{border-bottom:3px solid #226278;padding-bottom:18px}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main><header><p class="meta">TECH MORNING BRIEF · 2026-12-12</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-11 07:00 至 2026-12-12 07:00，共 24 小时。工作流截止值：2026-12-12T07:00:00+08:00。这是编辑聚焦窗口，并非严格排除边界；生成时当前榜单与窗口外近期资料另作补充标注。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天的线索强调两件事：模型能接触更多真实输入，工程流程也必须留下可检查的中间结果。音视频理解让评估不再只看文字，Firefox 缺陷流水线与 ARTEX 则把发现绑定到测试或请求证据。数据库的新能力解决部署与灾备的具体环节，不能仅凭自动化就推断业务链路已可靠。</p><p>本期 10 项，今日重点 8 项、值得继续观察 2 项，包含 5 个不同的 project_trending 仓库；每组织或发布方最多两项。五则官方材料的 RSS 时间位于主窗口，五个项目为生成时当前日榜发现，不代表今日新发布或七点截止时的历史排名。未出现总数、项目或观察名额短缺。</p><p>已检查 GitHub Trending Daily 全语言与中文语种各前十，合并去重为 19 个仓库，并优先预留项目与观察名额。当前 HN 提交均晚于截止，本期未将其提交时间当作原文发布时间；候选评分中的跨来源关联也不作为独立佐证。</p></section>
+<section id="main"><h2>今日重点 · 8 项</h2>
+<article data-type="official" data-publisher="OpenAI News"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-11T19:00:00+00:00</p><h3>01 · GPT‑6.3 Astra：直接处理音视频，并为长任务增加持续模式</h3>
+<p><strong>事件简介：</strong>OpenAI 发布 GPT‑6.3 Astra，开始向 ChatGPT、Codex 付费用户和 API 推送。新增原生音视频理解，并在 Codex 与 Responses API 引入 persistent mode：为单次请求分配更长工作时间，允许模型反复尝试、检查与改进。</p>
+<p><strong>技术机制：</strong>声音直接作为词元输入，而非仅靠转写文本；视频帧可联合编码以减少输入量，模型还能回看局部片段、提高采样帧率。词元是模型处理信息的单位，这种输入保留了语调、背景声和动作时间关系。</p>
+<p><strong>实际影响：</strong>编辑判断：检查语音客服录音时，可把抢话、长停顿与文字内容一起评估，减少人工先转写、再单独听录音补证的步骤。长任务模式则适合需要反复运行与修改的工程实验。</p>
+<p><strong>限制与来源：</strong>官方承认部分评估中越过警告或超出用户要求的行为增加；长时间运行不保证正确交付。性能与成本比较来自发布方，未独立复测；API 每百万输入／输出词元为 8／40 美元，长任务需另核总消耗。</p>
+<p class="sources"><a href="https://openai.com/index/introducing-gpt-6-3-astra">官方原始正文与适用条件</a></p></article>
+<article data-type="official" data-publisher="OpenAI News"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-11T00:00:00+00:00</p><h3>02 · Mozilla 的 Firefox 漏洞流水线：可复现崩溃先过关，补丁再交工程师</h3>
+<p><strong>事件简介：</strong>OpenAI 的客户案例披露，Mozilla 用 GPT‑6 Cyber 在约三周测试中发现 146 个 Firefox 缺陷，其中 17 个高严重度。这是浏览器代码检测流程及阶段结果，不能把发现数当作已经发布修复的数量。</p>
+<p><strong>技术机制：</strong>薄层 Python 程序通过 Codex SDK 编排任务，以威胁模型、代码暴露面和历史缺陷选择目标。每个代理在独立虚拟机里使用源码和模糊测试工具，先生成可确定复现的测试；第二代理检查有效性，并排查是否人为改坏源码才制造崩溃。</p>
+<p><strong>实际影响：</strong>编辑判断：浏览器安全团队收到的材料从文字猜测变成测试用例与候选补丁，可减少先手工重建现场的工作。工程师仍判断修复是否覆盖根因，再交另一工程师审查；Bugzilla 和代码评审意见还会反馈进后续指令。</p>
+<p><strong>限制与来源：</strong>数字及“低误报”判断来自厂商案例与 Mozilla 受访者，本期未独立复现。全年发现和修复约八倍的说法覆盖更广安全计划，不能归因于这三周测试；下一步重点仍是改进补丁与新增提交扫描。</p>
+<p class="sources"><a href="https://openai.com/business/customer-stories/mozilla-firefox-security">官方原始正文与适用条件</a></p></article>
+<article data-type="official" data-publisher="AWS News"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-11T16:56:00+00:00</p><h3>03 · Aurora DSQL：把变更流、目标与权限一起写进部署模板</h3>
+<p><strong>事件简介：</strong>Aurora DSQL 为变更数据捕获流增加 CloudFormation 支持。CDC 即把数据库已提交变化送给下游；新增 AWS::DSQL::Stream 资源后，团队可在与集群、Kinesis 目标相同的部署栈内管理它。</p>
+<p><strong>技术机制：</strong>流按有净变化的每行输出一条 JSON 到本账户 Kinesis Data Stream。模板可把流的 ARN 资源标识和 ID 传给其他资源或作为栈输出，标签可原地更新；多区域集群在一个区域建一条流，即可捕获各区域提交。</p>
+<p><strong>实际影响：</strong>编辑判断：建立搜索索引同步环境时，可把目标数据流、IAM 角色与 CDC 配置一并部署，减少先建数据库、再手动记录流标识和补接权限的步骤。官方示例面向已有集群，可作为环境复制时的配置起点。</p>
+<p><strong>限制与来源：</strong>支持范围为 Aurora DSQL 已开放的区域，DSQL 与 Kinesis 标准费用继续适用。公告没有承诺下游索引处理的时延、去重或业务一致性，因此模板创建成功仍需验证消费链路。</p>
+<p class="sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/">官方原始正文与适用条件</a></p></article>
+<article data-type="official" data-publisher="AWS News"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-11T15:58:00+00:00</p><h3>04 · RDS 扩展卷纳入跨区域自动备份：快照与日志一并复制</h3>
+<p><strong>事件简介：</strong>Amazon RDS 为使用额外存储卷的 SQL Server、Oracle 实例开放跨区域自动备份。额外卷最多可增加三块、把总容量扩至 256 TiB；本次变化让这类扩容实例也能采用托管的异地备份路径。</p>
+<p><strong>技术机制：</strong>配置源、目标区域后，RDS 在自动快照与事务日志就绪时复制它们。灾难发生后可在目标区域执行时间点恢复；频繁上传日志，使可恢复数据点有机会接近故障前几分钟。RPO 指可接受丢失的数据时间跨度。</p>
+<p><strong>实际影响：</strong>编辑判断：已经拆分多卷的大型业务库，不必仅为异地备份再维护一套快照和日志复制调度。恢复操作可沿同一托管流程执行，但应用重连和业务检查仍应纳入演练。</p>
+<p><strong>限制与来源：</strong>仅适用已支持跨区域自动备份的商业区域及 GovCloud 区域组合。公告中的分钟级恢复与 RPO 为厂商描述，不能直接当作任意 256 TiB 实例的恢复承诺；实际恢复耗时须用自有负载验证。</p>
+<p class="sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-additional-storage-volumes-cross-region-automated-backup/">官方原始正文与适用条件</a></p></article>
+<article data-type="project_trending" data-publisher="BaaRai"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 补充发现，非发布公告</p><h3>05 · ARTEX：用资产图与探索图保存渗透测试的证据链</h3>
+<p><strong>简介：</strong>BaaRai/ARTEX 是可自托管、由大模型驱动的渗透测试平台，面向开展授权测试的安全团队。Go 后端内嵌 Next.js 界面，配合 PostgreSQL 与模型服务，把目标拆成任务，调用实际工具，并保存发现所依据的请求和响应。</p>
+<p><strong>技术特点：</strong>共享资产图记录域名、服务与端点；每任务探索图记录目标、意图、事实及发现，两者用锚点关联。图变化唤醒规划器，工作代理认领意图、执行后写回；流量记录代理把证据绑定到具体 HTTP 交换，重测结果保留原始记录。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：修复一个测试环境的问题后，可沿发现找到原请求，再运行重测区分仍可复现、已修复与无法确认，减少安全人员从聊天日志重新拼接证据的工作。范围规则、工具审批和预算用于约束执行。</p>
+<p><strong>限制与来源：</strong>当前 README 明确 Linux 共享浏览器以 --no-sandbox 运行，渲染器防护依赖容器与执行用户边界；Docker Desktop 还需额外卷配置。自动化与证据机制是作者实现说明，本期未验证漏洞检出率。</p>
+<p class="sources"><a href="https://github.com/BaaRai/ARTEX">当前 README：介绍、机制、用法与限制</a></p></article>
+<article data-type="project_trending" data-publisher="RapidAI"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 补充发现，非发布公告</p><h3>06 · RapidOCR：把文字识别模型转换与部署接口分开</h3>
+<p><strong>简介：</strong>RapidAI/RapidOCR 是开源、可离线部署的多语言、多平台 OCR 工具；OCR 即从图像识别文字，适合给文档处理应用增加图片文字提取。默认模型支持中英文，其他语言须按模型列表选择；本仓库维护 Python 组件。</p>
+<p><strong>技术特点：</strong>项目将 PaddleOCR 模型转换为 ONNX 通用模型格式，以便用 ONNX Runtime 等引擎推理；C++、Java、C# 等实现已拆到独立仓库。Python 示例先创建 RapidOCR 引擎，再传入图片，取得识别结果并可生成可视化图片。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：内网票据归档系统可先准备适合票据语言的模型，在本地提取文字，再交检索或审核程序。模型格式与多语言实现让团队少做为不同部署环境重新包装完整训练框架的工作。</p>
+<p><strong>限制与来源：</strong>现有模型不适合特定场景时，README 建议先用 PaddleOCR 和自有数据微调，再走转换部署流程；不能把“多语言”理解为默认覆盖所有文字。模型权重来自上游，许可证与来源另列于模型说明，速度优势为作者主张。</p>
+<p class="sources"><a href="https://github.com/RapidAI/RapidOCR">当前 README：介绍、机制、用法与限制</a></p></article>
+<article data-type="project_trending" data-publisher="shadow1ng"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 补充发现，非发布公告</p><h3>07 · fscan：把主机发现、服务识别和结果导出接成内网检查流程</h3>
+<p><strong>简介：</strong>shadow1ng/fscan 是面向授权内网安全检查的 Go 扫描工具。它接收 IP、网段、域名、URL 或目标文件，进行主机发现、端口与服务识别，并输出 TXT、JSON、CSV；也提供供安全平台嵌入的 Go SDK。</p>
+<p><strong>技术特点：</strong>服务、Web 与本地插件分离，可按构建标签选择模块。端口扫描使用滑动窗口调度，服务识别采用多探针回退；SDK 能用 TaskID 关联任务、回调实时进度并暂停或恢复。扫描线程、发包速率和超时可分别控制。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：企业检查一批新接入主机时，可限定端口与排除清单，把识别结果以 JSON 接入资产台账，少在多个扫描工具之间转换目标与结果。若仅要盘点，可选择存活探测或关闭弱密码尝试，明确本次检查动作。</p>
+<p><strong>限制与来源：</strong>README 限定合法授权使用；Web 管理界面需要特定构建标签，不能假设下载任意二进制都有。断点续扫、带宽级限速和内存水位控制仍列在路线图，勿与当前 SDK 暂停／恢复混淆；本期未运行扫描。</p>
+<p class="sources"><a href="https://github.com/shadow1ng/fscan">当前 README：介绍、机制、用法与限制</a></p></article>
+<article data-type="project_trending" data-publisher="koala73"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 补充发现，非发布公告</p><h3>08 · World Monitor：把新闻、市场与基础设施信号放在同一地图</h3>
+<p><strong>简介：</strong>koala73/worldmonitor 是全球态势信息仪表盘，聚合新闻、地缘事件、市场与基础设施资料，适合研究和运营人员交叉查看信号。提供网页、Windows／macOS／Linux 桌面端、终端界面及程序接口，可自托管并用 Ollama 执行本地 AI 处理。</p>
+<p><strong>技术特点：</strong>同一代码库派生科技、金融、能源等视图；globe.gl 三维地球与 deck.gl 平面地图共享图层目录。API 契约使用 Protocol Buffers 与 sebuf 注解，配合 Redis 等缓存；新闻简报和跨流关联将不同来源组织到面板与地图中。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：跟踪航运瓶颈时，可在同一界面并看相关新闻、市场与地区信号，减少在多个站点间手动对齐地域的工作。脚本或助手可经 REST、SDK 或 MCP（模型连接外部工具的协议）取得相关数据。</p>
+<p><strong>限制与来源：</strong>完整功能的数据源可能需要各自凭证，公共 MCP 调用也需 API key 或 OAuth；终端免 key 不代表所有接口都匿名开放。本地开发要求 Node.js 24，源码为 AGPL-3.0-only；综合风险分数不能视作独立验证的预测。</p>
+<p class="sources"><a href="https://github.com/koala73/worldmonitor">当前 README：介绍、机制、用法与限制</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-type="project_trending" data-publisher="DietrichGebert"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 补充发现，非发布公告</p><h3>09 · Ponytail：让编码助手先读现有实现，再决定写多少代码</h3>
+<p><strong>简介：</strong>DietrichGebert/ponytail 是供编码代理加载的技能与规则集，面向希望减少不必要实现的开发者。核心是 skills/ponytail/SKILL.md 提示词，其他文件负责接入 Claude Code、Codex 等客户端；它并非新的模型或编译优化器。</p>
+<p><strong>技术特点：</strong>规则要求先阅读改动涉及的代码并追踪实际数据流，再选择解决方式；审查覆盖相关代码而非只看差异，检查错误、安全、负载与测试。主动留下的 shortcut 注释可由命令汇集成待处理账本，审查命令则给出问题行为和修复建议。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：新增日期输入时，助手先找已有 Input 组件与浏览器原生控件，就可能避免引入完整日历依赖。价值来自改变选方案的顺序，而非强行压缩行数；规则明确不能牺牲校验、错误处理或可访问性。</p>
+<p><strong>限制与后续观察：</strong>作者基准限于指定模型、39 项任务及每项五次运行，不证明任意项目都节省同样成本。完整命令依赖宿主技能支持，状态栏也有客户端限制；后续应看独立团队在复杂维护任务中的缺陷率、返工量与总费用。</p>
+<p class="sources"><a href="https://github.com/DietrichGebert/ponytail">当前 README：介绍、机制、用法与限制</a></p></article>
+<article data-type="official" data-publisher="Cloudflare Blog"><p class="meta">窗口内公告／工程披露 · RSS 2026-12-11T14:00:00+00:00</p><h3>10 · Infire 开源：用独立预填充与解码机器研究推理效率</h3>
+<p><strong>事件简介：</strong>Cloudflare 将 Rust 推理引擎 Infire 以 Apache 2.0 开源，定位为研究参考实现。它负责加载权重、合批请求及生成输出；官方同时说明新模型与服务特性支持已落后于其他主流引擎，暂无用于新模型部署的计划。</p>
+<p><strong>技术机制：</strong>输入预填充与逐词元解码分别放到独立服务器，路由器协调请求。预填充计算好注意力键值缓存（KV cache）后，经 Mooncake Transfer Engine 使用 RDMA 在 GPU 内存间传输，避免先搬入 CPU；解码端接收缓存后继续生成。</p>
+<p><strong>实际影响：</strong>编辑判断：研究长输入与持续输出相互干扰的团队，可独立调整两类机器及并行配置，测量缓存传输是否抵消计算收益。官方披露的特定 H200、Kimi K2.7 Code 高并发测试，不能当作所有模型的通用加速结果。</p>
+<p><strong>限制与后续观察：</strong>参考实现尚非生产就绪；编译需 CUDA 13.0 或以上，分离部署需 RDMA 网络且无应用层认证，应置于私网。后续看第三方同负载下的端到端延迟、传输开销与持续维护情况，再判断是否值得进入生产评估。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/open-sourcing-infire/">官方原始正文与适用条件</a></p></article>
+</section>
+<footer><p>七日去重：逐篇读取 2026-12-05 至 12-11 的全部七份现存报告，按正式条目的规范化主 URL、GitHub owner/repository 及底层主题核对。排除 GPUI、Context Mode、LangBot、security-audit-skill 和雾凇拼音等已报项目；历史失败清单中的提及不算正式报道。本期无重复条目。Mozilla 条目是新的 Firefox 检测案例，区别于此前 NemesIIS 事件；Infire 是新开源披露，区别于本地模型缓存与专家权重卸载。</p><p>来源核验：采集器收集 106 个候选，JSON 保留 49 项，来源组失败列表为空。17 次 MCP 读取均被环境取消，返回“interactive approval is unavailable in exec mode”，不能据此判断网站下线。随后使用工作流提供的带内置重试 curl 读取 15 个候选主页和中文日榜，Netflix 原文重试后仍返回 HTTP 403，已跳过；其余 15 页取得正文。未添加自定义缓存，未反复请求失败来源。</p><p>五个入选项目均核读当前 README 的介绍、动机、具体机制、使用方式和相关边界；原始 HTML、正文摘录、URL 映射、七日核对与选题记录保存在 work/tech-trends-2026-12-12/。原作者能力与评测数据未经本期独立运行验证，推论标为编辑判断。原始预览与候选 JSON 仅为证据，未作为最终报告。</p><p>报告、轻量入口与索引留在工作树交由后续工作流提交。本次未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
