@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Morning Brief</title>
+<style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer,.sources{font-size:13px;color:#536a7b}header{border-bottom:3px solid #226278;padding-bottom:18px}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style>
+</head>
+<body><main>
+<header>
+<p class="meta">Tech Morning Brief · 2026-12-13</p>
+<h1>科技趋势晨报</h1>
+<p>主观察窗口为北京时间 2026-12-12 07:00 至 2026-12-13 07:00，共 24 小时。窗口用于确定编辑重点。窗口外的近期原文和生成时看到的当前榜单均有单独标注，榜单不代表早上七点的历史排名或项目发布。</p>
+<nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav>
+</header>
+<section class="overview" aria-labelledby="overview-heading">
+<h2 id="overview-heading">中文编辑概览</h2>
+<p>今天的工程线索集中在替换系统组件时如何验证结果。Cloudflare 给出证书链重签范围和期限，GitHub 的区域迁移复盘则显示，服务恢复后还要检查被旧任务占住的部署并发组。两条案例都给运维团队留下了可以逐项核对的对象。</p>
+<p>本期共 10 项，含 5 个 GitHub 日榜仓库和 3 项后续观察。采集器给出的入选 RSS 原文时间均早于主窗口，本期将它们作为近期补充。Hacker News 当期讨论用于发现文件管理器，原文核读以项目站点为准。</p>
+</section>
+<section id="main" aria-labelledby="main-heading"><h2 id="main-heading">今日重点 · 7 项</h2>
+<article data-type="official" data-publisher="Cloudflare">
+<p class="meta">窗口外近期补充 · Cloudflare · RSS 北京时间 12-11 23:59</p>
+<h3>Cloudflare 将托管证书链从 P-256 迁至 P-384</h3>
+<p><strong>事件简介</strong>　Cloudflare 给出了此前后量子迁移路线图的具体执行安排。它将提前重签受影响的托管证书，计划在 2027 年 1 月 15 日前完成。网站自行上传的证书则由运营方负责检查和更换。</p>
+<p><strong>技术机制</strong>　浏览器即将拒绝使用 P-256 签名密钥的证书颁发机构所签发的证书链。Cloudflare 将这些链迁到 P-384，同时更换叶证书的密钥。P-384 仍属传统椭圆曲线方案。为控制签名开销，团队为 BoringSSL 编写了 x86-64 和 Arm64 汇编优化，含有限域运算和常数时间求逆。</p>
+<p><strong>实际影响</strong>　编辑判断：运营团队可以按域名区分托管与自管证书，从自管证书的完整链查找 P-256 颁发机构密钥，再安排重签和客户端测试。此前的报道给出整体迁移方向，这次新增的是具体重签范围、交付日期和签名优化。</p>
+<p><strong>限制与来源</strong>　官方列出的 Windows 期限为 2027 年 2 月 23 日。官方所述 14 倍加速来自 BoringSSL 签名微基准，不能直接换算成连接延迟。优化仍在上游审查。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/pq-your-domain/">发布方原文</a></p></article>
+<article data-type="official" data-publisher="GitHub">
+<p class="meta">窗口外近期补充 · GitHub · RSS 北京时间 12-10 09:36</p>
+<h3>GitHub 可用性月报披露区域迁移中的重试放大</h3>
+<p><strong>事件简介</strong>　GitHub 的 11 月月报记录五起服务降级，并披露 12 月 5 日把仓库、议题、拉取请求和登录等服务背后六个紧密耦合的核心数据库一起迁往 Azure Central US。迁移后，51 个生产 MySQL 主库中有 46 个位于 Azure。</p>
+<p><strong>技术机制</strong>　11 月 9 日的一次 Actions 迁移改变了内部限流计数的范围，新区域配置的额度过低。服务收到限流响应时持续重试，进一步挤占额度，导致任务创建和状态更新失败。工程团队先把流量移回旧区域，恢复后再释放仍占用并发组的任务。</p>
+<p><strong>实际影响</strong>　编辑判断：依赖 Actions 部署的团队可以把任务能否创建、状态是否更新、并发组能否释放纳入故障核对。API 恢复后继续检查并发组，可及早发现新部署仍在排队的情况。</p>
+<p><strong>限制与来源</strong>　影响范围来自 GitHub，峰值约 65% 的工作流运行受影响。发布时东部新区仅承接约 1% 的流量且限读，月报中的扩容目标仍待后续验证。</p>
+<p class="sources"><a href="https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/">发布方原文</a></p></article>
+<article data-type="official" data-publisher="Grafana Labs">
+<p class="meta">窗口外近期补充 · Grafana Labs · RSS 北京时间 12-11 18:29</p>
+<h3>松下互联保留采集器，合并开发与生产监控</h3>
+<p><strong>事件简介</strong>　Grafana Labs 宣布，松下互联的云工程中心选用 Grafana Cloud，统一公共 SaaS 平台的开发和生产监控，并计划观察客户产品中内置的 AI 代理。这是一项采用公告，文中也披露了概念验证阶段的使用反馈。</p>
+<p><strong>技术机制</strong>　Azure 上的 Kubernetes 平台继续使用 OpenTelemetry Collector，也就是接收、处理和转发运行数据的采集器。应用监控与代理的模型调用、工具执行记录进入同一监控平台，后者还呈现耗时、模型处理的词元数量和成本。</p>
+<p><strong>实际影响</strong>　编辑判断：如果某项客户操作变慢，值班工程师可先用应用请求记录定位时间段，再查看对应代理步骤的耗时，区分排查重点是基础设施还是模型与工具调用。保留原有采集器也减少了替换埋点和转发链路的工作。</p>
+<p><strong>限制与来源</strong>　厂商公告给出了架构和试用反馈，未公布生产环境的排障耗时、数据保留策略或节省金额。采集数据可见并不等于模型输出质量已获得验证。</p>
+<p class="sources"><a href="https://grafana.com/blog/jp-panasonic-connect-selects-grafana-cloud-as-the-unified-observability-platform/">发布方原文</a></p></article>
+<article data-type="project_trending" data-publisher="YunaiV">
+<p class="meta">生成时当前榜单 · GitHub Trending Daily / 中文语种</p>
+<h3>芋道把数据库表转成后台管理功能的起始代码</h3>
+<p><strong>简介</strong>　芋道是面向 Java 团队的后台开发平台。它用 Spring Boot 提供后端模块，并为管理界面提供 Vue 实现。开发者可从带系统管理和基础设施的精简版起步，也可选择包含工作流、支付和报表的完整版。</p>
+<p><strong>技术特点</strong>　生成器支持单表、树表和主子表，可产出 Java 后端、Vue 页面、SQL 脚本和接口文档。内置租户管理可按套餐配置菜单与操作权限，审批则由 Flowable 流程引擎处理，可在界面中设计流程与分配任务。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：做采购后台时，团队可用主子表描述采购单及其明细，先生成数据维护页面与接口，再编写入库校验和权限规则，省去在前后端重复搭建相同的数据结构。</p>
+<p><strong>限制与来源</strong>　README 的版本表把不同 JDK 和 Spring Boot 版本分在不同分支。精简版不带工作流和支付。生成器覆盖常见表型，定制业务校验与权限仍需团队实现和验证。</p>
+<p class="sources"><a href="https://github.com/YunaiV/ruoyi-vue-pro">当前 README</a> · <a href="https://github.com/YunaiV/ruoyi-vue-pro#-版本说明">版本说明</a> · <a href="https://github.com/YunaiV/ruoyi-vue-pro#-平台简介">平台简介</a></p></article>
+<article data-type="project_trending" data-publisher="lizhipay">
+<p class="meta">生成时当前榜单 · GitHub Trending Daily / 中文语种</p>
+<h3>异次元店铺用支付插件和流程钩子连接数字交付</h3>
+<p><strong>简介</strong>　异次元店铺是基于 PHP 8 的开源个人店铺系统，供开发者研究数字商品下单与交付。系统管理订单、商品规格和预存卡密，付款后可以自动发码，也能保留人工交付流程。</p>
+<p><strong>技术特点</strong>　支付渠道由插件接入，订单与交付流程提供可插入自定义逻辑的钩子。一次交易可沿同一订单走完付款和交付，插件在发货阶段可以继续调用外部系统。Docker 镜像打包了 MariaDB 和 Redis，并把站点数据保存在持久卷中。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：实现软件授权原型时，开发者可以维护商品和订单，把支付接入交给一个插件，再让交付钩子把订单信息传给授权服务，省去另建订单页面和手工核对每笔支付。</p>
+<p><strong>限制与来源</strong>　README 要求挂载数据卷，手工安装需满足 PHP 扩展及数据库要求。作者也限定了未经合法资质的商业使用。支付回调和外部授权一致性需要部署方验证。</p>
+<p class="sources"><a href="https://github.com/lizhipay/acg-faka">当前 README</a> · <a href="https://github.com/lizhipay/acg-faka#功能一览">功能一览</a> · <a href="https://github.com/lizhipay/acg-faka#安装">安装</a></p></article>
+<article data-type="project_trending" data-publisher="PathOfBuildingCommunity">
+<p class="meta">生成时当前榜单 · GitHub Trending Daily / 全语言</p>
+<h3>Path of Building 2 展示角色数值如何算出</h3>
+<p><strong>简介</strong>　Path of Building 2 是《流放之路 2》的离线角色配装规划器。玩家可导入现有角色，或手动搭配技能、被动树与装备，用计算结果预估改动对伤害、生命和防御的影响。</p>
+<p><strong>技术特点</strong>　被动树、技能与装备编辑器共享同一套攻防计算。工具会计入光环、诅咒和敌人抗性等条件，并在明细页展示数值从何而来。它用蓝色与红色区分已支持和未支持的词缀，还能生成分享码供其他人加载同一套配置。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：换装备前，可在同一配置中替换一件物品，查看伤害变化究竟来自词缀、辅助技能还是敌人抗性假设。这能少做几轮游戏内试装，也方便别人用分享码核对计算条件。</p>
+<p><strong>限制与来源</strong>　README 提供安装向导或便携压缩包，并说明仅覆盖大部分被动和物品词缀。出现红色词缀时，应把结果视为当前模型下的估算。</p>
+<p class="sources"><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">当前 README</a> · <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2#download">download</a> · <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2#features">features</a></p></article>
+<article data-type="project_trending" data-publisher="Nous Research">
+<p class="meta">生成时当前榜单 · GitHub Trending Daily / 全语言</p>
+<h3>Hermes Agent 把完成任务的方法保存为可复用技能</h3>
+<p><strong>简介</strong>　Hermes Agent 是 Nous Research 为个人与开发者提供的助手，可从终端操作，也可通过消息网关连接 Telegram 等入口。执行环境与聊天入口可以分开，用户能在手机上联系部署在远端的助手。</p>
+<p><strong>技术特点</strong>　它可把复杂任务中形成的步骤保存为技能，并在使用过程中修订。需要找回先前决策时，项目用 SQLite 的 FTS5 全文检索定位历史会话，再交给语言模型概括。安装后可分别选择模型、启用工具和配置消息网关。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：重复整理周度构建报告时，可以让代理保留查找构建记录、处理失败项和生成摘要的步骤。下一周复用的是操作方法，输入仍是当周记录，减少逐次手写指令的工作。</p>
+<p><strong>限制与来源</strong>　模型与部分工具依赖所选服务，具体命令审批和执行隔离由设置决定。README 说明了技能生成和会话搜索能力，未给出长期自动修订的独立正确率。</p>
+<p class="sources"><a href="https://github.com/NousResearch/hermes-agent">当前 README</a> · <a href="https://github.com/NousResearch/hermes-agent#getting-started">getting started</a> · <a href="https://github.com/NousResearch/hermes-agent#documentation">documentation</a></p></article>
+</section>
+<section id="watch" aria-labelledby="watch-heading"><h2 id="watch-heading">值得继续观察 · 3 项</h2>
+<article data-type="project_trending" data-publisher="CopilotKit">
+<p class="meta">生成时当前榜单 · GitHub Trending Daily / 全语言</p>
+<h3>OpenBot 为已有代理提供共享界面和审批</h3>
+<p><strong>简介</strong>　OpenBot 是 CopilotKit 的自托管助手工作区，面向想把不同团队代理接入同一界面的组织。用户可在桌面或网页与内置及外接代理互动，并在需要时确认操作。</p>
+<p><strong>技术特点</strong>　后端用 AG-UI 接入代理的交互事件，用 MCP 连接工具，并在工作区 API 统一检查身份与操作权限。内置代理由后端执行，外接代理可保留原有运行平台。团队可用 Helm 部署，持久会话由单独授权的 CopilotKit Intelligence 提供。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：若财务问答和文档整理代理已经分别上线，团队可尝试共享会话界面与审批入口，减少各维护一套客户端的成本，并在同一入口检查哪些动作需要人确认。</p>
+<p><strong>限制与来源</strong>　开源模板采用 MIT，生产环境另需 Intelligence 许可。默认评估配置共享执行电脑，仅适合概念验证。后续关注独立团队的多用户部署记录，尤其是外接代理审批、文件隔离和审计事件是否能端到端对应。</p>
+<p class="sources"><a href="https://github.com/CopilotKit/OpenBot">当前 README</a> · <a href="https://github.com/CopilotKit/OpenBot#architecture">architecture</a> · <a href="https://github.com/CopilotKit/OpenBot#open-source-local-operation-and-licensing">open source local operation and licensing</a> · <a href="https://github.com/CopilotKit/OpenBot#deploy-on-kubernetes">deploy on kubernetes</a></p></article>
+<article data-type="current_discussion" data-publisher="rustyfiles">
+<p class="meta">生成时当前讨论 · Hacker News 发现 / 项目官网核读</p>
+<h3>rustyfiles 把磁盘等待从文件管理器界面移走</h3>
+<p><strong>简介</strong>　rustyfiles 是用 Rust 编写的 Windows 和 macOS 文件管理器，供经常浏览大型目录、压缩包或网络共享的用户使用。它提供并排浏览、批量重命名和文件预览。</p>
+<p><strong>技术特点</strong>　目录枚举、图标、缩略图和文件操作都在界面线程之外执行，慢磁盘请求可以继续跑，界面仍可处理输入。Windows 上的 DirectLook 把预览放在独立进程中，进一步隔开大视频或复杂文件的解码工作。</p>
+<p><strong>适用场景与价值</strong>　编辑判断：整理共享盘照片时，某个目录读得慢，用户仍可切换窗格或继续浏览已加载的列表。这个机制主要改善等待中的交互，复制完成时间仍受存储和网络影响。</p>
+<p><strong>限制与来源</strong>　作者测量使用单台机器和已缓存目录，部分对照的进程启动条件不同。macOS 版仍属测试，要求 macOS 26，且没有 Windows 的 DirectLook。后续关注独立冷缓存、慢共享盘与预览并发下的界面响应测量。</p>
+<p class="sources"><a href="https://rustyfiles.com">项目官网与测试条件</a></p></article>
+<article data-type="official" data-publisher="Meta Engineering">
+<p class="meta">窗口外近期补充 · Meta Engineering · RSS 北京时间 12-10 02:45</p>
+<h3>Meta 用跨设备时间线排查智能眼镜耗电回归</h3>
+<p><strong>事件简介</strong>　Meta 的工程播客介绍智能眼镜团队如何检查软件变更引入的耗电回归。前一集讨论电池硬件，本次公开简介聚焦功耗测量与质量验证流程。</p>
+<p><strong>技术机制</strong>　团队使用定制功率监测设备，并扩展性能追踪工具 Perfetto，把跨设备的执行记录放在同一条时间线上。公开简介还提到用机械臂进行质量测试，让实验能重复执行物理操作。</p>
+<p><strong>实际影响</strong>　编辑判断：比较同一操作在两个软件版本中的耗电时，团队可先重跑操作，再用时间线查看功率升高附近有哪些组件在工作。这样能缩小排查范围，避免在眼镜和伴随设备各自的日志里手动对时。</p>
+<p><strong>限制与来源</strong>　工程博客是播客导读，未披露采样精度、跨设备同步误差或任何通用节电幅度。后续应看公开的测试轨迹、重复测量方差及实际用户场景的续航对照。</p>
+<p class="sources"><a href="https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/">发布方原文</a></p></article>
+</section>
+<footer>
+<p>核对了 12 月 6 日至 12 日七份日报，以及 GitHub Trending Daily 全语言和中文语种各前十。两榜合并后有 19 个不同仓库。Cloudflare 条目延续 12 月 7 日的迁移主题，报道本次新增的重签范围、期限与工程改动。</p>
+<p>执行环境无法为 orz_fetch MCP 进行交互审批，原文改用工作流提供的 curl 核读。Netflix TechBlog 返回 HTTP 403，已略过。项目能力来自各自当前 README，测试结果按原发布方归属标注。</p>
+</footer>
+</main></body></html>
