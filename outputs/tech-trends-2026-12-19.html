@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="2026-12-19 中文 AI 策展科技趋势晨报"><title>Tech Morning Brief</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main><header><p class="meta">Tech Morning Brief · 2026-12-19</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-18 07:00 至 2026-12-19 07:00，共 24 小时。工作流截止值：2026-12-19T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界；生成时当前榜单作为补充发现单独标注。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header><section class="overview"><h2>中文编辑概览</h2><p>今天的工程主线是把隐含行为变成可以检查的边界：包版本读取必须明确分页，账户构建要主动锁定依赖，配置卷可以直接声明文件所有者。AI 应用则继续拆分输入处理、模型选择与界面执行；工具能运行之外，还需要知道资料去了哪里、状态如何保留、代理究竟修改了什么。</p><p>本期共 10 项：今日重点 8 项、值得继续观察 2 项，包含 4 个不同的 project_trending 仓库；每组织或发布方最多两项，无数量短缺。六篇官方材料的 RSS 时间位于主窗口，四个项目来自生成时当前 Daily 前十，只代表发现信号，不代表今天发布或七点截止时的历史排名。</p><p>已核对 GitHub Trending Daily 全语言与中文语种各前十，合并为 20 个不同仓库；先预留四个项目及两个观察名额。当前 Hacker News 列表仅作补充候选，未入选；自动评分及跨来源关键词关联不作为独立佐证。</p></section>
+<section id="main"><h2>今日重点 · 8 项</h2>
+<article data-kind="official"><p class="meta">窗口内 API 迁移公告 · RSS 2026-12-18 00:00 UTC</p><h3>01 · crates.io 将缩小默认响应：版本列表必须跟随分页</h3>
+<p><strong>事件简介：</strong>crates.io 宣布自 2027 年 2 月 1 日调整包元数据接口：默认不再附带全部版本、关键词和分类，版本专用接口也改为默认每页十条。这是提前发布的迁移通知，Cargo 本身不使用这些接口，不受影响。</p>
+<p><strong>技术机制：</strong>包详情中的 versions、keywords、categories 将返回 null；请求全部版本须改用 /versions，并持续读取 meta.next_page，直到为空。该字段只含下一页查询串，并非完整网址；每页最多一百条。</p>
+<p><strong>实际影响：</strong>编辑判断：依赖盘点工具应先检查是否把首页当成完整历史，避免迁移后静默漏掉旧版本。只需依赖、特性和撤回状态时，可改读 sparse index（按包提供元数据文件的稀疏索引），减少逐页请求。</p>
+<p><strong>限制与来源：</strong>下载量、许可证和描述等仍需 API；分页调用须遵守每秒一次限制。现有接口已支持这些迁移方式，团队可在生效前验证空值处理及版本总数。上述要求来自 crates.io 团队公告。</p>
+<p class="meta"><a href="https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/">发布方原始正文</a>
+</p></article>
+<article data-kind="official"><p class="meta">窗口内版本公告 · RSS 2026-12-18 22:43 UTC</p><h3>02 · AFT 1.25.0：开户时配置网络，并可锁定 Terraform 依赖</h3>
+<p><strong>事件简介：</strong>AWS 发布 Account Factory for Terraform（AFT）1.25.0，并将其扩展至欧洲主权云。AFT 用 Terraform 自动创建和定制 Control Tower 管理的云账户；本次更新把网络准备和构建依赖控制纳入这条流程。</p>
+<p><strong>技术机制：</strong>使用 AWS Organizations 开户方式时，可按指定区域、CIDR 地址范围、可用区数量及子网创建 VPC 虚拟网络，也能把账户放入只有控制策略、没有基线的组织单元。另有两个可选开关：校验 Terraform CLI 的 SHA256／SHA512 校验和，以及强制使用依赖锁文件。</p>
+<p><strong>实际影响：</strong>编辑判断：批量开设研发账户时，可让账户交付时就带上预定网络，并在账户请求及定制构建中保持 provider 插件版本一致，减少事后手配子网和不同构建取到不同依赖的排查工作。</p>
+<p><strong>限制与来源：</strong>两个供应链控制开关默认关闭，升级不等于自动启用。版本覆盖 AFT 已支持区域；公告未提供开户耗时或故障率对照，能力范围以 AWS 本次原文为准。</p>
+<p class="meta"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/">发布方原始正文</a>
+</p></article>
+<article data-kind="official"><p class="meta">窗口内功能公告 · RSS 2026-12-18 19:32 UTC</p><h3>03 · Aurora DSQL 三活拓扑：第三个区域也能读写</h3>
+<p><strong>事件简介：</strong>Aurora DSQL 新增三活多区域集群对等连接：三个区域各有访问端点与完整数据副本，应用可从任一区域读写同一个强一致数据库。它改变了区域拓扑，区别于近日报告中的变更流部署和事务保存点。</p>
+<p><strong>技术机制：</strong>此前多区域配置由两个对等区域与一个见证区域组成；见证区域只保存加密事务日志，没有端点，不能访问数据。三活配置把第三个区域也变成提供读写服务的数据区域，拓扑在创建多区域集群时选择。</p>
+<p><strong>实际影响：</strong>编辑判断：业务在三个区域都有应用实例时，可以为第三处部署配置本区域数据库入口，减少把这一处应用固定连接到另外两区的接入安排；强一致承诺仍针对同一数据库，不应据此推断跨区提交没有协调成本。</p>
+<p><strong>限制与来源：</strong>仅覆盖已支持 DSQL 多区域集群的区域。原文没有给出写入延迟、价格或现有集群原地转换路径，本期不作推测；真正采用前需核对目标区域和实际跨区负载表现。新增证据见本次官方拓扑公告。</p>
+<p class="meta"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/">发布方原始正文</a>
+</p></article>
+<article data-kind="official"><p class="meta">窗口内功能详解 · RSS 2026-12-18 18:30 UTC</p><h3>04 · Kubernetes 卷文件 UID 配置进入 Beta，减少 root 初始化步骤</h3>
+<p><strong>事件简介：</strong>Kubernetes 1.38 将配置卷文件所有者的 UID 字段升至 Beta，默认启用 AtomicWriteVolumeUserFields。此次详解新增文件归属机制与示例，区别于此前版本总览、Pod 资源调整及成组调度报道。</p>
+<p><strong>技术机制：</strong>configMap、secret、downwardAPI 与 projected 卷可在创建文件时指定用户编号：卷级 defaultUser 设默认所有者，单个条目的 user 覆盖它。示例中同一配置卷可分别产生归属 UID 1000 和 1001 的文件。</p>
+<p><strong>实际影响：</strong>编辑判断：MongoDB 副本集密钥等要求特定文件所有者的服务，可直接声明所需 UID，省去先让 root 初始化容器执行 chown 的步骤。严格 Pod 安全标准要求所有容器非 root 且丢弃能力，原绕行方案在这类集群不可行。</p>
+<p><strong>限制与来源：</strong>能力仍为 Beta，且限于文中列出的卷类型，不是任意持久卷都支持的新权限接口。团队应检查特性开关及目标文件实际归属；这是所有者配置变化，不能替代应用自身的文件权限要求。</p>
+<p class="meta"><a href="https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/">发布方原始正文</a>
+</p></article>
+<article data-kind="official"><p class="meta">窗口内工程披露 · RSS 2026-12-18 08:00 UTC</p><h3>05 · Intelligent UI 技术披露：模型输出如何流式变为原生界面</h3>
+<p><strong>事件简介：</strong>OpenAI 解释 ChatGPT 的 Intelligent UI 如何生成交互式回答。它让模型组合界面组件，解决完整 HTML 输出词元多、移动端 WebView 开销大，以及预制卡片难覆盖临时需求的问题；本篇是工程说明。</p>
+<p><strong>技术机制：</strong>格式混合 Markdown、JSX 组件语法和 JavaScript。服务器边接收输出边编译程序，并补齐未完成标签；客户端沙箱运行程序，协调器计算界面变化，再交平台原生渲染器显示。运行时跨流式更新保留组件身份和状态，用户已拖动的滑块不会因后文到达而复位。</p>
+<p><strong>实际影响：</strong>编辑判断：比较两座城市天气时，模型可临时组织并排信息，而无需产品团队预先制作每一种比较卡片；局部控件可在剩余回答生成期间使用，减少等待整页代码完成的时间。</p>
+<p><strong>限制与来源：</strong>复杂三维或音频交互仍可能退回内嵌 HTML。沙箱和受限动作接口属于厂商披露，本期未独立验证隔离；额外 CPU 开销降至低个位数百分比也是其内部测试结果，不代表外部应用接入收益。</p>
+<p class="meta"><a href="https://openai.com/index/how-we-built-intelligent-ui">发布方原始正文</a>
+</p></article>
+<article data-kind="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现</p><h3>06 · Unity Catalog：让表、文件与模型使用同一资产目录</h3>
+<p><strong>简介：</strong>unitycatalog/unitycatalog 是数据与 AI 资产目录的开源服务，面向维护多种存储格式和计算引擎的数据团队。它登记表、文件、函数和模型，提供目录、模式及资产管理接口；使用者可以本地启动服务，再用命令行或查询引擎访问。</p>
+<p><strong>技术特点：</strong>项目公开 OpenAPI 规范与实现，并兼容 Hive 元存储及 Iceberg REST 目录接口。快速入门先用 CLI 列出表、查看元数据，再让 DuckDB 加载 uc_catalog 和 delta 扩展，连接目录并查询 Delta 表；目录登记与实际查询引擎分开。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：同时使用 DuckDB 和其他计算引擎分析数据湖时，可先集中维护表名与资产元数据，再由各引擎读取，减少各自重复整理资产清单的工作。项目也提供 UI 浏览入口。</p>
+<p><strong>限制与来源：</strong>README 明确 API 仍在演变，不能假设稳定；构建要求 JDK 17 以上。Unity Ontology 的业务定义、知识片段与 MCP 接口属于 ontology 分支原型，计划随 1.0 提供，本期不把它当作稳定版已有能力。定位和用法均据当前 README。</p>
+<p class="meta"><a href="https://github.com/unitycatalog/unitycatalog">当前 README：定位、机制、用法与限制</a>
+</p></article>
+<article data-kind="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · project_trending · 项目发现</p><h3>07 · 青龙：把脚本调度、日志与远程任务管理接在一起</h3>
+<p><strong>简介：</strong>whyour/qinglong 是支持 Python、JavaScript、Shell 和 TypeScript 的定时任务管理平台，适合维护周期脚本的个人或运维团队。用户在网页中管理脚本、环境变量及配置文件，设置秒级任务并查看日志，也可用 Docker 部署面板。</p>
+<p><strong>技术特点：</strong>独立 npm 包 @whyour/qinglong-cli 通过面板 OpenAPI 管理远程任务和订阅，可创建、修改、运行及取日志，并以 JSON 输出结果。认证使用面板应用的 Client ID／Secret 或已有令牌，应用设置决定授予哪些权限。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：团队维护多个采集脚本时，可先在面板设定计划，再让自动化流程从远端查询执行结果，把任务标识和日志纳入检查，减少逐台登录机器寻找 crontab 配置与输出文件的工作。</p>
+<p><strong>限制与来源：</strong>Alpine 镜像的 crond 要求 root；需要非 root 运行应选 Debian 镜像并指定用户。远程 CLI 需 Node.js 22.12 以上，且与面板内置命令同名 ql，已有面板机器应独立安装，避免覆盖。能力与限制据当前 README。</p>
+<p class="meta"><a href="https://github.com/whyour/qinglong">当前 README：定位、机制、用法与限制</a>
+</p></article>
+<article data-kind="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · project_trending · 项目发现</p><h3>08 · Kirara AI：把聊天平台消息接到模型，并分段取回结果</h3>
+<p><strong>简介：</strong>lss233/kirara-ai 是可自部署的 AI 聊天机器人，面向希望在 QQ、Telegram、微信等消息入口调用模型的使用者与开发者。它支持人格预设、多轮对话、绘图和语音，并通过 Web 管理界面配置平台、模型及调用规则。</p>
+<p><strong>技术特点：</strong>除平台适配器外，http-legacy 适配器提供 HTTP 接入。调用 /v2/chat 时提交会话编号、用户名和消息，先取得 request_id；随后查询 /v2/chat/response，分段取得文本、语音和图片。每次读取返回增量并清空，DONE 或 FAILED 表示结束。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给内部网页增加聊天入口时，可复用会话与结果接口，不必等待整段语音或绘图完成才显示全部返回；轮询端应保存已读片段，避免把清空后的响应当成内容丢失。</p>
+<p><strong>限制与来源：</strong>README 的平台表将 Discord、飞书标为重构中，企业微信及公众号不支持管理员指令，不能由总览推断功能齐全。快速开始要求启动后继续配置消息平台与模型，WebUI 默认仅监听本机。以上据当前 README 与部署指南。</p>
+<p class="meta"><a href="https://github.com/lss233/kirara-ai">当前 README：定位、机制、用法与限制</a>
+ · <a href="https://kirara-docs.app.lss233.com/guide/getting-started.html">快速开始：部署与配置边界</a>
+</p></article>
+</section><section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-kind="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · project_trending · 跨平台 Beta 观察</p><h3>09 · anarlog：把会议转写和摘要模型分开选择</h3>
+<p><strong>简介：</strong>fastrepl/anarlog 是开源、以本地存储为先的 AI 会议笔记应用。它直接采集设备音频，无须派机器人加入会议；笔记与转写保存在本机 SQLite 数据库，可导出 Markdown。用户可以选择本地或远端模型处理音频与文字。</p>
+<p><strong>技术特点：</strong>音频转写与摘要／聊天模型分别配置：支持的 Apple Silicon Mac 可实时本地转写，Whisper 则在 Apple Silicon、Windows、Linux 分批处理。摘要可接 Ollama 等本地兼容服务；本地 CLI／MCP 通过标准输入输出读取同一数据库，不开放监听端口。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：希望会议资料留在工作站的团队，可分别选本地转写和本地摘要，减少先把录音上传再导回笔记的步骤；Rust／GPUI 桌面界面沿用同一数据库，便于保留既有笔记。</p>
+<p><strong>限制与后续观察：</strong>Windows、Linux 构建仍属 Beta，Intel Mac 内置转写路径不同。Pro 的 CloudSync 在加密设置完成后默认启用，云服务位于美国，本地优先不等于所有配置都离线。后续看跨平台长会议转写完整性、崩溃恢复及独立资源测量；作者性能数字本期未复测。</p>
+<p class="meta"><a href="https://github.com/fastrepl/anarlog">当前 README：定位、机制、用法与限制</a>
+</p></article>
+<article data-kind="official"><p class="meta">窗口内研究披露 · RSS 2026-12-18 11:30 UTC · 初步结果观察</p><h3>10 · 人工监督初步测量：研究者是否知道代理改了什么</h3>
+<p><strong>事件简介：</strong>OpenAI 公布内部代理研究监督测量：94 名研究者回答了 540 道关于近期 Codex 决策的理解题。面对个人评为最重要的决策，在实际尝试作答的题目中正确率为 51%，随机三选一基线为 33%；这不是所有员工或所有任务的准确率。</p>
+<p><strong>技术机制：</strong>研究另用提示词分类器分析十五万个内部上下文窗口，把代理决定从单个参数选择分到研究方向等五级，并检查重要决策是否在最终回答披露、用户何时提出异议。它把“任务做完”与“人理解了关键改变”拆成可分别检查的指标。</p>
+<p><strong>实际影响：</strong>编辑判断：科研团队可在审查实验结果时，额外要求列出数据筛选、损失函数及实验设计的实际变更，再核对运行记录，避免只读最终摘要便认为实验仍在检验原问题。</p>
+<p><strong>限制与后续观察：</strong>调查是单一机构的事后测量，回忆不等于当时理解，高影响结果也可能经过额外审查；分类器结论并非独立人工普查。后续看重复调查、外部团队复现，以及强制披露决策后理解率和实验返工量是否改善。</p>
+<p class="meta"><a href="https://openai.com/index/human-oversight-of-ai-research">发布方原始正文</a>
+</p></article>
+</section><footer><p>七日去重：逐篇读取 2026-12-12 至 12-18 六份现存日报，12-15 缺档；按规范化主 URL、GitHub owner/repository 和底层主题比较。排除已报 Gemini skills、openpilot、LEDE、Higress；通用技能流程、代码视频制作、低代码后台分别与 Ponytail、HyperFrames、芋道接近，亦未收录。Kirara 聚焦聊天适配器和异步消息接口，区别于 OpenBot 的组织代理工作区与 Hermes 的任务记忆。DSQL 与 Kubernetes 的新事件和对应原始证据已在各条目说明。</p><p>来源与失败：采集器发现 106 个候选，JSON 保留 50 项，来源组失败列表为空。14 次 orz_fetch MCP 调用均被执行环境以“interactive approval is unavailable in exec mode”取消，未取得正文，不能据此认定源站不可用。随后以工作流提供的 .github/bin/curl 内置重试封装读取两榜、候选及补充指南，14 页均成功；没有添加缓存或反复请求失败来源。</p><p>四个入选仓库均核读当前 README 的介绍、动机或定位、具体机制、使用方式和相关边界；Kirara 另核读快速开始。JeecgBoot 核读后因主题重复未采用。原始页面、支持摘录、URL 映射、两榜前十及去重笔记保存在 work/tech-trends-2026-12-19/。作者能力与测量未经本期独立运行验证，推断标为编辑判断。原始预览与候选 JSON 仅作证据，未作为最终报告。</p><p>日报、轻量入口和索引留在工作树供后续工作流提交；本次未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
