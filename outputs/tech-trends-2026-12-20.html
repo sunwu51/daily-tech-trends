@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer,.sources{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main><header><p class="meta">Tech Morning Brief · 2026-12-20</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-19 07:00 至 2026-12-20 07:00，共 24 小时。工作流截止值：2026-12-20T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界；生成时当前榜单与窗口外近期补充分别标注。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<div class="overview"><h2>中文编辑概览</h2><p>今天的工程线索是让数据、执行与证据的边界可检查：物理模型把单个样本分到多卡，告警平台保留原存储并向边缘分发规则，知识框架则把输入版本和查询凭据一起交接。AI 接入有实际价值的部分，往往是这些可核对的对象与流程，而不只是接上模型。</p><p>本期共 10 项：今日重点 8 项、值得继续观察 2 项，含 6 个不同的 project_trending 仓库，每组织或发布方最多一项。先预留至少四个日榜仓库及两个观察名额，各项数量无短缺。没有采用主窗口内但无法读取的 Netflix 原文，四篇入选技术材料均为窗口外近期补充；不以薄弱材料填充“今日新发布”。</p><p>核对 GitHub Trending Daily 全语言与中文语种各前十，两榜合并为 20 个不同仓库。榜单为生成时当前列表，不代表七点截止时的历史排名或项目新发布。Hacker News 当前列表只作发现补充，未入选；自动候选评分和跨源关键词关联不作为独立佐证。</p></div><section id="main"><h2>今日重点 · 8 项</h2>
+<article data-type="project_trending" data-publisher="NVIDIA"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 项目发现</p><h3>01 · PhysicsNeMo：把单个高分辨率物理样本拆到多张 GPU</h3>
+<p><strong>简介：</strong>NVIDIA/physicsnemo 是基于 PyTorch 的物理机器学习框架，服务于气象、流体和工程仿真研究者。它提供模型、数据处理组件与完整训练示例，处理规则网格、非规则网格、点云和图数据；使用者按数据表示选择模型。</p>
+<p><strong>技术特点：</strong>模型是普通 torch.nn.Module，可沿用现有训练代码。ShardTensor 将一个高分辨率样本的空间区域分布到多张 GPU，还能叠加数据并行或模型参数分片；这针对的是单个样本过大，而非只把不同样本分给不同设备。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：训练机房气流预测模型时，可从三维 U-Net 示例起步，保留温度与气流场的结构，再按显存需求拆分计算，减少自行搭建科学数据处理及跨卡训练组件的工作。</p>
+<p><strong>限制与来源：</strong>CUDA 12 安装路径仅支持 Linux，需指定对应 PyTorch 软件源。experimental 下的 API 可能跨版本变化，部分示例另行下载数据与权重；框架可用不代表替代模型在新几何条件下已经准确。</p>
+<p class="sources"><a href="https://github.com/NVIDIA/physicsnemo#why-physicsnemo">当前 README：模型、并行与安装</a></p></article>
+<article data-type="project_trending" data-publisher="ccfos"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 项目发现</p><h3>02 · 夜莺：保留原有监控存储，把告警规则和通知链路集中管理</h3>
+<p><strong>简介：</strong>ccfos/nightingale 是可自托管的告警平台，供运维团队连接已有 Prometheus、Loki、ClickHouse 等数据源。它负责规则求值、事件处理和通知路由，原始监控数据仍留在原存储，团队可以继续使用 Grafana 展示。</p>
+<p><strong>技术特点：</strong>规则按业务组分配权限，执行记录连接查询结果、历史事件与通知结果。多站点可在数据源旁运行 n9e-edge；网络分区时，已运行的边缘节点继续计算最后同步的规则，并向仍可到达的接收端发通知。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：总部与分支网络断连时，分支不必等待中央服务恢复才判断本地指标；调查漏报时，也能沿规则、静默设置到投递记录逐层检查，减少在多套系统间拼接证据的工作。</p>
+<p><strong>限制与来源：</strong>Prometheus YAML 导入不等于完整转换 alertmanager.yml，切换前需重建通知路由并双轨验证。内置时序库只存单机本地盘，多实例要用外部存储；AI 助手会把使用的数据发往所配置的模型端点。</p>
+<p class="sources"><a href="https://github.com/ccfos/nightingale#why-nightingale">当前 README：定位、部署及 FAQ</a></p></article>
+<article data-type="project_trending" data-publisher="jeequan"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 项目发现</p><h3>03 · Jeepay：将多商户支付网关与运营、商户后台分层</h3>
+<p><strong>简介：</strong>jeequan/jeepay 是面向互联网企业的开源支付系统，支持普通商户和服务商模式、多商户多应用及聚合码支付，已连接微信支付、支付宝和云闪付。它服务需要管理渠道配置、支付流程与回调的平台开发团队。</p>
+<p><strong>技术特点：</strong>服务端把支付网关、运营平台和商户平台拆成独立模块，业务层与公共 MQ 组件另行组织。后端使用 JDK 17、Spring Boot 与 Spring Security；消息中间件可选择 RocketMQ、ActiveMQ 或 RabbitMQ，业务系统可通过 Java SDK 接入。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：为多家门店提供支付接入的 SaaS 团队，可把渠道与商户配置交给支付系统管理，让订单业务调用网关，减少在每个业务应用中分别维护渠道配置和商户管理界面的工作。它关注支付基础设施，区别于此前数字商品店铺的交付钩子。</p>
+<p><strong>限制与来源：</strong>自助源码部署须准备 MySQL、Redis、MQ 并调整配置，前端另有仓库；上线还需域名与 HTTPS。README 中计全付的通道、分账及结算是另一个托管服务，不能算作下载开源代码就取得的服务能力。</p>
+<p class="sources"><a href="https://github.com/jeequan/jeepay#项目简介">当前 README：定位与部署</a> · <a href="https://github.com/jeequan/jeepay/blob/master/docs/project-structure.md">项目模块与仓库关系</a></p></article>
+<article data-type="project_trending" data-publisher="halo-dev"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 项目发现</p><h3>04 · Halo：以插件 JAR 同时交付建站后端与管理界面扩展</h3>
+<p><strong>简介：</strong>halo-dev/halo 是开源建站工具，面向维护博客、技术文档或企业网站的个人和团队。社区版通过主题调整站点展示、通过插件增加功能；快速体验可用 Docker 启动，并把站点数据挂载到宿主目录。</p>
+<p><strong>技术特点：</strong>插件后端入口继承 BasePlugin，必需的 plugin.yaml 声明名称、版本与依赖。前端通常使用 Vue、TypeScript；Gradle 把构建后的界面资源复制进 JAR 的 ui 目录，让一个插件包携带服务端与界面资源，再由 Halo 按需加载。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给技术站点增加专用管理页面时，可把 Java 逻辑和 Vue 页面打成同一插件交付，减少每次扩展都修改整套站点源码的工作；既有内容站仍可独立更换主题。</p>
+<p><strong>限制与来源：</strong>README 的单条 Docker 命令只用于体验，正式部署另需处理反向代理、证书及备份。社区版遵循 GPLv3；AI 建站、部分付费插件和商城能力分属其他版本，不能从产品总览推断开源版全部包含。</p>
+<p class="sources"><a href="https://github.com/halo-dev/halo#快速开始">当前 README：开始与版本边界</a> · <a href="https://docs.halo.run/developer-guide/plugin/introduction">插件介绍</a> · <a href="https://docs.halo.run/developer-guide/plugin/basics/structure">插件结构与资源打包</a></p></article>
+<article data-type="official" data-publisher="AWS"><p class="meta">窗口外近期补充 · RSS 2026-12-18 19:23 UTC</p><h3>05 · Aurora DSQL 新增触发器，把数据变更规则放在数据库端</h3>
+<p><strong>事件简介：</strong>AWS 宣布 Aurora DSQL 支持 PostgreSQL 触发器：当 INSERT、UPDATE 或 DELETE 改变表或视图时，数据库自动运行函数。本次新增的是变更触发逻辑，区别于近日报告中的事务保存点和三活区域拓扑。</p>
+<p><strong>技术机制：</strong>触发器可以在操作前后按行或按语句执行，视图可用 INSTEAD OF 替代原操作。它支持 WHEN 条件、UPDATE OF 指定列和用于访问变更集合的过渡表；约束触发器可延后至事务结束，函数用 PL/pgSQL 编写。</p>
+<p><strong>实际影响：</strong>编辑判断：若订单状态会被多个应用更新，可在数据库端把每次变化写入审计表，减少各应用分别实现相同记录逻辑而漏掉某个写入入口的可能。原文也以订单状态审计说明用途。</p>
+<p><strong>限制与来源：</strong>公告称全部已开放 DSQL 的区域可用，功能无额外费用；它没有给出触发器执行开销或完整兼容清单。迁移既有规则前仍应测试触发时序与事务行为，不能仅凭 PostgreSQL 名称假设所有扩展均可直接移植。</p>
+<p class="sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/">本次官方功能公告</a></p></article>
+<article data-type="official" data-publisher="Docker"><p class="meta">窗口外近期补充 · RSS 2026-12-18 17:00 UTC · 年度回顾</p><h3>06 · Docker Hub 年度回顾：镜像安全附件可在网页中逐标签检查</h3>
+<p><strong>事件简介：</strong>Docker 汇总今年 Hub 的交付，本文关注镜像安全元数据和页面读取方式。搜索结果、仓库与标签列表现在可显示签名、软件物料清单（SBOM，即依赖构成表）及构建来源信息；这是年度回顾，不能把其中所有功能写成当天上线。</p>
+<p><strong>技术机制：</strong>仓库页概括发布者提供了什么，具体标签的 Security metadata 页列出该版本附带的签名、SBOM 和来源证明。镜像、标签和搜索页另改用服务器端渲染，使不执行 JavaScript 的编码代理也能从初始 HTML 取得描述和元数据。</p>
+<p><strong>实际影响：</strong>编辑判断：团队选择基础镜像时，可先检查准备拉取的确切标签有哪些附件，再进入既有验证流程；代理也更少因只读到网页空壳而遗漏维护方资料。这补充了此前沙箱推理报道之外的镜像发现与审查环节。</p>
+<p><strong>限制与来源：</strong>Hub 展示发布者附上的元数据，不代替签名验证；官方明确仍须使用 cosign 等工具验证。附件存在也不直接证明内容安全，本文未提供这些界面改动减少错误选型的独立测量。</p>
+<p class="sources"><a href="https://www.docker.com/blog/what-we-shipped-on-docker-hub-in-2026/">官方年度回顾：元数据与服务器渲染</a></p></article>
+<article data-type="official" data-publisher="GitHub"><p class="meta">窗口外近期补充 · RSS 2026-12-18 16:00 UTC · 技术指南</p><h3>07 · CodeQL 配置指南：把项目特有的错误模式纳入持续扫描</h3>
+<p><strong>事件简介：</strong>GitHub 发布自定义 CodeQL 扫描配置指南，面向默认规则不足以覆盖项目自身 API 用法的维护者。CodeQL 先把代码解析为事实数据库，再运行查询识别危险模式；本篇是配置方法说明，并非新扫描产品发布。</p>
+<p><strong>技术机制：</strong>高级模式用 Actions 工作流串接检出、初始化、可选构建和分析。开发者用含 qlpack.yml 的查询包声明依赖，再在独立配置文件引用本仓库查询或外部包；同一配置可跨仓库复用，结果以 SARIF 分析结果格式输出。</p>
+<p><strong>实际影响：</strong>编辑判断：维护有特殊安全默认值的库时，可把容易误用的调用方式写成规则，与代码一同运行，减少每次评审只靠人记住这些约束的负担；仅在单仓库使用的查询无须先发布到公共注册表。</p>
+<p><strong>限制与来源：</strong>security-extended 增加覆盖也可能提高误报。手动构建模式不能照搬 paths-ignore，指南要求在结果阶段过滤 SARIF；生成规则仍需测试。本文不把 Copilot 生成查询的案例当作检测准确率证据。</p>
+<p class="sources"><a href="https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/">官方指南：查询包、构建与过滤</a></p></article>
+<article data-type="official" data-publisher="Cloudflare"><p class="meta">窗口外近期补充 · RSS 2026-12-18 16:45:08 UTC · 11 月事件复盘</p><h3>08 · RPKI 故障复盘：路由验证状态变化如何放大 BGP 更新</h3>
+<p><strong>事件简介：</strong>Cloudflare 与 RIPE NCC 工程师复盘 11 月 18 日的路由验证中断。RPKI 用来核验网络是否获授权宣告某段 IP 地址；新信任锚证书在生效前约十五分钟发布，使部分验证器暂时丢失该机构辖下的验证结果。</p>
+<p><strong>技术机制：</strong>研究从 RIPE RIS 路由收集器重建全天稳定会话，比较故障前后的 BGP 路由。部分原先有效或无效的路由变成 NotFound，即找不到授权记录；另有网络把验证状态写入向外传播的 community 属性，状态变化因此引发额外更新。</p>
+<p><strong>实际影响：</strong>编辑判断：网络运营者应检查验证器的异常处理与冗余，并核对 NotFound 过滤及对外属性策略，避免验证服务短暂故障直接切断原本可达的客户路由。文中最多观察到 85 个原先有效前缀失去可见性。</p>
+<p><strong>限制与来源：</strong>这是特定收集器与稳定会话样本的观测，不是全球业务中断数量。原文建议接受 Valid 和 NotFound，并避免向外传播验证状态；该建议针对故障恢复策略，不能解读为关闭路由来源验证。</p>
+<p class="sources"><a href="https://blog.cloudflare.com/bgp-during-rpki-outage/">联合作者复盘与分析范围</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-type="project_trending" data-publisher="Google"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 近期初始版本观察</p><h3>09 · GNM Prediction：从单目画面到可驱动角色的三维表情</h3>
+<p><strong>简介：</strong>google/GNM 是参数化人体模型与感知工具生态，目前提供头部模型及 Prediction 推理拟合套件。它面向视觉、动画和扩展现实开发者，把 RGB 图片或单目视频转换为三维头部网格；README 记录 Prediction 于 12 月 17 日首次公开。</p>
+<p><strong>技术特点：</strong>GLR 预测 729 个面部及口内关键点和不确定度，GMR 给出初始身份、表情与姿态参数。JAX 拟合器结合关键点投影、解剖约束和时间平滑细化结果，再由映射模型转成 68 个 OpenXR 标准表情通道，连接角色绑定。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：制作视频驱动的虚拟角色时，可把人脸拟合与引擎表情输入分开检查，减少手写从几何参数到角色通道转换的工作；同一视频还能共享身份参数，逐帧调整表情和姿态。</p>
+<p><strong>限制与后续观察：</strong>需要 Python 3.12+，渲染另需 LLVM 或适配 GPU，视频示例需要 FFmpeg；困难小脸的滑窗检测较慢。Prediction 技术报告仍待发布，后续看遮挡、侧脸及长视频抖动的独立测量，再判断实时产品适用范围。</p>
+<p class="sources"><a href="https://github.com/google/GNM#gnm-ecosystem-packages">当前生态 README</a> · <a href="https://github.com/google/GNM/blob/main/gnm/prediction/README.md">Prediction 机制、用法和依赖</a></p></article>
+<article data-type="project_trending" data-publisher="HiveForensics-AI"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 研究语义与采用观察</p><h3>10 · Knolo：把知识和检索凭据装进可携带文件</h3>
+<p><strong>简介：</strong>HiveForensics-AI/knolo-core 是供 AI 应用和代理共享知识的开源框架。一个应用把资料装成 Knowledge Image 文件，另一个在本机挂载并核对摘要；它管理知识资产与查询证据，不调用模型，也不替应用执行代理。</p>
+<p><strong>技术特点：</strong>V5 文件使用不可变对象、事件段与提交记录，检索返回凭据编号和状态根摘要，便于核对所用文件状态。V6 的 KAR 在声明的计划下，从已提交证据图中寻找满足要求的证据集合；只读标准输入输出 MCP 服务可向助手暴露固定文件。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：两个部门交接政策问答资料时，可连同文件摘要和检索凭据保留使用版本，减少只传回答文本后无法追溯资料状态的问题；模型推理和网络访问仍由宿主应用控制。</p>
+<p><strong>限制与后续观察：</strong>满足声明的证据要求不等于结论为真，领域规则包仍须人工审查。Rust、Python 与 TypeScript 的能力也不对等，不能假设跨端都支持 Cortex 或组合功能。后续看独立团队的证据图审核、迁移一致性及真实问答追溯记录，而非仅看格式校验通过。</p>
+<p class="sources"><a href="https://github.com/HiveForensics-AI/knolo-core#what-exists-today">当前 README：边界与机制</a> · <a href="https://github.com/HiveForensics-AI/knolo-core#quickstart">快速开始与状态说明</a></p></article>
+</section>
+<footer><p>七日去重：逐篇核读 2026-12-13 至 12-19 六份现存日报，12-15 缺档；按规范化主 URL、GitHub owner/repository 和底层主题比较。排除已报 openpilot、anarlog、Kirara；Cinetic 与已报 HyperFrames 的代码视频制作主题接近，通用技能合集与既有技能流程、JeecgBoot 与后台生成主题接近，未重复选用。Jeepay 聚焦多商户支付网关，区别于店铺数字交付；夜莺聚焦告警求值和边缘连续性，区别于此前 Grafana 技能接续。DSQL 的新增触发器事件与原始证据已在条目说明。</p><p>来源与失败：采集器发现 107 个候选，JSON 保留 50 项，来源组失败列表为空。19 次 orz_fetch MCP 调用均被环境以“interactive approval is unavailable in exec mode”取消，未取得正文，不能据此判断源站下线。随后使用工作流提供的 .github/bin/curl 内置重试封装核读两榜与原文，未另设缓存。Netflix TechBlog 在内置重试后仍返回 HTTP 403，已跳过且未再次请求；其他核读页面成功。</p><p>六个入选项目均核读当前 README 的定位、特性、用法与边界；Jeepay、Halo、GNM 另补读模块、插件及预测文档。原始页面、支持摘录、URL 映射和筛选笔记保存在 work/tech-trends-2026-12-20/。能力与观测均按作者归属，本期未运行项目或独立复现实验；推断标为编辑判断。原始预览和候选 JSON 仅作采集证据。日报、轻量入口与索引留在工作树供后续工作流提交，未暂存、提交、推送，未执行或验证线上发布。</p></footer></main></body></html>
