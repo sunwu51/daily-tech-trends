@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:34px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main>
+<header><p class="meta">Tech Morning Brief · 2026-12-25</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-24 07:00 至 2026-12-25 07:00，共 24 小时。工作流截止值：2026-12-25T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界；生成时当前榜单为补充发现信号，不能当作截止时的历史排名。</p><nav><a href="#focus">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天的线索落在工程交付的细节：编译策略可以按函数调整，部署代理要区分顶层版本与间接依赖，输入工具则把模型格式、词库和平台前端分开。AI 工作流的价值也需要沿着具体对象检查：浏览器录制是否含凭据、图层合成后文字是否可读、远端机器人是否留下可审查的改动。</p><p>本期共 10 项：今日重点 8 项、值得继续观察 2 项；其中 7 个不同的 project_trending 仓库。先预留至少四个项目和两个观察名额，均无短缺；AWS 两项，其余发布方各一项。三篇官方公告的 RSS 时间在主窗口，七个项目为生成时当前榜单补充，不表示当天发布新版本。</p><p>已核对 GitHub Trending Daily 全语言与中文语种各前十，合并为 20 个不同仓库，按技术内容及七日去重筛选。当前 Hacker News 仅作发现补充，未入选；候选评分与跨源关键词关联不作为独立能力证据。</p></section>
+<section id="focus"><h2>今日重点 · 8 项</h2>
+<article data-kind="official" data-org="Rust"><p class="meta">窗口内版本发布 · RSS 2026-12-24 00:00 UTC</p><h3>01 · Rust 1.101：按函数选择优化，并清理构建产物中的绝对路径</h3>
+<p><strong>事件简介：</strong>Rust 发布 1.101.0，新增函数级优化提示、Cargo 路径清理和默认构建配置选择。它更新的是语言与构建工具，区别于近日报告的 rustup 安装管理器及 crates.io 元数据接口调整。</p>
+<p><strong>技术机制：</strong>#[optimize(size)]、speed 和 none 分别提示编译器偏向体积、速度或减少优化；Cargo 的 trim-paths=&quot;object&quot; 可清理产物中的绝对路径。获取 Git 依赖时，若系统有 git，Cargo 现在默认调用它，以沿用 SSH 与认证配置。</p>
+<p><strong>实际影响：</strong>编辑判断：维护体积受限的命令行工具时，可给热点函数单独指定速度优化，再用路径清理减少用户名、主目录泄露及不同构建机器带来的路径差异，无须把整个程序设为相同优化策略。</p>
+<p><strong>限制与来源：</strong>函数属性只是提示，不能保证体积或速度结果；在 opt-level=0 时不生效。路径清理需主动配置，调试器、性能分析及崩溃报告工具的兼容性仍要检查；官方目前只是考虑未来默认启用。</p>
+<p class="meta"><a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/">当前原始正文：发布方公告</a>
+</p></article>
+<article data-kind="official" data-org="AWS"><p class="meta">窗口内托管数据库更新 · RSS 2026-12-24 08:30 UTC</p><h3>02 · RDS SQL Server：四条版本线取得新的 CU／GDR 更新</h3>
+<p><strong>事件简介：</strong>Amazon RDS for SQL Server 开始支持四条 SQL Server 版本线的累计更新（CU）及通用分发更新（GDR）。这是托管引擎可选版本的更新，现有数据库仍需执行升级，不能把支持公告理解为实例已经完成维护。</p>
+<p><strong>技术机制：</strong>2017 对应 CU31+GDR、RDS 14.00.3570.2.v1；2019 对应 CU32+GDR、15.00.4510.2.v1；2022 对应 CU28、16.00.4325.4.v1；2025 对应 CU11、17.00.5065.9.v1。公告同时给出各自微软 KB 编号，使上游更新与托管版本能逐项对应。</p>
+<p><strong>实际影响：</strong>编辑判断：管理多代 SQL Server 的团队，可先把实例版本清单映射到对应目标，在测试环境检查业务查询后，再通过控制台、SDK 或 CLI 安排升级，减少仅按“最新版本”处理而混淆不同主版本补丁的情况。</p>
+<p><strong>限制与来源：</strong>本篇只确认 RDS 的版本支持和升级入口，未逐项展开微软修复内容，也未承诺零停机或性能提升。本期未进一步核读 KB 正文，因此不推测漏洞、具体修复或应用兼容结论。</p>
+<p class="meta"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/">当前原始正文：发布方公告</a>
+</p></article>
+<article data-kind="official" data-org="AWS"><p class="meta">窗口内区域扩展 · RSS 2026-12-24 18:09 UTC</p><h3>03 · EC2 M8a 扩至伦敦：本区域可选第五代 EPYC 通用实例</h3>
+<p><strong>事件简介：</strong>AWS 将通用型 EC2 M8a 实例扩展至欧洲伦敦区域。本次事件是区域可用性变化；第五代 AMD EPYC 处理器与第六代 Nitro 卡是该系列已有设计，不能重算为今天首发硬件。</p>
+<p><strong>技术机制：</strong>实例采用最高频率 4.5 GHz 的 EPYC Turin，提供十二种规格，其中两种为裸金属。AWS 称相较 M7a，内存带宽高 45%，并列出最高 30% 性能和 19% 性价比提升；这些是发布方比较，不是所有程序的统一收益。</p>
+<p><strong>实际影响：</strong>编辑判断：数据及服务须留在伦敦区域的团队，现在可在原区域对 JVM 服务、缓存或中型数据存储进行迁移对照，不必为了评估该代实例另选区域。可选按需、Spot 与 Savings Plans，再按实际负载比较吞吐和账单。</p>
+<p><strong>限制与来源：</strong>公告中 GroovyJVM 最高快 60%、Cassandra 最高快 39% 均为特定基准；未提供本期独立复测或所有规格的价格明细。频率、带宽及认证不能替代对应用延迟、成本与容量可得性的实际检查。</p>
+<p class="meta"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/">当前原始正文：发布方公告</a>
+</p></article>
+<article data-kind="project_trending" data-org="RapidAI"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 项目发现补充</p><h3>04 · RapidOCR：把图片文字识别接进离线、多平台应用</h3>
+<p><strong>简介：</strong>RapidAI/RapidOCR 是开源、免费的离线文字识别工具，面向将扫描件、截图等图片转成可用文字的应用开发者。支持多平台和多语言，默认模型识别中文与英文；当前仓库承载 Python 组件，其他语言实现已移到独立仓库。</p>
+<p><strong>技术特点：</strong>项目将 PaddleOCR 模型转换成 ONNX 这一便于不同推理环境加载的模型格式，并提供 Python、C++、Java、C# 等语言的部署路径。Python 示例创建 RapidOCR 引擎，输入图片地址，返回识别结果并生成可视化图片，方便检查识别区域与文字。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给本地档案系统加入图片检索前，可先用识别引擎提取文字，再由业务系统建立索引。ONNX 模型和分语言组件减少为每种运行环境重新接入完整训练框架的工作；模型和输入准备完成后，可采用离线部署。</p>
+<p><strong>限制与来源：</strong>多语言不等于默认覆盖所有语言，须按模型列表选择。特殊票据或字体若效果不足，README 建议先在 PaddleOCR 用自己的数据微调，再部署转换模型。代码与上游模型归属分开说明，速度与兼容性表述为作者主张，本期未实测。</p>
+<p class="meta"><a href="https://github.com/RapidAI/RapidOCR">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+<article data-kind="project_trending" data-org="iDvel"><p class="meta">生成时当前 GitHub Trending Daily 中文语种前十 · 项目发现补充</p><h3>05 · 雾凇拼音：把词库、方案和 Lua 扩展作为 Rime 配置交付</h3>
+<p><strong>简介：</strong>iDvel/rime-ice 是供 Rime 输入法使用的简体中文配置，并非独立输入法引擎。它为小狼毫、鼠须管、Fcitx5、iBus 等前端提供全拼、常见双拼、维护中的中英词库与扩展功能，输入过程完全离线。</p>
+<p><strong>技术特点：</strong>字表区分默认常用字与未默认启用的大字表；基础、扩展及英文词库分开维护。用户通过 YAML 补丁覆盖方案配置，Lua 组件提供日期、计算器、拆字反查等操作；例如先输入拼音，再补偏旁部首拼音，可进一步筛选同音候选。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：在 Windows 和 Linux 两台工作机间保持相近输入习惯时，可以复用词库、双拼方案及自定义短语，而让各平台前端分别负责界面，减少从零拼装词表和扩展脚本的工作。安装后须重新部署才会生成可用配置。</p>
+<p><strong>限制与来源：</strong>皮肤配置不能跨前端直接通用。Linux 若缺 librime-lua，日期及部分候选功能可能异常；YAML 缩进错误还可能使 Rime 静默回退默认方案。生僻字的输入与显示另受大字表、系统字体影响，不能只更新词库解决。</p>
+<p class="meta"><a href="https://github.com/iDvel/rime-ice">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+<article data-kind="project_trending" data-org="hacksider"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>06 · Deep-Live-Cam：用单张源图处理摄像头或视频中的脸部</h3>
+<p><strong>简介：</strong>hacksider/Deep-Live-Cam 是面向合成人像内容制作的换脸工具，支持图片、视频文件与摄像头预览。用户选择源脸图片及目标素材，或选择摄像头后开启 Live；可用于经授权的角色演示和视觉制作，输出文件或预览画面。</p>
+<p><strong>技术特点：</strong>安装流程要求准备 inswapper_128_fp16.onnx 与 gfpgan-1024.onnx 等模型，推理可选 ONNX Runtime 的 CUDA、CoreML、DirectML 或 OpenVINO 执行后端。嘴部遮罩保留原嘴部运动，多人映射可为不同目标指定不同源脸；摄像头预览可再交 OBS 捕获。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：用获授权素材预演角色表演时，可以先看实时脸部合成，再决定是否导出视频，减少每次修改源图后都离线处理整段片子的等待。具体帧率取决于硬件与所选后端，README 的“实时”不是任意设备保证。</p>
+<p><strong>限制与来源：</strong>手动安装需技术经验，CPU 路径更慢，命令行参数章节标为未维护。README 提醒 InsightFace 模型仅限非商业研究；付费预构建版的额外功能不应算作本仓库能力。真人素材须取得同意，公开分享应标注合成身份；内容检查是作者声明，未独立验证。</p>
+<p class="meta"><a href="https://github.com/hacksider/Deep-Live-Cam">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+<article data-kind="project_trending" data-org="kalil0321"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>07 · Reverse API Engineer：从浏览器流量生成带类型的接口客户端</h3>
+<p><strong>简介：</strong>kalil0321/reverse-api-engineer 面向需要把网页实际请求接入脚本的开发者。使用者自己操作浏览器，或让代理按目标浏览，再由配置的模型生成 Python、TypeScript 等语言的客户端、说明及调用示例，减少逐条复制开发者工具请求的工作。</p>
+<p><strong>技术特点：</strong>可记录 HAR，即包含网络请求与响应的归档，再在 engineer 模式从同一记录重新生成。隔离生成模式先把请求缩减为方法、路径、字段名和类型，替换凭据与个人值，再只交给本机 Ollama；生成结果通过秘密扫描才写入独立目录，且不会自动执行。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：为自己有权使用的招聘页面制作数据接口时，可先捕获一次搜索与翻页，再生成可复用调用代码。保留 HAR 的路径还能在调整输出语言后重做生成，无需重复人工浏览；仍需核对返回字段和分页完整性。</p>
+<p><strong>限制与来源：</strong>默认 chrome-mcp 路径不保存 HAR，不能据此重新生成。隔离模式目前只覆盖已有记录的生成，不支持采集与续跑；原始录制含 cookie 和令牌，字段名也可能含个人信息。网站反自动化可能阻止采集，生成客户端须审查后再运行。</p>
+<p class="meta"><a href="https://github.com/kalil0321/reverse-api-engineer">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+<article data-kind="project_trending" data-org="earendil-works"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>08 · Pi：把编码代理扩展与安装依赖分别管理</h3>
+<p><strong>简介：</strong>earendil-works/pi 是可扩展的编码代理命令行工具及 TypeScript 组件库。开发者可交互使用、输出 JSON、通过远程过程调用控制，或把 SDK 嵌进应用；扩展、技能、提示模板和主题可打成 Pi 包，经 npm 或 Git 分享。</p>
+<p><strong>技术特点：</strong>它刻意不内置子代理和计划模式，让用户按工作流添加组件。安装器与普通 npm 安装的依赖处理不同：pi.dev 安装器从根锁文件生成专用安装锁，固定传递依赖；npm 包本身不固定传递依赖。检查脚本还验证直接依赖固定版本与安装锁。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：团队把同一代理能力接入内部开发工具时，可选 SDK 或 JSON 接口，并在部署中明确采用哪条依赖固定路径，减少“同一顶层版本却解析出不同间接依赖”的排查。此处关注扩展与交付，区别于 jcode 的共享后台会话机制。</p>
+<p><strong>限制与来源：</strong>要求 Node.js 22.19+。Pi 没有内置文件、进程、网络及凭据权限限制，默认继承启动用户的权限；需要边界时须另外容器化或沙箱化。README 所列固定依赖和审计流程是维护方措施，不等于本期已验证供应链安全。</p>
+<p class="meta"><a href="https://github.com/earendil-works/pi">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+</section><section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-kind="project_trending" data-org="stablyai"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 采用效果观察</p><h3>09 · Orca：把聊天入口、独立工作区和代码审查连成闭环</h3>
+<p><strong>简介：</strong>stablyai/orca 是开源代理开发环境，让开发者把已有 Claude Code、Codex 等命令行代理接到桌面工作区，也可从 Slack、Linear 或 GitHub 给机器人派任务。桌面支持 macOS、Windows、Linux，手机应用与桌面配对后可接收提示并继续对话。</p>
+<p><strong>技术特点：</strong>任务可分到各自的 Git worktree，即同一仓库的独立检出目录；代理、终端、浏览器与差异视图并排显示。审查者可在具体改动行留言，再把失败检查或评审意见送回代理。远端服务器、SSH 主机或每工作区云虚拟机提供持续执行位置。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：开发者离开电脑后，仍能从手机回应阻塞问题，回桌面再对照差异审查，减少在聊天记录、终端和拉取请求之间重新找任务上下文的工作；它聚焦任务交接，区别于 NOCA 的桌面代理研究测试。</p>
+<p><strong>限制与来源：</strong>用户仍须自备代理、账户与运行机器；worktree 分离文件不等于权限隔离。README 指向遥测退出文档，本期未核验具体收集字段；补充架构页不可读，未据此推断隔离机制。后续观察独立团队的长任务恢复、并行合并冲突及人工介入记录，不能仅凭“返回已测试 PR”的作者描述判断完成率。</p>
+<p class="meta"><a href="https://github.com/stablyai/orca">当前原始正文：README 定位、机制、使用及边界</a>
+</p></article>
+<article data-kind="project_trending" data-org="Google"><p class="meta">生成时当前 GitHub Trending Daily 全语言前十 · 实验工作流观察</p><h3>10 · DemoLab：把透明图层生成与网页对比度检查写进设计技能</h3>
+<p><strong>简介：</strong>google-gemini/demolab 是 Gemini 团队维护的创意、前端与实验性代理技能库，向编码助手提供按任务加载的设计和工作步骤。这里关注 nano-banana-parallax：为滚动叙事网页制作多层景深效果，而非此前 Gemini API 技能的接口用法。</p>
+<p><strong>技术特点：</strong>该技能先规划背景、中景、近景，再用 Node.js 与 sharp 处理带透明通道的 RGBA 图层，转换为 WebP。网页按滚动进度改变各层位置；Playwright 在桌面、手机及减少动态效果模式截图，读取文字边界和颜色，检查像素对比度与转场边界。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：制作产品故事微站时，可把生成素材、前景遮挡和小字可读性放入同一迭代流程，减少只看单张漂亮图、到网页合成后才发现文字被遮挡的返工。素材生成需要模型密钥，交付的静态站本身无需运行时模型调用。</p>
+<p><strong>限制与来源：</strong>项目明确不是官方支持的 Google 产品。技能针对 Gemini Nano Banana 3，README 的偏好评测来自作者指定设置，不能外推到所有模型。后续看独立项目在多屏幕上的通过率、生成成本和重做次数；脚本通过也不能替代人工检查构图与交互。</p>
+<p class="meta"><a href="https://github.com/google-gemini/demolab">当前原始正文：README 定位、机制、使用及边界</a>
+ · <a href="https://github.com/google-gemini/demolab/blob/main/skills/nano-banana-parallax/SKILL.md">图层工作流、执行要求与 QA 检查</a>
+</p></article>
+</section><footer><p>七日去重：逐篇读取 2026-12-18 至 12-24 七份现存报告，比较规范化主 URL（去片段、跟踪参数及尾斜线）、GitHub owner/repository 和底层主题。NOCA、Open Code Review、MusicFree、Sequoia-X 已报，未重复选用；AstrBot 的聊天适配与 Kirara、Hello 算法与 OI Wiki 相近，也未占位。资料周刊、项目索引、通用提示和技能合集未优先。RapidOCR 聚焦通用 OCR 模型转换与部署，区别于 Luna 的游戏提取翻译；Pi、Orca 与 DemoLab 的具体侧重点已在条目说明，未把相关旧主题当作新发布。</p>
+<p>来源与失败：采集器发现 110 个候选，JSON 保留 50 项，来源组失败列表为空。15 次 orz_fetch MCP 请求被执行环境以“interactive approval is unavailable in exec mode”取消，未返回正文，不能据此认定源站下线。随后使用工作流提供的 .github/bin/curl 内置重试封装核读两榜、原文与补充页，没有自定义缓存。Orca 补充 ARCHITECTURE.md 页经内置重试仍为 HTTP 404，已跳过且未再次请求；条目只据可读 README，不引用该页。其余核读页面可读。</p>
+<p>七个入选仓库均读到当前 README 的介绍、动机或定位、机制、使用及相关限制；DemoLab 另读完整图层技能正文。原始页面、支持摘录、URL 映射、两榜前十和筛选说明保存在 work/tech-trends-2026-12-25/。项目能力、性能、评测与作者案例未经本期独立运行验证，推断标为编辑判断。原始预览及候选 JSON 仅作证据，未作为最终报告。</p>
+<p>已生成日报、轻量入口及首页索引，留在工作树供后续工作流提交；未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
