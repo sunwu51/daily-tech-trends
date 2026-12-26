@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:34px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head>
+<body><main><header><p class="meta">Tech Morning Brief · 2026-12-26 · AI 辅助策展</p><h1>科技趋势晨报</h1>
+<p>主观察窗口：北京时间 2026-12-25 07:00 至 2026-12-26 07:00，共 24 小时。工作流截止值：2026-12-26T07:00:00+08:00。这是编辑聚焦窗口，并非严格排除边界。当前榜单、窗口后的 HN 发现及较早文章均作为补充信号，不表示它们曾在窗口截止时取得相同排名。</p>
+<nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2>
+<p>今天值得关注的是工具如何把输入、执行和交付拆清楚：新闻按阅读目的分流，生成代码只调用被授予的业务函数，JSON 处理则按字段提取。移动代理能否本机运行、设计建议如何进入现有样式，以及旧硬件如何连接本地语音管线，都需要从实际运行组件判断价值。</p>
+<p>本期共 10 项：今日重点 7 项、值得继续观察 3 项，其中 6 个不同的 project_trending 仓库。先预留至少四个项目及两个观察名额，均无短缺；每组织或发布方最多两项。本次没有从候选中选出主窗口内且未重复的官方公告，因此不把较早的发布包装为今日新事件。</p>
+<p>已核对生成时 GitHub Trending Daily 全语言和中文语种各前十，合并为 20 个不同仓库。六个项目均来自这些当前列表，排名仅用于说明发现来源；其余四项为当前 HN 带来的实验、早期项目或近期材料，文章日期与窗口关系逐项注明。自动评分、星标和跨源关键词不作为能力或独立验证证据。</p></section>
+<section id="main"><h2>今日重点 · 7 项</h2>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 1 项 · project_trending · 项目发现补充</p><h3>01 · Horizon：先按阅读目的分流，再筛选和补充新闻背景</h3>
+<p><strong>简介：</strong>Thysrael/Horizon 是可自托管的 AI 新闻聚合与简报工具，面向同时关注技术新闻、工程文章等不同内容的读者。它收集 RSS、Hacker News 等来源，输出多语言 Markdown，也可交付到邮件、网页或通知渠道。</p>
+<p><strong>技术特点：</strong>每条内容先路由到 Processing Profile，即一套独立编辑规则，再经过评分、阈值过滤、主题去重和配额平衡。Profile 用 Markdown 提示与 JSON 内容块定义输出，新闻可解释事件背景，工程文章则组织问题、解决办法和可借鉴做法。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：同时跟踪推理技术与行业发布的开发者，可为两类内容设置不同分数线及名额，减少高频新闻挤掉长篇技术分析；history_search 还能检索往期简报，为后续报道补充上下文。</p>
+<p><strong>限制与来源：</strong>CLI 要求 Python 3.11.5+；模型需配置提供方，不能把自托管理解为推理离线。默认 Docker 未安装 X 来源扩展所需的浏览器及系统包，自动定时工作流也须自行配置启用。上述为 README 的流程与部署说明，筛选质量未经本期实测。</p>
+<p class="meta">来源：<a href="https://github.com/Thysrael/Horizon#how-it-works">README：流程</a> · <a href="https://github.com/Thysrael/Horizon#quick-start">安装、配置与边界</a></p></article>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 2 项 · project_trending · 项目发现补充</p><h3>02 · DSH Go：在手机本机运行代理，也可切换到远端主机</h3>
+<p><strong>简介：</strong>ccch1mneyyy/dsh-Go 是 DeepSeek Harness 等编码代理的社区客户端，覆盖 Android、iOS、鸿蒙及桌面系统。它既能让手机承载本地代理运行环境，也能通过 SSH 等方式连接电脑，用户在同一界面选择 DSH、Claude Code、Codex 或其他兼容代理。</p>
+<p><strong>技术特点：</strong>不同平台打包不同运行组件：Android 使用 Ubuntu，iOS 使用 NodeMobile 并可选 Alpine，桌面包内置 Node 22。首次启动可选本机、远端或仅 Tavern 模式；后两类无需安装本地引擎，模型渠道配置可供兼容代理复用。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：没有长期在线电脑时，可先在手机本机处理任务；需要电脑文件和工具时再连接远端。与前期 Orca 的工作区交接不同，这里关注手机实际承载运行环境，减少“移动客户端必须依附常开电脑”的部署要求。</p>
+<p><strong>限制与来源：</strong>它并非 DeepSeek 官方产品；本机执行代理不等于模型本地推理，请求发往所选提供方并按其定价收费。iOS 包需自行签名，macOS 构建未公证；手机控制为可选功能，密码和支付等敏感步骤默认阻止。核心代码为 AGPL-3.0，品牌素材另有条款，不能把整个分发包都按 MIT 处理。</p>
+<p class="meta">来源：<a href="https://github.com/ccch1mneyyy/dsh-Go#what-else-is-inside">README：运行方式</a> · <a href="https://github.com/ccch1mneyyy/dsh-Go#install">平台安装</a> · <a href="https://github.com/ccch1mneyyy/dsh-Go#license-and-credits">许可边界</a></p></article>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 10 项 · project_trending · 项目发现补充</p><h3>03 · Monty：只把明确授予的宿主能力交给生成代码</h3>
+<p><strong>简介：</strong>pydantic/monty 是用 Rust 编写、面向 AI 生成代码的 Python 沙箱，提供 Python、JavaScript 与 Rust 接入。它运行一部分 Python 3.15 语义，适合让模型写短程序调用业务工具、计算并整理结果；另有托管在 Logfire 的服务。</p>
+<p><strong>技术特点：</strong>隔离来自解释器没有实现任意访问宿主的操作。应用显式提供 external_lookup 函数或挂载目录；调用外部函数时暂停解释器，由宿主执行，再把结果交回。池化工作进程保留会话，可逐段运行代码，不必每次重放此前命令。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：库存问答可只交给代码一个商品查询函数，让它批量查询后计算总价，而无须给它整套操作系统权限。这与前期 Docker 沙箱的通用运行环境不同，取舍是用受限语言和明确接口换取较轻的执行路径。</p>
+<p><strong>限制与来源：</strong>它不支持任意第三方包，也没有完整 CPython 标准库。宿主回调仍以宿主权限执行，参数须自行校验；本地池默认没有请求超时，内存或时间限制触发后文档要求丢弃会话。毫秒级速度来自作者池化基准，不能当作从零启动的公平对比。</p>
+<p class="meta">来源：<a href="https://github.com/pydantic/monty#example">README：用法</a> · <a href="https://pydantic.dev/docs/monty/">池化基准及条件</a> · <a href="https://pydantic.dev/docs/monty/concepts/security/">宿主边界与资源限制</a> · <a href="https://pydantic.dev/docs/monty/limitations/">Python 子集</a></p></article>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 中文语种第 7 项 · project_trending · 项目发现补充</p><h3>04 · FASTJSON 2：按 JSONPath 提取字段，或选择二进制表示</h3>
+<p><strong>简介：</strong>alibaba/fastjson2 是 Java 的 JSON 解析与序列化库，也提供 Kotlin 扩展，可用于服务端、Android 8+ 和数据处理程序。它能在文本与 Java 对象之间转换，并支持 JSONB 二进制格式；当前发现不代表今天发布新版本。</p>
+<p><strong>技术特点：</strong>除完整反序列化外，JSONPath 可表达所需字段，并通过 JSONReader 从字符串或字节数组中选择性提取，不必先构造整份对象。JSONB 路径使用 ofJSONB 读取器；BeanToArray 则可把对象写成更紧凑的数组表示，读取端需相应开启转换。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：日志处理只需要大报文里的编号时，可缓存路径表达式并直接提取，减少无关对象的构造；内部数据交换若选择 JSONB，则须让两端明确格式，而非把二进制内容当普通 JSON 文本交付。</p>
+<p><strong>限制与来源：</strong>从 1.x 迁移不只是换依赖：包名和 groupId 改变，AutoType、智能字段匹配与循环引用检测默认行为不同。README 的性能领先属于作者基准，本期未复测；升级前应核对旧代码是否依赖这些隐式行为。</p>
+<p class="meta">来源：<a href="https://github.com/alibaba/fastjson2#32-jsonpath">README：选择性提取</a> · <a href="https://github.com/alibaba/fastjson2#31-jsonb-binary-format">JSONB</a> · <a href="https://github.com/alibaba/fastjson2#4-upgrading-from-fastjson-1x">迁移默认值</a></p></article>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 6 项 · project_trending · 项目发现补充</p><h3>05 · UI UX Pro Max：从本地设计资料检索到可复用的界面规则</h3>
+<p><strong>简介：</strong>nextlevelbuilder/ui-ux-pro-max-skill 是给编码助手使用的界面设计技能与资料检索工具。开发者输入产品类型和目标技术栈后，得到配色、字体、页面结构及交互建议；它提供设计依据，实际修改应用仍由助手完成。</p>
+<p><strong>技术特点：</strong>Python 脚本从 CSV 资料搜索，使用 BM25 关键词相关性排序，再结合行业规则与 JSON 条件组织设计系统。输出可保存为 MASTER.md，总规则之外另写页面覆盖文件；也能导出 W3C Design Tokens JSON 或 CSS 变量，供代码引用。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：为已有 React 后台换主题时，可先检索建议并映射现有颜色、间距等语义变量，再逐组件替换硬编码值。保留总规则与页面差异，减少多次会话各自另选一套配色；重点是设计检索，区别于昨日 DemoLab 的图层素材生成。</p>
+<p><strong>限制与来源：</strong>搜索脚本只依赖 Python 标准库且不联网，但助手和字体使用另有条件。改动变量不会自动影响仍写死样式的组件，需验证对比度、键盘焦点与布局；品牌、图标和图像生成的 Premium 能力不属于本仓库基础版。示例也不是效果基准。</p>
+<p class="meta">来源：<a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#how-design-system-generation-works">README：检索机制</a> · <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#persist-design-system-master--overrides-pattern">规则与设计变量交付</a> · <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#apply-a-theme-to-an-existing-app">主题迁移与边界</a></p></article>
+<article data-type="project_trending"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 8 项 · project_trending · 项目发现补充</p><h3>06 · echo-dot-assist：保留麦克风前端，把旧 Echo 接入本地语音管线</h3>
+<p><strong>简介：</strong>Gamer92000/echo-dot-assist 将部分旧款 Amazon Echo 改作 Home Assistant 语音终端。它保留设备的麦克风处理和唤醒词引擎，用小型 hassmic 守护进程替换 Alexa 接入，让房间里的设备把语音交给自己的 Assist 管线。</p>
+<p><strong>技术特点：</strong>默认模式把设备呈现为 ESPHome 设备，由 Home Assistant 发现并分配语音处理管线；也可选择 Wyoming 协议，但功能较少。多台 Echo 可在局域网协商由哪台回应，按钮及灯环则可成为自动化事件和实体。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：已有兼容 Echo 的家庭可复用远场拾音硬件，把识别、对话和语音合成交给自有系统，而不必重新搭建麦克风终端。语音是否完全离线仍取决于 Assist 管线所选组件，不能由终端不连接 Amazon 推断整个流程都本地。</p>
+<p><strong>限制与来源：</strong>作者明确标注代码由 AI 协作编写、未经审计，每款仅在一台设备试用。安装涉及解锁和写系统，可能损坏设备；型号及固件必须匹配，部分新型号尚未验证语音。要求 Home Assistant 2026.8+，不是普通音箱上直接安装的应用。</p>
+<p class="meta">来源：<a href="https://github.com/Gamer92000/echo-dot-assist#what-you-get">README：接入模式</a> · <a href="https://github.com/Gamer92000/echo-dot-assist#supported-echos">型号与验证状态</a> · <a href="https://github.com/Gamer92000/echo-dot-assist#requirements">运行条件与安装边界</a></p></article>
+<article data-type="supplementary"><p class="meta">当前 HN 发现补充 · 文章标注 2026-12-25，未提供时区；HN 提交时间晚于主窗口</p><h3>07 · 一项工具删减实验：更短的工具列表能否保持编辑正确率</h3>
+<p><strong>事件简介：</strong>ytimesy 作者比较编码代理同时拥有 read、write、edit、bash 四种工具，与只保留 bash 的表现。十个小任务覆盖嵌套引号、Makefile 制表符、Windows 换行和相似代码块；四个模型、每配置重复三次，共 240 次运行全部通过。</p>
+<p><strong>技术机制：</strong>两组保持代理、提示和机器一致，只改变工具列表及一句工具说明。隐藏检查既运行结果，也检查是否误改其他文件。作者报告仅 bash 时输入词元减少约 20%—38%；词元包含每步重读的指令、工具描述和历史，不只是用户输入。</p>
+<p><strong>实际影响：</strong>编辑判断：维护自己的代理时，可用固定任务和检查器做工具消融实验，判断接口描述与额外步骤是否带来成本，而不是仅凭工具数量决定功能。小任务都通过说明该测试集未显示退化，不能证明任意仓库都可删掉专用编辑器。</p>
+<p><strong>限制与来源：</strong>任务由作者挑选，真实工作历史也来自其个人代码库；不同模型对应的历史时间段并不相同，不能作受控横向比较。本期核读了实验说明与表格，未运行检查器或复算日志；工具精简也没有提供权限隔离。</p>
+<p class="meta">来源：<a href="https://ytimesy.com/blog/bash-only">作者实验正文与复现入口</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 3 项</h2>
+<article data-type="supplementary"><p class="meta">当前 HN 发现补充 · HN 提交 2026-12-25 23:41 UTC，晚于主窗口 · 早期项目</p><h3>08 · Blood Browser：用独立浏览器内核承接现有自动化脚本</h3>
+<p><strong>简介：</strong>context-dot-dev/blood-browser 是用 Blood 语言从头编写的无界面浏览器，服务于抓取与网页自动化，不包含 Chromium。它执行页面 JavaScript 后导出 HTML、Markdown 或数据，也能截图、生成 PDF；提供 Linux 与 Apple Silicon Mac 构建。</p>
+<p><strong>技术特点：</strong>单个约 26 MB 文件同时提供命令行、HTTP 与 MCP 服务。现有 Playwright、Puppeteer 可通过 CDP，即 Chrome 开发工具协议连接，Selenium 则走 WebDriver；脚本以这些协议驱动新内核，而非为每种调用方式另装浏览器。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：批量抓取轻页面时，可先用既有脚本替换连接端点做对照，检查是否减少部署体积和内存。作者承认重型网站的优势缩小，部分场景 Chrome 更快；本期不把其 933 页抓取成绩外推到其他网站。</p>
+<p><strong>限制与来源：</strong>项目早期且未安全审计，音视频不能播放，尚无原生 Windows 与 Intel Mac 版，也不绕过网站反机器人措施。后续看公开兼容性样本、独立真实网站回归与安全审计，尤其是脚本返回相同数据且没有漏掉交互后，再评估替换范围。</p>
+<p class="meta">来源：<a href="https://github.com/context-dot-dev/blood-browser#use-it-with-your-tools">README：协议接入</a> · <a href="https://github.com/context-dot-dev/blood-browser#benchmarks">作者测试条件</a> · <a href="https://github.com/context-dot-dev/blood-browser#good-to-know">功能缺口与成熟度</a></p></article>
+<article data-type="supplementary"><p class="meta">当前 HN 发现补充 · ASM International 文章日期 2026-12-16，窗口外材料研究</p><h3>09 · NbP 纳米线：尺寸缩小时电阻率变化值得继续核验</h3>
+<p><strong>事件简介：</strong>ASM International 报道斯坦福团队研究磷化铌（NbP）纳米导线：在极小尺寸下，其导电表现优于铜，并且线越窄，测得电阻率反而下降。这是研究报道，尚非芯片产品或制造工艺量产公告。</p>
+<p><strong>技术机制：</strong>铜互连缩小时，表面散射使电子传输更受阻；报道把 NbP 的不同表现归于更有利的表面传输。实验制成宽约 5—6 纳米、厚约 1.5 纳米的扁平纳米带，在室温测量，并称可采用行业常用制备技术。</p>
+<p><strong>实际影响：</strong>编辑判断：芯片布线继续缩小时，如果这种尺寸趋势能在实际互连中复现，就可能减少缩线带来的电阻惩罚；这是连接器件的材料选择问题，不能直接换算成处理器速度或整机能耗收益。</p>
+<p><strong>限制与后续观察：</strong>本期只核读该技术协会的报道，未核读论文与原始数据，机制和可制造性按报道归属。它没有给出晶圆良率、接触电阻或集成可靠性。后续需看论文数据、独立复现，以及加入接触和介质后的互连测试，再判断实验室纳米带能否进入制造流程。</p>
+<p class="meta">来源：<a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/">ASM 技术报道：尺寸、温度及作者解释</a></p></article>
+<article data-type="supplementary"><p class="meta">当前 HN 发现补充 · Anthropic 正文标注 2026-12-21；Ramez Naam 评论 12-23 · 初步测量</p><h3>10 · 科研代理完成率：先对齐“自主完成”的计量口径</h3>
+<p><strong>事件简介：</strong>Anthropic 公布内部科研工作测量，附录称，人类通常需两到四小时的工作单元，自主完成比例年内从约 20% 升至约 50%。当前 HN 又带来 Ramez Naam 的跨实验室比较；本项关注完成率口径，区别于前期关于人理解代理决策的调查。</p>
+<p><strong>技术机制：</strong>原研究从内部沟通记录抽样并追踪工作单元，用模型估算无 AI 时的人类耗时；只在代理已获任务授权的单元中统计自主完成。人提供访问权限、上下文或判断就算人工介入，但最初派任务和最终批准仍可能存在。</p>
+<p><strong>实际影响：</strong>编辑判断：团队评估科研助手时，应分别记录能力不足、缺资料和缺权限造成的中断，否则同一个成功率无法说明该换模型还是补工作流。静态基准常预先提供权限与背景，不能直接拿来和这种真实工作口径比较。</p>
+<p><strong>限制与后续观察：</strong>厂商明确跨公司数字不可直接比较，任务构成也会变化；分类标签尚未用人工评审校准。评论者的增长拟合另依赖模型内部可用日期假设。本期未复算，后续应看一致任务定义、人工标注校准与独立重复测量，再判断能力趋势或研究加速幅度。</p>
+<p class="meta">来源：<a href="https://www.anthropic.com/research/ai-changing-ai-research">原研究：附录 A、D、E 与口径限制</a> · <a href="https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks">独立评论：比较与日期假设</a></p></article>
+</section>
+<footer>
+<p>七日去重：逐篇读取 2026-12-19 至 12-25 七份现存报告，按去除片段、跟踪参数和尾斜线的主 URL、GitHub owner/repository 及底层主题核对。排除已报 DemoLab、Open Code Review、MLflow、rime-ice、Sequoia-X、LEDE。LangBot、CowAgent 分别与此前聊天适配和个人代理主题接近，TikTokDownloader 与已报 DTK 归档接近；DSH-TUI 与本期 DSH Go 属于同一代理界面生态，不另占一项。HelloGitHub、weekly 为项目索引或资讯汇编；SaltPlayerSource 主要用于问题追踪和分发，未作为可解释架构的技术项目入选。与既有邻近主题的区别在相应条目说明，本期没有重复同一项目或同一主 URL。</p>
+<p>来源与失败：采集器发现 102 个候选，JSON 保留 50 项，来源组失败列表为空。19 次 orz_fetch MCP 请求被执行环境以“interactive approval is unavailable in exec mode”取消，未返回正文；这是工具通道不可用，不能据此认定源站下线。随后使用工作流提供的 .github/bin/curl 内置重试封装核读两榜、原文及文档，未加自定义缓存。Monty 的 /docs/monty/python/ 地址经内置重试仍为 HTTP 404，已跳过且未再次请求；引用改以可读 README、总览、limitations 与 security 正文为依据。其余采用页面可读。</p>
+<p>六个 Trending 项目及 Blood Browser 均核读当前 README 的定位、机制、使用方式和相关限制；Monty 另核读安全模型和语言子集。材料页、支持摘录、URL 映射、榜单前十和筛选记录保存在 work/tech-trends-2026-12-26/。研究数字与能力说明按作者归属，本期未独立运行项目、复现实验或核读 NbP 原始论文；推断标为编辑判断。原始预览与候选 JSON 仅作证据，未作为最终日报。</p>
+<p>日报、轻量入口与首页索引留在工作树供后续工作流提交；未暂存、提交或推送，未执行或验证线上发布。</p>
+</footer></main></body></html>
