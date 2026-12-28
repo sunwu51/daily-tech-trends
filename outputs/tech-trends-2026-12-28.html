@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}article,.overview{background:#fff;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,.sources,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main>
+<header><p class="meta">Tech Morning Brief · 2026-12-28 · AI 辅助策展</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-27 07:00 至 2026-12-28 07:00，共 24 小时。工作流截止值：2026-12-28T07:00:00+08:00。这是编辑聚焦窗口，并非严格排除边界；当前榜单及窗口外近期信号另行标注，不代表它们在截止时取得相同历史排名。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<div class="overview"><h2>中文编辑概览</h2><p>今天的重点是把工具的输入、运行路径和结果证据讲清楚：文档解析不能把前十页当全文，语音加速模型不必然支持翻译，网页请求从浏览器直发与经中继也有不同边界。对 AI 工作流而言，这些具体条件比“接入即能用”的口号更影响交付。</p><p>本期共 10 项：今日重点 7 项、值得继续观察 3 项，含 7 个不同的 project_trending 仓库，每组织或发布方一项，无数量短缺。先预留至少四个日榜项目和两个观察名额，再补足其余条目。两份当前 Daily 各取前十，合并为 20 个不同仓库；榜单仅是项目发现信号，不等于新版本发布。</p><p>Python 官方工程文章的 RSS 时间位于主窗口；七个项目是生成时当前关注补充，未将采集时间当作发布日期。两项 HN 实验均在窗口后提交，作为新鲜发现补充；Aurora 所述功耗里程碑标注为 12 月 26 日。小型实验和 Alpha 工具仍应看独立复现、兼容性与恢复能力。</p></div>
+<section id="main"><h2>今日重点 · 7 项</h2>
+<article data-type="official" data-publisher="Python Software Foundation"><p class="meta">主窗口内官方工程披露 · RSS 2026-12-27 00:00 UTC · 原文日期 12-27</p><h3>01 · Python Speed Center：先修复结果展示，再让性能趋势可追查</h3>
+<p><strong>事件简介：</strong>Python 核心团队介绍 speed.python.org 的修整。站点每晚构建 CPython、运行 pyperformance 基准；首页自 2024 年起不显示结果，原因是 Django 模板块改名后调用处未跟进，本次用一行修改恢复了表格，并新增最近三十天趋势图。</p>
+<p><strong>技术机制：</strong>每条曲线对应一台测试机器，把基准耗时的几何平均值相对于该机首轮结果归一化，数值越低越好；点击点位能回到单项结果。团队还关闭了此前无需认证即可上传结果的入口，限制上传权限。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：检查解释器改动是否造成性能回退时，可先看同机趋势，再展开具体基准定位变化，减少把硬件差异混入版本比较。上传受限也让图表的数据来源更可控。</p>
+<p><strong>限制与来源：</strong>曲线是基准耗时趋势，不是任意应用的统一提速；原文没有证明历史结果曾被篡改，也未披露新的认证实现。移动界面和内存指标合并仍是后续设想。</p>
+<p class="sources">来源：<a href="https://blog.python.org/2026/12/spe-refresh/">官方原文：模板修复、图表口径与上传限制</a></p></article>
+<article data-type="project_trending" data-publisher="OpenDataLab"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 6 项 · 项目发现补充</p><h3>02 · MinerU：把长文档解析成能按页回查的 Markdown 与结构化数据</h3>
+<p><strong>简介：</strong>opendatalab/MinerU 面向需要读取论文、合同及扫描报告的开发者，把 PDF、图片和 Office 文档转成 Markdown 或 JSON，提取文字、表格、公式与图片。可在本机命令行或 Python 中执行，也可用文档库缓存、搜索并按位置读取内容。</p>
+<p><strong>技术特点：</strong>解析质量与执行后端分开选择：Basic 用 ONNX 或 Torch 小模型处理文字、公式和表格，Standard 再加入视觉语言模型；原生 Office 等格式走 Flash。文档库通过 locator 定位缓存内容，长 PDF 可按后续请求中的页范围与游标接着读。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：整理合同条款时，先解析建库，再搜索并回看对应页块，可减少反复处理整份文件，也便于核对摘要引用。不同于近期 RapidOCR 的图片文字部署，本项关注完整文档结构与分段阅读流程。</p>
+<p><strong>限制与来源：</strong>文档库 parse 默认只请求 PDF 前十页，不能当成全文；首次运行会下载模型。高吞吐部署建议至少 16 GB 内存，显存需求随引擎和并发变化；许可基于 Apache 2.0 但含附加条件，作者分数未经本期复测。</p>
+<p class="sources">来源：<a href="https://github.com/opendatalab/MinerU#quick-start">当前 README：定位、命令与阅读边界</a> · <a href="https://opendatalab.github.io/MinerU/usage/tiers/">解析分层、后端与资源要求</a></p></article>
+<article data-type="project_trending" data-publisher="Panniantong"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 3 项 · 项目发现补充</p><h3>03 · Agent Reach：为本机助手接好平台渠道，并保留渠道级状态</h3>
+<p><strong>简介：</strong>Panniantong/Agent-Reach 给 Claude Code、Codex 等可执行本地命令的助手提供网页与社区读取能力。当前开源版本覆盖十四个渠道，能读 GitHub 讨论、V2EX 回复、视频字幕等；它是本机读取工具，不是模型，也不是新闻自动评分器。</p>
+<p><strong>技术特点：</strong>命令按“渠道—动作”组织，read 可按链接选择渠道；默认、可选与实验渠道分别管理，工具和设置集中存于 ~/.agent-reach/。需登录的网站使用独立后台浏览器，首次可复制 Chrome 中该站登录态；重新登录由用户在专用窗口完成。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：让助手比较某工具的社区反馈时，可以取得帖子正文和评论，再检查具体出处，减少只据搜索摘要作结论。渠道状态检查还能指出哪个平台失效，避免把空结果误当作没人讨论。</p>
+<p><strong>限制与来源：</strong>B站字幕等需登录，YouTube 转写需 Groq 或 OpenAI Key，实验渠道可能随平台变化失效；“免费”不等于所有外部调用免费。开源版与按量收费的六十多数据源云服务须区分，PyPI 同名包也非本项目。只读及登录态留本机是维护方声明。</p>
+<p class="sources">来源：<a href="https://github.com/Panniantong/Agent-Reach#开源版支持的平台">当前 README：渠道能力与前提</a> · <a href="https://github.com/Panniantong/Agent-Reach#安全性">使用、会话与本地/云端边界</a></p></article>
+<article data-type="project_trending" data-publisher="OpenAI"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 8 项 · 已有项目的当前关注信号</p><h3>04 · Whisper：用任务词元选择转写或英译，别把加速模型当作全能接口</h3>
+<p><strong>简介：</strong>openai/whisper 是把语音文件转成文字的开源模型与运行代码，也支持语言识别和把非英语语音译成英语。开发者可用命令行批处理，或在 Python 中加载模型；准备好权重和 FFmpeg 后，可自行运行推理。</p>
+<p><strong>技术特点：</strong>序列到序列 Transformer 用特殊词元指明任务与语言，把多种语音处理任务交给同一解码器。transcribe 读取整份文件，再按三十秒滑动窗口逐段预测；模型大小与英文专用版本提供不同资源取舍，turbo 则侧重快速转写。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给获授权的多语言访谈建立文本检索时，可先保留原语种转写，需要英语资料再选支持翻译的模型，减少混用任务导致输出不符预期。这里讨论识别引擎，区别于此前语音制作工作台及说话人归属评测。</p>
+<p><strong>限制与来源：</strong>turbo 未为翻译训练，即使指定 translate 也会返回原语种。模型卡说明可能生成音频中没有的文字及重复文本，语言间效果不均；开箱并非实时转写，也不能把转写结果当作已验证的说话人识别。本期未实测准确率。</p>
+<p class="sources">来源：<a href="https://github.com/openai/whisper#approach">当前 README：任务表示、运行与模型选择</a> · <a href="https://github.com/openai/whisper/blob/main/model-card.md">模型卡：幻觉、语言差异与非实时限制</a></p></article>
+<article data-type="project_trending" data-publisher="nilaoda"><p class="meta">生成时当前 GitHub Trending Daily 中文语种第 6 项 · 项目发现补充</p><h3>05 · N_m3u8DL-RE：按媒体清单取分片，再区分拼接与混流</h3>
+<p><strong>简介：</strong>nilaoda/N_m3u8DL-RE 是跨平台流媒体命令行下载工具，接收 DASH、HLS 或 MSS 清单，支持点播及 DASH/HLS 直播。面向有权保存内容的用户，可按语言、编码和分辨率选音视频、字幕轨道，再生成本地媒体文件。</p>
+<p><strong>技术特点：</strong>默认 FFmpeg 合并用 LOCAL_HTTP：仅在 127.0.0.1 提供可随机读取的连续字节输入，逐个打开分片，避免一次打开大量文件或生成整份中间文件。工具另区分 concat 字节拼接、merge 按时间连接和 mux 多轨道封装，可用 dry-run 预览输入顺序。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：归档自己直播的多语言录像时，可选定轨道并保留对应字幕，下载中断后检查分片再合并，减少手动整理大量片段。它关注媒体清单与封装，区别于此前 DTK 的平台内容 API、归档与转写。</p>
+<p><strong>限制与来源：</strong>merge 的编码和轨道结构须兼容，时间范围保留完整分片而非精确裁切。直播回看要求清单含可靠时间且起点仍在服务端窗口；作者不建议不稳定网络使用管道混流，以免丢失直播数据。</p>
+<p class="sources">来源：<a href="https://github.com/nilaoda/N_m3u8DL-RE#工具命令">当前 README：输入、选轨、合并与预览</a> · <a href="https://github.com/nilaoda/N_m3u8DL-RE#ffmpeg-分片合并">本机输入机制与直播边界</a></p></article>
+<article data-type="project_trending" data-publisher="Creative Content Crafts"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 4 项 · 项目发现补充</p><h3>06 · LinkedIn Skills：把个人写作规则与发布适配分开维护</h3>
+<p><strong>简介：</strong>sergebulaev/linkedin-skills 是给 Claude Code、Codex 等助手的十二项 LinkedIn 写作技能，覆盖帖子、评论、回复和内容计划。默认生成供用户复制的草稿；可选 Apify 读取帖子、Publora 发布，工具本身不是社交平台或独立模型。</p>
+<p><strong>技术特点：</strong>写作偏好存为独立 rubric.md 规则，已批准文章留在 gold/ 作样例；从用户修改中只提出规则修订，获明确确认才写入。Python 的 voice_stats.py 统计句长等可重复指标，读取与发布另走不同客户端；回复适配将父评论指向平台两层线程的顶层评论。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：长期撰写技术团队动态时，可保留自己批准的语气规则与事实材料，减少每次重述风格；插件更新不覆盖独立记忆目录，也便于查清某条建议依据什么。这里关注写作反馈与平台适配，不把技能数量当作技术价值。</p>
+<p><strong>限制与来源：</strong>无读取凭据时需粘贴正文，自动读取和发布涉及外部服务及其额度。自检脚本看不到连接器授权，可能仍报告手动模式；“爆款”和平台算法判断属于作者主张，不能视为互动效果保证。</p>
+<p class="sources">来源：<a href="https://github.com/sergebulaev/linkedin-skills">当前 README：规则学习、读写客户端、安装与限制</a></p></article>
+<article data-type="project_trending" data-publisher="yushui2022"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 9 项 · 项目发现补充</p><h3>07 · Moltskin：用独立浏览器资料夹承载不同测试环境</h3>
+<p><strong>简介：</strong>yushui2022/Moltskin-Browser 是基于修改版 Chromium 的本地浏览器管理器，面向多环境测试与浏览器自动化。每个窗口有独立资料目录、cookie、硬件环境配置和代理绑定，可在界面操作，也能让外部助手经 MCP 或 Playwright 连接。</p>
+<p><strong>技术特点：</strong>C++ 补丁在浏览器内核层设置环境表面，FastAPI 本机服务和 SQLite 管理资料；默认外部 MCP 使用 safe 工具集与可撤销的范围令牌，省去 cookie 导出、任意页面执行等接口。可锁定敏感资料，页面快照还会遮盖部分高置信度秘密。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：复测同一网站在不同语言、屏幕与测试账户下的行为时，可固定对应资料再运行脚本，减少反复清理登录状态。与前期 Blood Browser 的新内核兼容实验不同，本项关注 Chromium 环境与外部代理权限。</p>
+<p><strong>限制与来源：</strong>资料目录仍含有效会话；外部助手若有无限制的操作系统 shell 权限，就超出 scoped MCP 的约束。它不提供代理网络服务或验证码绕过，作者自检与安全主张也不能证明对所有网站隐身；各平台安装包版本并不同步。</p>
+<p class="sources">来源：<a href="https://github.com/yushui2022/Moltskin-Browser">当前 README：定位、内核、安装及接入</a> · <a href="https://github.com/yushui2022/Moltskin-Browser/blob/main/SECURITY.md">安全模型：外部工具集、资料锁与宿主边界</a></p></article>
+</section>
+<section id="watch"><h2>值得继续观察 · 3 项</h2>
+<article data-type="project_trending" data-publisher="HeyPuter"><p class="meta">生成时当前 GitHub Trending Daily 全语言第 10 项 · Alpha 应用观察</p><h3>08 · Everything 的 API Client：先看一款 Alpha 应用如何处理请求与数据</h3>
+<p><strong>简介：</strong>HeyPuter/everything 是重建多类应用的单仓库计划；本项只看其中已有详细文档的 API Client，供开发者在浏览器构建、发送和测试 HTTP 请求，也支持 WebSocket。它用原生 JavaScript、Vite 和 Puter.js，不自带独立后端。</p>
+<p><strong>技术特点：</strong>请求可由浏览器直发，也可经 Puter socket relay；后者用浏览器内的 HTTP/1.1 客户端和 TLS，需登录，不能访问本地服务器。请求前后脚本放在不透明来源 iframe 内的 worker 执行，有超时与网络限制；未登录数据存 IndexedDB，登录后集合和环境另同步云端 JSON。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：已有 Postman 集合的团队可先导入小样本，比较变量、脚本和响应，再决定是否迁移，减少重建请求清单的工作。浏览器路径仍须目标服务器允许跨源请求，不能把网页工具等同于桌面网络环境。</p>
+<p><strong>限制与来源：</strong>子项目明确 Alpha、可能丢数据；跨设备冲突采取较新修改覆盖，并非复杂合并。根 README 的广泛替代目标不能证明每款应用成熟，源码 MIT 也不意味着云端功能离线。</p>
+<p><strong>后续观察：</strong>应看独立集合兼容测试、脚本隔离检查和冲突恢复记录，再评估能否用于重要工作；目前不据产品目录推断已全面替代商业套件。</p>
+<p class="sources">来源：<a href="https://github.com/HeyPuter/everything#getting-started">当前根 README：项目范围与 Node.js 要求</a> · <a href="https://github.com/HeyPuter/everything/blob/main/src/api-client/README.md">子项目 README：传输、存储、脚本与 Alpha 限制</a></p></article>
+<article data-type="supplementary" data-publisher="AxxzyWasTaken"><p class="meta">当前 HN 发现补充 · HN 提交 2026-12-28 00:56:44 UTC，晚于窗口 · 功耗里程碑标注 12-26</p><h3>09 · M4 Max Linux 功耗实验：把显示合成与空闲唤醒一起测量</h3>
+<p><strong>事件简介：</strong>Aurora Feed 作者展示一台十六英寸 M4 Max MacBook Pro 的 Linux 功耗改进，汇总内核、图形驱动和桌面的组合修改。标题“续航最高 2.8 倍”对应窗口视频场景：功耗从 8.83 W 降到 3.16 W，再由电池容量折算时间。</p>
+<p><strong>技术机制：</strong>静止画面由显示硬件低频重放；窗口视频通过独立硬件平面缩放显示，减少 GPU 逐帧合成。桌面另修正重复模糊处理，并降低空闲芯片模块与后台定时器的唤醒，说明节电不是单一 GPU 驱动开关。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：排查轻负载耗电时，可同时记录显示路径、GPU 中断和后台唤醒，再逐项比较，减少只盯 CPU 使用率而遗漏屏幕与合成成本的情况。作者也列出尝试后放弃的显示路径。</p>
+<p><strong>限制与来源：</strong>仅一台机器，亮度为 30/1000；传感器以 2 Hz 在十二秒窗口采样，文中续航是稳态功率推算，不是整段放电实测。macOS 仅给空闲对照，不能推广成全负载胜出。</p>
+<p><strong>后续观察：</strong>需要多机、正常亮度下的完整放电、相同负载复现，以及补丁合入与回归数据；开放变更列表仍有未合并项，不能当作通用 Linux 发行版已取得相同效果。</p>
+<p class="sources">来源：<a href="https://axxzywastaken.github.io/aurora-feed/">作者原始结果：机制、采样条件与变更状态</a></p></article>
+<article data-type="supplementary" data-publisher="echo.ls"><p class="meta">当前 HN 发现补充 · 原文 2026-12-27，未注明时区 · HN 提交 12-28 00:21:13 UTC，晚于窗口</p><h3>10 · 在模拟 NES 中运行微型神经网络：有趣演示仍需可复算产物</h3>
+<p><strong>事件简介：</strong>echo.ls 作者利用近期《超级马力欧兄弟》内存错误带来的任意代码执行能力，演示把微型神经网络放进游戏 RAM。四输入量化感知机读取游戏状态，作者称停止控制器输入后能自主完成 1-1；另有一个极小文本生成 Transformer 演示。</p>
+<p><strong>技术机制：</strong>模型在原游戏循环中执行，受到模拟 6502 处理器和内存容量约束。文本模型仅一层、一个注意力头，嵌入宽度四、上下文八、词表三十二；上传内容占 2,048 字节 CPU RAM 中的 1,797 字节，权重区为 284 字节，采用四位权重与八位激活值。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：这能作为讲解量化与内存预算的极小案例，清楚区分控制动作的感知机和生成文字的模型，减少把两个展示混称成能玩游戏的大语言模型。本文不把演示视为通用旧硬件部署方案。</p>
+<p><strong>限制与来源：</strong>原文明确是在模拟的 6502 上运行，未给出真实主机对照、训练过程或通用性能评估；本期只核读技术正文，没有运行演示。作者称借助 Gemini 构建输入，也不能单凭成品判断模型独立完成了哪些步骤。</p>
+<p><strong>后续观察：</strong>后续看可重复的输入记录、模型与内存映射、独立模拟器复算及真实硬件验证；还需更多关卡或固定任务测试，才能讨论控制策略的泛化。</p>
+<p class="sources">来源：<a href="https://echo.ls/smb1-ace/">作者原文：两类网络、模型尺寸与模拟环境</a></p></article>
+</section>
+<footer><p>七日去重：逐篇读取 2026-12-21 至 12-27 七份现存报告，比较规范化主 URL（去片段、跟踪参数与尾斜线）、GitHub owner/repository 和底层主题。排除已报 Horizon、Agent Sprite Forge、OR-Tools、DemoLab、LunaTranslator；聊天机器人候选与近日报告的聊天适配主题相近，未重复占位。HelloGitHub、weekly、独立博客列表属于索引汇编，Prolet 是历史文献；Ehviewer 当前候选说明不足以优先支持工程解释，沉浸式翻译仓库偏发布反馈，均未入选。入选邻近主题的具体区别见条目，本期没有同项目或主 URL 的重复事件。</p><p>来源与失败：采集器发现 104 个候选，JSON 保留 50 项，来源组失败列表为空。16 次 orz_fetch MCP 抓取被环境以“interactive approval is unavailable in exec mode”取消，未取得正文；这是工具通道不可用，不表示源站失效。随后使用工作流提供的 .github/bin/curl 内置重试命令核读两榜、README 和补充资料，没有自定义缓存，本次回退抓取无最终 HTTP 失败。未用成功状态码、导航、标题或候选摘要代替内容核验。</p><p>七个入选仓库均核读当前 README 的定位、机制、用法与相关限制，MinerU、Whisper、Moltskin 另读专项文档，Everything 另读 API Client 的完整子项目说明。原始页面、支持摘录、URL 映射与筛选笔记保存在 work/tech-trends-2026-12-28/。能力、安全及测试数据按作者归属，本期未独立运行项目或复现实验；编辑判断单独标注，观察条目给出未来证据要求。</p><p>原始预览和候选 JSON 仅作证据，未用作最终报告。日报、轻量入口与首页索引留在工作树供工作流后续提交；未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
