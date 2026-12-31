@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:34px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main>
+<header><p class="meta">Tech Morning Brief · 2026-12-31 · AI 辅助策展</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-30 07:00 至 2026-12-31 07:00，共 24 小时。工作流截止值：2026-12-31T07:00:00+08:00。这是编辑聚焦窗口，并非严格排除边界；生成时当前榜单和窗口外近期材料另行标注，不代表截止时的历史排名。</p><nav><a href="#focus">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>今天值得注意的是，工具越来越需要交代“执行发生在哪里、成功如何确认”：任务受理不等于完成，虚拟机内的代理不等于宿主浏览器也被隔离，云桌面的临时凭据也需要明确角色来源。语音生成与云端 Linux 实验则说明，可演示的能力仍需连续运行、恢复和独立测试支撑。</p><p>本期共 10 项：今日重点 8 项、值得继续观察 2 项，含 5 个不同的 project_trending 仓库；AWS 两项，其余组织各一项，无数量短缺。先预留至少四个 Trending 名额与两个观察名额，再填充其余材料。两份当前 Daily 各取前十，去重后为 20 个不同仓库，排名仅为发现标签，不作为发布事件。</p><p>Docker 实操文章的 RSS 时间在主窗口；AWS 两项与 Grafana 回顾为窗口外近期补充，保留原时间。五个 Trending 项目是当前列表补充，Computer, Please 的 HN 提交晚于截止，原页面未注明发布日期；不把采集时间或提交时间替代原始发布日期。能力、性能和案例均按来源归属，未独立运行验证。</p></section>
+<section id="focus"><h2>今日重点 · 8 项</h2>
+<article data-kind="project_trending" data-organization="Cursor"><p class="meta">当前 GitHub Trending Daily 全语言第 1 项 · 发现补充</p><h3>01 · Cursor plugins：把插件结构与入库检查写成可执行规则</h3>
+<p><strong>简介：</strong>cursor/plugins 是 Cursor 的插件市场仓库，面向给编码助手扩展工具和开发流程的作者。每个插件独立存放，可包含技能、规则及 MCP 服务配置；MCP 是助手连接外部工具的协议。它提供分发结构与开发模板，不是另一个编码模型。</p>
+<p><strong>技术特点：</strong>根 marketplace.json 列出插件，各目录以 plugin.json 声明元数据。create-plugin 子项目先生成目录和组件，再做提交前检查；新增第三方插件只有在仅含允许文件、MCP 为固定 HTTPS 地址且校验和指定审查机器人测试通过时，才可自动合并。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：团队交付内部工具插件时，可先运行 /create-plugin 生成清单，再检查路径与组件，减少逐项猜测市场格式的返工。这里关注插件入库约束，区别于近日报告 Pi 的安装依赖固定。</p>
+<p><strong>限制与来源：</strong>自动通道不接收含技能、规则或可执行文件的新第三方插件，其他提交等待人工；测试状态还须属于当前提交。结构检查及一次只读调用不证明插件长期安全，以上均据当前 README 与子项目说明。</p>
+<p class="meta">来源：<a href="https://github.com/cursor/plugins">当前 README：定位、机制、用法与边界</a> · <a href="https://github.com/cursor/plugins/tree/main/create-plugin">创建流程与安装</a></p></article>
+<article data-kind="project_trending" data-organization="whyour"><p class="meta">当前 GitHub Trending Daily 中文语种第 8 项 · 发现补充</p><h3>02 · 青龙：让远程任务触发与完成证据对应到同一轮</h3>
+<p><strong>简介：</strong>whyour/qinglong 是支持 Python、JavaScript、Shell 和 TypeScript 的定时任务管理平台，供维护脚本自动化的用户管理任务、环境变量和日志。可用容器部署，另有独立远程 CLI，让终端或助手通过 API 管理已有面板。</p>
+<p><strong>技术特点：</strong>远程 ql task run 可返回本轮 triggerId；run --wait 只提交一次运行请求，再按这个编号查询完成状态，日志也核对同一编号。远程入口与本机执行器分别构建，npm CLI 不携带脚本执行或面板恢复实现。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：每天生成统计文件后，自动化可等待本轮退出码再交付结果，减少把“请求已接受”或上轮日志误判为本次成功。它关注脚本调度及执行回执，与近日报告 n8n 的可视化业务连接不同。</p>
+<p><strong>限制与来源：</strong>旧面板没有触发编号时，等待模式明确报错而不猜测。运行请求尚无幂等键，网络失败后须先查状态；CLI 不自动重试。应用登录配置会明文保存凭据，须保护文件；远程与内置命令同名，安装时要区分路径。</p>
+<p class="meta">来源：<a href="https://github.com/whyour/qinglong">当前 README：定位、机制、用法与边界</a> · <a href="https://github.com/whyour/qinglong/blob/develop/cli/README.md">远程 CLI：执行回执与认证边界</a></p></article>
+<article data-kind="project_trending" data-organization="LangBot"><p class="meta">当前 GitHub Trending Daily 中文语种第 2 项 · 发现补充</p><h3>03 · LangBot：将聊天渠道、处理器与已有业务流程分开接入</h3>
+<p><strong>简介：</strong>langbot-app/LangBot 把 AI 助手接进 Slack、Discord、微信、飞书等聊天应用，服务社区答疑、团队文档查询和客户咨询。用户从网页管理机器人、模型与知识库，可自托管、用桌面版或云服务，不要求成员另开一个问答应用。</p>
+<p><strong>技术特点：</strong>机器人连接渠道，处理器选择 Chat、Agent 或 Workflow；既能直接调用模型，也能接已有 Dify、Coze、n8n 应用。时间或平台事件可启动工作流，Workspace 助手在画布构建、测试后，经用户确认才启用；带密钥认证的 /mcp 接口另供程序管理配置。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：已有 Dify 文档问答的团队，可将同一应用接到常用群聊，减少再写一套各平台收发消息和后台配置的工作。区别于昨日 Agent WeChat 的直接账户客户端，本项关注多渠道机器人与处理流程。</p>
+<p><strong>限制与来源：</strong>桌面版仍为 Beta，电脑关闭就不能持续在线；社区维护适配器不在官方测试覆盖内，各平台流式与媒体支持需另查。自托管不表示模型离线，README 列出的访问控制和沙箱能力未经本期独立审计。</p>
+<p class="meta">来源：<a href="https://github.com/langbot-app/LangBot">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-kind="project_trending" data-organization="ScottSloan"><p class="meta">当前 GitHub Trending Daily 中文语种第 5 项 · 发现补充</p><h3>04 · Bili23-Downloader：把平台视频及媒体库元数据一起整理</h3>
+<p><strong>简介：</strong>ScottSloan/Bili23-Downloader 是 Windows、Linux、macOS 的免费 B 站下载工具，面向在合法访问权限内保存个人非商业资料的用户。界面可解析投稿、收藏夹、合集等内容，选择画质、音轨与字幕，再输出 MP4 或 MKV。</p>
+<p><strong>技术特点：</strong>任务支持并行下载、断点续传和逐次延长间隔的失败重排队；命名规则按内容类型生成多级目录。它还生成 Kodi、Jellyfin、Emby 可读的 NFO 元数据，并可把封面、章节和 ASS 字幕写入媒体容器；历史记录用于提示重复下载。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：整理本人获授权收藏的课程时，可先预览编码和所选媒体，再按章节与目录归档，减少下载后逐个改名、补封面和整理字幕的工作。与近日报告 N_m3u8DL-RE 的通用清单拼接不同，此处关注平台解析和媒体库组织。</p>
+<p><strong>限制与来源：</strong>README 明确不绕过付费墙，禁止商业使用、公开分发和违反平台条款的批量抓取；编码不存在时会提示实际选项，不能把支持列表当作每条视频均可提供。内置 MCP 默认关闭，功能及许可说明据当前正文，未实测账号兼容性。</p>
+<p class="meta">来源：<a href="https://github.com/ScottSloan/Bili23-Downloader">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-kind="official" data-organization="Docker"><p class="meta">主窗口内实操文章 · RSS 2026-12-30 16:00 UTC</p><h3>05 · Docker 实操复盘：代理在虚拟机内，浏览器和连接器仍有各自边界</h3>
+<p><strong>事件简介：</strong>Docker 发布 Captain 作者的 Claude Code 配套工具实操，给出特定 Mac、sbx 0.53.0 和小型 Python 仓库的操作记录。本次新增材料是工具组合与交付边界复盘，不是再次宣布沙箱发布，也不同于此前 Monty 的受限 Python 解释器。</p>
+<p><strong>技术机制：</strong>--clone 在微型虚拟机内建立独立 Git 克隆，修改经远程分支取回；项目配置可进入环境，宿主 ~/.claude 不会自动带入。凭据由宿主代理注入请求；通过 --command 注册的 Playwright MCP 则运行在宿主，浏览器靠发布端口访问测试服务。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：让代理修复测试并检查页面时，应分别确定代码、浏览器及认证实际运行位置，再审查取回的分支，减少把“代理在 VM 内”误当作整条工具链都在同一隔离环境。</p>
+<p><strong>限制与来源：</strong>克隆只包含已提交文件；已登录账户的云连接器仍可能可见，需要单独配置。云环境默认一小时、最长二十四小时，不能挂载本地目录。启动速度、修复耗时与费用均为作者单机记录，不能推广为基准或独立安全证明。</p>
+<p class="meta">来源：<a href="https://www.docker.com/blog/best-tools-claude-code/">原始正文</a></p></article>
+<article data-kind="official" data-organization="AWS"><p class="meta">窗口外近期公告 · RSS 2026-12-29 17:10 UTC</p><h3>06 · WorkSpaces Personal：用角色临时凭据替代桌面长期密钥</h3>
+<p><strong>事件简介：</strong>AWS 为 WorkSpaces Personal 增加 IAM 角色支持，让云桌面的应用、脚本和 SDK 访问 S3、CloudWatch 等服务时，不必逐台分发长期访问密钥。这是桌面访问云资源的身份配置变化，区别于近日报告 Windows 桌面原位升级。</p>
+<p><strong>技术机制：</strong>管理员可在目录级设置默认角色，个别 WorkSpace 的角色覆盖目录设置。控制台创建角色时自动配置信任策略，也能附加现有角色；应用自动取得最长有效一小时、可自动刷新的临时凭据，不需另写配置档。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给一组分析桌面开放指定存储桶时，可在目录统一指定权限，再为特殊桌面覆盖角色，减少逐台保存和轮换访问密钥的运维步骤。临时凭据仍按角色授予的权限访问资源，配置对象需先明确。</p>
+<p><strong>限制与来源：</strong>公告覆盖提供 WorkSpaces 的商业 AWS 区域，不能据此推及 GovCloud 或其他桌面产品；功能不额外收费，不等于底层桌面及所访问服务免费。原文没有给旧脚本迁移成功率，本期只核验其配置层级和凭据机制，未实际部署。</p>
+<p class="meta">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/">原始正文</a></p></article>
+<article data-kind="official" data-organization="AWS"><p class="meta">窗口外近期公告 · RSS 2026-12-29 18:00 UTC</p><h3>07 · Amazon Connect：把通话后整理时间从统一必经改为按需配置</h3>
+<p><strong>事件简介：</strong>Amazon Connect Customer 允许管理员针对单个客服人员关闭 After Contact Work（ACW，联系结束后的整理时间）。此前每次联系都进入这一阶段；现在可结束后直接接下一次，也可让人员在需要补笔记时主动申请整理时间。</p>
+<p><strong>技术机制：</strong>设置可按客服人员及渠道分别应用，手动申请模式还能设超时。因此同一个联系中心可让常规高频岗位跳过整理阶段，让处理复杂问题的岗位按需进入；更新改变的是人员状态转换与可接单时机。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：将标准查询与复杂售后分开的中心，可让标准查询少一道固定等待，同时为需要记录处理依据的人员保留窗口，减少为了少数复杂联系给所有岗位统一预留时间的矛盾。</p>
+<p><strong>限制与来源：</strong>官方范围是提供该服务的所有商业区域及 GovCloud 美国西部；这是人类客服的工作状态设置，不能因英文 agent 一词而解读为 AI 代理更新。公告未披露配置 API、节省时长或服务质量评测，实际排班收益仍需业务统计验证。</p>
+<p class="meta">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/">原始正文</a></p></article>
+<article data-kind="official" data-organization="Grafana"><p class="meta">窗口外工程回顾 · RSS 2026-12-28 17:06:02 UTC</p><h3>08 · Grafana 年末回顾：给 Loki 标签索引补上日志全文查找</h3>
+<p><strong>事件简介：</strong>Grafana 年末回顾交代 Logline 技术并入 Loki 的进度：收购在四月公布，全文搜索能力十月已开始向 Grafana Cloud Logs 客户滚动提供，并计划纳入一月的 Loki 4.0。这是已有工程进展与后续交付信息，不是今日新版本。</p>
+<p><strong>技术机制：</strong>Loki 原本只索引标签而非日志正文，成本较轻，但查某个请求编号往往要扫描大量日志。新增专用二级索引针对全文定位，先缩小需要搜索的数据范围，再找到具体日志行，补足只索引标签时定位正文标识符的缺口。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：追查跨服务请求时，工程师可从请求编号回找日志，而不必把编号全部提升为标签或每次扫描数周正文。实际收益取决于索引覆盖与数据规模，不能从设计直接推断所有查询更快。</p>
+<p><strong>限制与来源：</strong>文章是发布方年度回顾，客户速度数据也是引用案例，本期未复测；没有展开索引格式、容量代价及本地部署步骤。Loki 4.0 纳入仍是未来计划，不能写成自托管用户已经可用。以上范围只据本次正文第六节。</p>
+<p class="meta">来源：<a href="https://grafana.com/blog/grafana-labs-top-10-moments-of-2026/">原始正文</a></p></article>
+</section><section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-kind="project_trending" data-organization="OpenBMB"><p class="meta">当前 GitHub Trending Daily 全语言第 4 项 · 采用效果观察</p><h3>09 · VoxCPM2：直接在连续语音表示上生成，声音控制仍需复核</h3>
+<p><strong>简介：</strong>OpenBMB/VoxCPM 当前提供 VoxCPM2 文本转语音模型与代码，面向多语言播报、配音及获授权声音定制。可输入文字直接合成、以描述设计声音，或给短参考音频保留音色；支持三十种语言、48 kHz 输出，并有 Python、命令行和流式接口。</p>
+<p><strong>技术特点：</strong>模型采用扩散自回归架构，在 AudioVAE V2 的连续潜在表示上生成语音，不先转成离散音频词元。编码与解码采用非对称设计，参考音频为 16 kHz，输出直接为 48 kHz；克隆还区分参考音色与带转录文字的音频续写模式。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：制作已授权的多语言讲解时，可保留参考音色并调整语速或情绪，减少每种语言分别录制原型的工作。它生成语音，区别于近日 Whisper 的识别转写；榜单关注也不代表今天发布，README 将大版本列在四月。</p>
+<p><strong>限制与来源：</strong>作者承认声音设计与可控克隆可能需生成一至三次才能达到目标。标准 Python 路径要求 Python 3.10 至 3.12、PyTorch 2.5+；README 给 VoxCPM2 约 8 GB 显存，速度依硬件与后端而变，未独立复测。</p>
+<p><strong>后续观察：</strong>应看固定文本和参考音频下，多次生成的音色、指令遵从与跨语言读音复测，以及实际重做成本；作者演示和单个平均分尚不足以确认连续生产稳定性。</p>
+<p class="meta">来源：<a href="https://github.com/OpenBMB/VoxCPM">当前 README：定位、机制、用法与边界</a></p></article>
+<article data-kind="project" data-organization="computerplease.dev"><p class="meta">当前 HN 发现补充 · 提交 2026-12-31 01:19:32 UTC，晚于主窗口</p><h3>10 · Computer, Please：用 SSH 密钥找到一台持久化的实验 Linux</h3>
+<p><strong>简介：</strong>Computer, Please 提供通过 SSH 进入的小型 Linux 环境，面向想快速试用命令行与编码代理的开发者。SSH 密钥就是登录身份，无单独注册流程；同一密钥回来仍能看到原文件，不同密钥对应独立磁盘，环境含 Alpine、Bash 和出站联网。</p>
+<p><strong>技术特点：</strong>入口经 Cloudflare Spectrum 和 Worker 验证密钥指纹，后端 Durable Object 内用 unkernel 运行编译为 WebAssembly 的 Linux，并由 kwemu 模拟 aarch64，SQLite 保存磁盘。编码代理在同一 Durable Object、虚拟机之外调用 Workers AI，再以用户身份在来宾目录执行 Bash 和编辑文件。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：试验一次脚本生成时，可从 SSH 直接调用 agent，再回来查看文件，减少先租虚拟机、安装代理和配置模型密钥的准备。模型凭据不进入来宾，但这不代表代理没有修改用户文件的权限。</p>
+<p><strong>限制与来源：</strong>作者明确称它是可能消失的玩具；每台机器每小时三十次、每天一百五十次提示。共享私钥即共享机器，页面没有给数据恢复、资源配额或可用性承诺；本期未登录运行。</p>
+<p><strong>后续观察：</strong>需看公开实现或隔离说明、重启后的持久化恢复、并发资源与服务存续记录，再考虑长期使用。仅凭持久磁盘描述，不能将其视为有备份保证的生产主机。</p>
+<p class="meta">来源：<a href="https://computerplease.dev/">原始正文</a></p></article>
+</section><footer><p>七日去重：逐篇读取 2026-12-24 至 12-30 七份现存日报，按去片段、跟踪参数和尾斜线的主 URL、GitHub owner/repository 及底层主题核对。排除已报 Agent Sprite Forge、Impeccable、Decepticon、RAGFlow、Agent WeChat、MinerU、VPet；CowAgent 与近日报告的多端个人代理主题接近，技能合集、资料索引与非技术文献不优先。fscan 与刚报道的安全测试自动化相近，TikTokDownloader 与近日报告媒体归档相近，未再占位。本期无相同仓库或主 URL 重复，邻近主题的具体区别已在条目中说明；Docker 为本次实操证据，AWS 桌面角色为新的权限事件，均链接本次原文。</p><p>来源与失败：采集器发现 102 个候选，JSON 保留 50 项，来源组失败列表为空。18 次 orz_fetch MCP 请求被运行环境以“interactive approval is unavailable in exec mode”取消，未返回正文，这是工具通道不可用，不表示源站失效。随后以工作流提供的 .github/bin/curl 内置重试封装读取两榜、原文及补充说明，18 个回退页面均取得正文；没有自定义缓存、原始 GitHub 内容地址或额外重试循环。候选摘要、自动分数和关键词关联均未用作能力证明。</p><p>五个 Trending 仓库均核读当前 README 的介绍或动机、架构／特点、使用及相关限制；Cursor 与青龙另读子项目说明。原始页面、完整正文提取、来源映射、支持摘录、两榜前十及筛选记录保存在 work/tech-trends-2026-12-31/。编辑推断已标明，观察条目明确列出尚缺的后续证据；不把作者自述当作独立评测。</p><p>原始预览与候选 JSON 仅作采集证据，未作为最终报告发布。日报、轻量入口及首页索引留在工作树供后续工作流提交；未暂存、提交或推送，未执行或验证线上发布。</p></footer></main></body></html>
