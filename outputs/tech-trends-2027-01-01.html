@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:34px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main>
+<header><p class="meta">Tech Morning Brief · 2027-01-01 · AI 辅助策展</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2026-12-31 07:00 至 2027-01-01 07:00，共 24 小时。工作流截止值：2027-01-01T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界；当前榜单及窗口外近期补充均单独标注，不代表截止时的历史排名。</p><nav><a href="#focus">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>新年这期关注工具链的具体边界：网页抓取是否回退到云端，长任务的文件如何交付，后台执行能否恢复，以及维护状态是否足以支持下一步操作。AI 系统接入越多外部组件，越需要把数据流、执行位置与成功证据写清楚；标题和页面地址同样值得纳入数据清单。</p><p>本期共 10 项：今日重点 8 项、值得继续观察 2 项，包含 4 个不同的 project_trending 仓库；AWS 两项，其余组织各一项，无数量短缺。先预留四个 Trending 项目与两个观察名额，再填充官方公告。两份当前 Daily 各取前十，去重后为 20 个不同仓库，按技术内容和七日历史筛选。</p><p>Kubernetes 与 Connect 两篇官方材料的 RSS 时间在主窗口；Kimi 接入公告稍早，列作近期补充。四个仓库为生成时当前关注信号，不等于新版本。三项 HN 发现的提交时间均晚于截止；Workhorses 原文更早，保留日期和研究局限。HN 热度与候选摘要不作独立事实证明，性能和效果均按原作者归属。</p></section><section id="focus"><h2>今日重点 · 8 项</h2>
+<article data-kind="project_trending" data-organization="Firecrawl"><p class="meta">当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>01 · Firecrawl：先分清本机抓取、云端检索与完整自托管</h3>
+<p><strong>简介：</strong>firecrawl/firecrawl 为需要读取网页的 AI 代理和应用提供抓取基础设施。当前仓库同时包含本机单文件工具、完整服务器及多语言 SDK；输入网址后可取得 Markdown 等内容，云服务另提供搜索和数据提供方目录 Alexandria。</p>
+<p><strong>技术特点：</strong>Local 利用本机 Chrome／Chromium 渲染动态网页，也在本机解析 PDF 与 Office；serve 在 localhost:3002 提供 v2 API，SDK 可改地址接入。完整服务器则通过 Docker Compose 配置 Redis、PostgreSQL 和浏览器服务，两条部署路径的运维要求不同。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给内部助手定期读取产品文档时，可先按站点抓取并逐页保存 Markdown，减少逐个复制正文和维护浏览器脚本的工作。这里关注网页获取，与近日报告 MinerU 的长文档结构解析、RAGFlow 的知识组织分别处于不同环节。</p>
+<p><strong>限制与来源：</strong>Local 单页加载失败默认会回退云端，并标记来源；必须设置 FIRECRAWL_CLOUD=off 才能禁止该回退。结构化 JSON、Interact 和 Agent 等完整能力需云服务，Alexandria 不包含在自托管服务器内。代码主要为 AGPL-3.0，SDK 等部分为 MIT；能力依据当前 README，未实测。</p>
+<p class="meta">来源：<a href="https://github.com/firecrawl/firecrawl">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="project_trending" data-organization="ByteDance"><p class="meta">当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>02 · DeerFlow 2：为长任务安排文件工作区和可选择的执行环境</h3>
+<p><strong>简介：</strong>bytedance/deer-flow 当前是基于 LangGraph、LangChain 的多步代理运行系统，面向研究、数据处理和生成交付物的开发者。2.0 已从早期深度研究框架整体重写，旧代码保留在 1.x，不能沿用旧版定位解释当前产品。</p>
+<p><strong>技术特点：</strong>系统组织子代理、长期记忆和技能，并将上传、工作区、输出分别放在 /mnt/user-data 的对应目录。沙箱指南区分本地文件工具、Docker 容器、Kubernetes Pod 与远端提供方；需要 Bash 执行时应选择隔离提供方，而不是把文件工作区本身当作隔离环境。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：让助手根据上传材料生成多份报告时，可以分配子任务，在工作区处理文件，再把成品交付到 outputs，减少从聊天内容手动收集附件的步骤。这里关注多步任务的文件交付与执行位置，区别于近日 Orca 的开发工作区交接及手机代理客户端。</p>
+<p><strong>限制与来源：</strong>需自行配置模型凭据，官方建议长上下文和可靠工具调用能力。README 明确运行时工具审批默认关闭，Gateway 管理员权限相当于宿主代码执行；本地可信环境的默认值不能直接照搬到公网服务。部署与路径说明据当前 README 及沙箱指南，未独立验证隔离效果。</p>
+<p class="meta">来源：<a href="https://github.com/bytedance/deer-flow">当前原始正文：README 或官方说明</a> · <a href="https://github.com/bytedance/deer-flow/blob/main/docs/guide/sandbox.md">沙箱：执行模式、路径与边界</a></p></article>
+<article data-kind="project_trending" data-organization="Hatchet"><p class="meta">当前 GitHub Trending Daily 全语言前十 · 项目发现补充</p><h3>03 · Hatchet：把后台任务的执行历史与中间等待持久化</h3>
+<p><strong>简介：</strong>hatchet-dev/hatchet 是后台任务、AI 代理和长时间工作流的编排平台，支持 Python、TypeScript、Go 与 Ruby。开发者可用托管云或自托管服务组织任务队列、重试、调度和监控；本机快速启动通过 CLI 建立服务器，需要 Docker。</p>
+<p><strong>技术特点：</strong>Postgres 同时承载任务运行与可观测数据的持久化。执行历史在保留期内继续存在，工作流可等待事件或持久化休眠后恢复；队列还用动态键限制并发、用 worker slots 限制每个工作进程接收的任务数，避免仅靠无界并行堆积工作。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：文档批处理需等待外部服务回调时，可记录已完成步骤，再恢复后续任务，并在界面查本轮日志，减少另写状态表和恢复后台的工作。它关注应用内部的持久执行，区别于昨日青龙的脚本面板及远程触发回执。</p>
+<p><strong>限制与来源：</strong>README 承认持久化会增加资源消耗，不能拿作者每秒一万任务的压测替代自身吞吐测试。历史也受保留期限制；SSO、多区域和自动扩缩容列在云服务功能下，不应直接算作基础自托管能力。机制、安装前提和取舍均据当前 README，未运行验证。</p>
+<p class="meta">来源：<a href="https://github.com/hatchet-dev/hatchet">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="project_trending" data-organization="Higress"><p class="meta">当前 GitHub Trending Daily 中文语种前十 · 项目发现补充</p><h3>04 · Higress：把模型接口与远程 MCP 工具放到网关管理</h3>
+<p><strong>简介：</strong>higress-group/higress 是基于 Istio 与 Envoy 的云原生 API 网关，为管理模型请求和工具服务入口的团队提供路由、认证和流量控制。既可部署在 Kubernetes，也可用 Docker 单机启动；它管理调用入口，不承担模型推理本身。</p>
+<p><strong>技术特点：</strong>Go、Rust、JavaScript 编写的 Wasm 插件可扩展请求处理，Wasm 即可在受限运行环境执行的 WebAssembly 模块。openapi-to-mcp 将 OpenAPI 接口说明转成远程 MCP 服务，再由网关提供鉴权、限流及调用日志；插件也可处理 SSE 这种持续推送事件的响应。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：已有业务 HTTP API 要供多个助手调用时，可先转换工具描述，再在网关统一配置访问身份与额度，减少各工具服务重复实现入口管理的工作。这与近日报告 Cursor 插件市场的分发校验不同，关注的是服务实际运行时的请求治理。</p>
+<p><strong>限制与来源：</strong>README 将降低资源消耗、无损热更新及生产吞吐列为项目或案例主张，本期未复测，也不据此作性能排名。NGINX Ingress 注解只是兼容“许多”，并非全部；区域镜像及 Helm global.hub 需按部署环境选择。以上定位、插件和启动方式据当前 README。</p>
+<p class="meta">来源：<a href="https://github.com/higress-group/higress">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="official" data-organization="Kubernetes"><p class="meta">主窗口内官方技术说明 · RSS 2026-12-31 18:30 UTC</p><h3>05 · Kubernetes 1.38：让节点排空进度成为可读取状态</h3>
+<p><strong>事件简介：</strong>Kubernetes 介绍 v1.38 的 Alpha 能力：kubectl drain 可把节点排空进度写入 Node 状态。排空是维护前驱逐所选 Pod 的过程；以往其他组件只能从终端输出、禁止调度及 Pod 变化间接判断，难以确认这一轮是否结束。</p>
+<p><strong>技术机制：</strong>用 KUBECTL_DRAIN_NODE_CONDITIONS=true 显式开启后，命令更新 DrainInProgress 和 Drained，并记录开始、完成或失败原因。需要 kubectl 1.38+ 及 nodes/status 的 patch 权限；恢复调度时，启用相同能力的 uncordon 会清除这两个观察状态。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：维护面板可直接显示本轮排空阶段，减少跨多个资源拼接状态的工作。这次材料关注节点生命周期信号，区别于近日报告 API Server 的内存分配优化；它提供观察依据，没有替维护控制器决定何时关机。</p>
+<p><strong>限制与来源：</strong>Drained=True 只表示本次选定条件已满足，不保证没有 Pod 或可终止节点。状态发布尽力而为，失败仅警告，进程崩溃可能留下陈旧状态；调用 drain 库的程序还需配置 ConditionReporter。功能默认关闭，以上边界据本次官方原文。</p>
+<p class="meta">来源：<a href="https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="official" data-organization="AWS"><p class="meta">主窗口内官方公告 · RSS 2026-12-31 19:46 UTC</p><h3>06 · Amazon Connect：技能熟练度从五档扩到十一档</h3>
+<p><strong>事件简介：</strong>Amazon Connect Customer 将客服人员的技能熟练度范围从 1—5 扩展为 0—10，让联系中心能更细地区分同一技能的新人与专家。本次改变的是人工客服的匹配参数，不应将英文 agent 解读成 AI 模型或自主代理。</p>
+<p><strong>技术机制：</strong>基于熟练度的路由按联系所需技能及人员水平匹配接单者。公告举例把复杂理赔交给八级以上人员，把常规保单问题交给二至四级人员；已有熟练度配置和路由条件继续有效，无需为兼容这次扩展全部重写。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：保险中心可在同一技能内细分培训阶段，让常规问题优先由合适人员处理，保留专家处理复杂问题的容量。它是新公布的路由粒度事件，区别于昨日“是否进入联系后整理阶段”的人员状态设置，本期链接新的公告证据。</p>
+<p><strong>限制与来源：</strong>官方称覆盖所有提供 Connect Customer 的 AWS 区域，未给出旧数值如何转换的细节、自动评级方法或减少转接的实测幅度。管理员仍需确定业务技能和等级定义；不能从范围扩大推断系统会自动识别人员能力。配置行为与例子据本次公告，未实部署。</p>
+<p class="meta">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="official" data-organization="AWS"><p class="meta">窗口外近期公告 · RSS 2026-12-30 20:33 UTC</p><h3>07 · Kimi K3.2 Flash 接入 Bedrock：显式缓存与跨区域推理是评估条件</h3>
+<p><strong>事件简介：</strong>AWS 宣布 Moonshot AI 的 Kimi K3.2 Flash 可通过 Amazon Bedrock 使用，扩展其开放权重模型选择。公告时间比主观察窗口早约两小时半，作为近期补充；本次是托管平台接入，不据此宣称模型在今日首次发布。</p>
+<p><strong>技术机制：</strong>AWS 转述模型方的定位：原生多模态，支持图像、视频及一百万词元上下文；词元是模型处理文本的基本单位。Bedrock 路径支持显式提示缓存，并通过跨区域推理提供商业区域访问；公告还提出 Pro 规划、Flash 并行执行子任务的组合。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：已有 Bedrock 文档提取流程的团队，可以在同一托管平台对照新模型，把重复背景交给提示缓存，再测长输入和并行任务的延迟、正确率与费用，减少为单个模型另建整套服务接入的准备。</p>
+<p><strong>限制与来源：</strong>“快速、低成本”和编码表现来自 AWS 或 Moonshot 的描述，本篇没有价格、基准或独立复测。跨区域可调用不等于推理留在请求所在区域；明确缓存支持也不意味着所有输入自动命中缓存。能力范围只按本次官方公告归属，未核验进一步参数。</p>
+<p class="meta">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/">当前原始正文：README 或官方说明</a></p></article>
+<article data-kind="official" data-organization="Anthropic"><p class="meta">当前 HN 发现补充 · 提交 2027-01-01 02:25:31 UTC，晚于窗口 · 原页仅标注 Updated today</p><h3>08 · Claude 披露误传元数据：标题也可能含原始提示</h3>
+<p><strong>事件简介：</strong>Anthropic 帮助中心披露，聊天、项目和 artifact 标题被误传给反欺诈供应商 Sift，少数情况下还涉及移动设备位置。标题通常是短摘要，也可能逐字引用提示或由用户编辑，因此不能因它属于元数据就假设没有敏感内容。</p>
+<p><strong>技术机制：</strong>官方说明网页及桌面端部分路径的标题被发送，某些预填提示链接和 Console 页面地址也可能含提示片段或查询条件；称未共享完整对话及 API 请求响应。移动位置涉及曾授权定位且使用特定时期版本的用户，并非所有手机用户。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：企业审查 SaaS 遥测时，应同时清点标题、URL 参数和定位权限，减少只审查正文接口却遗漏旁路数据的情况。用户可按官方指引将手机应用更新至 1.260709 或更高，刷新网页并重启桌面应用。</p>
+<p><strong>限制与来源：</strong>调查仍在继续；Sift 不用标题训练模型及正在配合删除均为厂商陈述，不能写成已独立确认删除。公告明确 API、Bedrock、Vertex AI、终端 CLI 等不在标题共享范围，本期未验证后台处理。原页没有绝对发布日期，HN 提交时间仅作发现时间。</p>
+<p class="meta">来源：<a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">当前原始正文：README 或官方说明</a></p></article>
+</section><section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-kind="project" data-organization="Open Game Master"><p class="meta">当前 HN 发现补充 · 提交 2027-01-01 01:22:38 UTC，晚于窗口 · 采用效果观察</p><h3>09 · Open Game Master：让模型讲故事，让服务器掌管数值</h3>
+<p><strong>简介：</strong>Lebbitheplow/open-game-master 运行单人或多人 D&amp;D 5e 桌面角色扮演战役。玩家可让本地模型、云 API 或已有编码代理担任叙事主持，也能由真人主持；本项核读服务端仓库，应用自身主持房间是另一个使用路径。</p>
+<p><strong>技术特点：</strong>骰子、生命值、法术位和回合由服务器计算，模型只能通过经校验并记录审计的工具改变状态；SQLite 保存战役，SSE 向玩家推送更新。隐藏故事骨架和滚动摘要帮助延续叙事，把自由生成与规则数值分开处理。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：朋友远程进行长战役时，可让程序维护资源消耗与行动次序，减少人手抄表及模型自行编造结果的问题。通过 stable 分支安装并完成 setup 后，可在局域网启动；它处理游戏规则，区别于近期游戏美术和图集生成工具。</p>
+<p><strong>限制与来源：</strong>当前 README 要求 Node 22.18+、24 或 26+，本地叙事模型至少 16 GB 显存及 64K 上下文。官网与 README 的首选模型描述不同，本期以 README 条件为准。MIT 覆盖代码，不含第三方世界内容或项目托管中转服务。</p>
+<p><strong>后续观察：</strong>规则执行范围与长故事一致性仍需验证；应看固定战斗脚本、越界工具调用、断线恢复和多场战役的独立记录，再判断规则引擎是否真正约束了叙事。未安装运行，不以作者“公平准确”的描述作效果结论。</p>
+<p class="meta">来源：<a href="https://opengamemaster.com/">当前原始正文：README 或官方说明</a> · <a href="https://github.com/Lebbitheplow/open-game-master">当前服务端 README：机制、安装与限制</a></p></article>
+<article data-kind="discussion" data-organization="PathGuided"><p class="meta">当前 HN 发现补充 · 提交 2027-01-01 02:27:19 UTC，晚于窗口 · 原文 2026-12-21</p><h3>10 · Workhorses 初步评测：运行时提醒与自审应作为整条流程衡量</h3>
+<p><strong>事件简介：</strong>PathGuided 发布尚未同行评审的低价编码模型实验：在 Pi 编码代理外增加运行时规则，并比较二十八个任务的通过率。标题称三款低价模型超过 Opus，但正文明确领先组仍落在任务层置信区间内，不能写成普遍能力超越。</p>
+<p><strong>技术机制：</strong>pi-modulator 用 JSON 规则检测截断写入、未审查差异等状态，仅在命中时提醒；完成前要求需求与测试对应。约 80.9% 的引导编码运行还包含同一模型的新会话自审和有限修复，因此测到的是组合流程，不能把增益全归于提醒。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：维护编码助手时，可先用固定验收检查比较完整工作流，观察低价模型是否少漏边界条件，再衡量费用和耗时。这里研究工具反馈与修复关口，区别于近日报告仅删除工具列表的消融实验，也不重复介绍 Pi 本体。</p>
+<p><strong>限制与来源：</strong>任务主要来自七个私有仓库，评测集不公开；公开 PostgreSQL 案例只有一例。作者审计的 503 对运行有十四对从通过变失败，说明追加修复也可能引入回归。以上数字均为作者结果，本期未复算，不把绿色单元测试当作完整验收。</p>
+<p><strong>后续观察：</strong>需看外部任务复现、公开检查器和等预算对照，并拆开提醒、自审、修复各自贡献；还应报告尾部延迟及新回归。独立验证前，不依据小样本排序决定团队默认模型。</p>
+<p class="meta">来源：<a href="https://pathguided.com/reports/workhorses">当前原始正文：README 或官方说明</a></p></article>
+</section><footer><p>七日去重：读取 2026-12-25 至 12-31 七份现存日报，按规范化主 URL（去片段、跟踪参数及尾斜线）、GitHub owner/repository 与底层主题比较。排除已报 Agent Sprite Forge、MinerU、LangBot、Bili23-Downloader、raea；CowAgent 与近期个人代理主题接近，Shannon、fscan、Yakit 与近期安全测试自动化主题接近，未重复占位。HelloGitHub 为项目汇编，hello-algo 为教程，Notepad-- 的候选说明不足以优先支持机制解释；量化资料集与个人资料检索工具未优先采用。本期无相同仓库或主 URL 重复；相邻主题差异写入条目，Connect 的熟练度扩展是新的独立事件并链接新证据。</p><p>来源与失败：采集器发现 108 个候选，JSON 保留 50 项，来源组失败列表为空。orz_fetch 请求被环境以“interactive approval is unavailable in exec mode”取消，未返回正文；这是工具通道不可用，不等于源站下线。随后使用工作流提供的 .github/bin/curl 内置重试封装读取两榜、十个候选正文、游戏服务端 README 和沙箱指南，共 14 个页面，均取得正文；没有自定义缓存、原始 GitHub 内容地址或额外重试循环。未将成功状态码、导航和候选摘要当作核验。</p><p>四个 Trending 仓库与游戏服务端均核读当前 README 的介绍、动机或定位、具体机制、用法及相关边界；DeerFlow 另核读沙箱指南的执行模式与目录说明。页面原文、正文提取、URL 映射、支持摘录及筛选笔记保存在 work/tech-trends-2027-01-01/。本期未安装运行项目或独立复测，编辑推断明确标注，观察项均说明后续应取得的证据。</p><p>原始预览与候选 JSON 仅作采集证据，未作为最终报告发布。日报、轻量入口及首页索引留在工作树供后续工作流提交；未暂存、提交或推送，未执行线上发布。</p></footer></main></body></html>
