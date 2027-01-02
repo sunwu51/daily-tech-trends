@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tech Morning Brief</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#20313d;font:16px/1.85 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:36px 20px 64px}h1,h2,h3{line-height:1.45}h1{font-size:36px}h2{margin-top:34px}article,.overview{background:white;border:1px solid #d8e2e9;border-radius:10px;padding:22px 26px;margin:20px 0}p{margin:12px 0}a{color:#146582;overflow-wrap:anywhere}.meta,footer{font-size:13px;color:#536a7b}nav a{margin-right:16px}@media(max-width:600px){main{padding:24px 14px}article,.overview{padding:18px}h1{font-size:29px}}</style></head><body><main>
+<header><p class="meta">Tech Morning Brief · 2027-01-02 · AI 辅助策展</p><h1>科技趋势晨报</h1><p>主观察窗口：北京时间 2027-01-01 07:00 至 2027-01-02 07:00，共 24 小时。工作流截止值：2027-01-02T07:00:00+08:00。窗口用于编辑聚焦，并非严格排除边界；生成时当前榜单和窗口外近期材料作为补充信号，不代表截止时的历史排名。</p><nav><a href="#main">今日重点</a><a href="#watch">值得继续观察</a><a href="../index.html">历史归档</a></nav></header>
+<section class="overview"><h2>中文编辑概览</h2><p>本期关注工程工具如何提供可检查的中间依据：模型选型给出估算假设，漏洞检查关联具体依赖，远程操作保留会话归属，文字识别区分引擎与版面后处理。实时多模态、独立浏览器和游戏学习代理则提醒我们，能演示一条路径，还需明确部署条件、兼容性和复现证据。</p><p>共 10 项：今日重点 8 项，值得继续观察 2 项；其中 8 个不同的 project_trending 仓库。先预留至少四个 Trending 名额及两个观察名额，再填其余内容；组织／发布方各不超过两项，无数量短缺。两份当前 Daily 各取前十，合并为 20 个不同仓库，再按七日历史和技术资料筛选。</p><p>本次候选中没有核验出主窗口内且未与七日历史重复的可用公告。八个 Trending 项目均为当前关注补充；MiniCPM-o 的 12 月 29 日开源和 Rust 的 12 月 24 日发布另保留原始日期，不包装成今日新发布。游戏代理的 HN 提交在窗口之后，时间只是发现信号。作者基准及项目宣称不作为独立验证。</p></section>
+<section id="main"><h2>今日重点 · 8 项</h2>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现补充</p><h3>01 · llmfit：先估算内存与速度，再用本机基准校准选型</h3>
+<p><strong>简介：</strong>AlexsJones/llmfit 是跨 Windows、macOS、Linux 的本地大模型选型工具。它读取 CPU、内存、GPU 与显存，按用途推荐模型和量化格式；终端界面供人浏览，JSON 与 HTTP 接口供脚本读取。</p>
+<p><strong>技术特点：</strong>工具逐级尝试 Q8_0 至 Q2_K 等压缩精度，并结合上下文长度估算能否装下。速度按硬件带宽等输入推算，结果区分公式估计、本机实测和同硬件社区实测；llmfit info 可查看假设，bench 可测实际生成速度。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：准备在现有工作站部署编码模型时，可先筛掉内存不合适的组合，再只下载少数候选实测，减少逐个下载大型权重后才发现无法运行的工作。</p>
+<p><strong>限制与来源：</strong>排序包含质量评分与启发式规则，不能代替自己的任务评测。集群模式只规划整块 GPU，不会启动或调度服务，也不支持一块 GPU 放两个模型；机制据当前 README 与估算文档，未实测。</p>
+<p class="meta">来源：<a href="https://github.com/AlexsJones/llmfit#usage">README：用途、命令与集群边界</a> · <a href="https://github.com/AlexsJones/llmfit/blob/main/docs/how-it-works.md">估算输入与置信度</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现补充</p><h3>02 · OSV-Scanner：从依赖清单定位已知漏洞，再评估修复路径</h3>
+<p><strong>简介：</strong>google/osv-scanner 是面向开发与安全团队的依赖漏洞检查器，以 OSV-Scalibr 提取软件信息，再匹配 OSV 已知漏洞数据库。它可递归扫描源码目录中的包文件，也能按容器镜像层检查系统包及语言依赖。</p>
+<p><strong>技术特点：</strong>OSV 格式把受影响版本保存为机器可读范围，扫描器据包名、版本与生态匹配；可选调用分析进一步判断项目是否使用有漏洞的函数。实验性 fix 按依赖深度、严重度等条件建议升级，并区分修改锁文件、重新锁定和 Maven 覆盖等策略。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：维护多语言服务时，可先用统一报告收集受影响依赖，再按可达性和升级方案排队，减少人工逐份核对公告版本范围。此处检查软件依赖，区别于近日代理式应用渗透测试。</p>
+<p><strong>限制与来源：</strong>当前 README 针对 V2 beta，V1 用户须查旧文档。离线扫描需先下载数据库；在线模式会发送包信息，部分用途也访问 deps.dev。fix 可能触发包管理器脚本，只适合可信工程；支持范围与边界据 README，未运行验证。</p>
+<p class="meta">来源：<a href="https://github.com/google/osv-scanner#key-features">README：扫描、修复与数据流</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现补充</p><h3>03 · Motty：让远程文件、隧道与终端会话对应起来</h3>
+<p><strong>简介：</strong>t8y2/motty 是远程主机管理用的桌面 SSH 客户端，把终端、SFTP 文件传输、端口转发、VNC／RDP 远程桌面和 AI 助手放在同一窗口。提供三大桌面平台安装包，也有适合 NAS 或无桌面服务器的 Docker 浏览器版。</p>
+<p><strong>技术特点：</strong>原生界面由 Go 与 Viva 绘制。文件替换先暂存并核对续传前缀，完整同步后才原子重命名；隧道归属具体 SSH 标签页，随标签关闭而停止。助手可读取可见终端，Agent 模式经审批执行命令，外部工具可通过默认关闭的 MCP 接口接入。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：远程排查服务时，可在同一会话看日志、传配置并临时转发管理端口，减少多个应用之间核对主机与连接的操作；它侧重远程运维工作台，区别于近日终端模拟器的字形渲染。</p>
+<p><strong>限制与来源：</strong>审批门不是沙箱。便携版或缺少系统密钥存储时，保险库密钥与数据同目录，能复制目录者可读取；内置编辑器仅支持最高 1 MiB 的 UTF-8 文件。以上据当前 README 的文件、安全与架构章节，未审计实现。</p>
+<p class="meta">来源：<a href="https://github.com/t8y2/motty#files">README：文件工作流</a> · <a href="https://github.com/t8y2/motty#security">安全边界与架构</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 窗口外近期发布：README 标注 2026-12-29 开源</p><h3>04 · MiniCPM-o 5.5：实时视听与工具调用交错，部署预算要分开看</h3>
+<p><strong>简介：</strong>OpenBMB/MiniCPM-o 当前主推 MiniCPM-o 5.5，面向实时语音、视频助手开发者。全双工指系统说话时仍持续接收用户音视频；35B-A3B 混合专家模型每步只激活部分专家，可经 API 或自行部署接入。</p>
+<p><strong>技术特点：</strong>OmniAgent-Flow 以时分复用把视频、音频、语音输出、推理和工具调用交错在同一时间线上。部署指南的本地路径分为 llama-omni-server 引擎、gateway／worker 调度与网页前端，需配齐语言、视觉、音频、语音合成和波形生成权重。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：视频指导助手执行长任务时，可继续听取用户纠正，再更新后台任务，减少等完整回答结束后重新交代需求的交互。这里关注实时多模态交互，区别于近日 VoxCPM 的单向语音生成。</p>
+<p><strong>限制与来源：</strong>模型尚不能独立端到端操作电脑，需后台模型或代理。指南测试 M5 32 GB，要求该配置关闭工具调用以免语音卡顿；不能把 README 的设备优化数字当作所有模式均实时。能力据维护方 README，部署条件据其链接指南，未独立复测。</p>
+<p class="meta">来源：<a href="https://github.com/OpenBMB/MiniCPM-o#minicpm-o-55">当前 README：机制与 CUA 限制</a> · <a href="https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md">部署指南：三层服务与 32 GB 取舍</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 中文语种前十 · project_trending · 项目发现补充</p><h3>05 · Umi-OCR：把离线识别结果按版面整理，再交付可搜索文档</h3>
+<p><strong>简介：</strong>hiroi-sora/Umi-OCR 是免费开源的离线文字识别桌面软件，当前面向 Windows 7 x64 与 Linux x64。用户可截图、批量导入图片或读取 PDF 扫描件，输出文字、JSONL、Markdown、CSV 或双层可搜索 PDF，也可经命令行和 HTTP 调用。</p>
+<p><strong>技术特点：</strong>Python 与 QML 界面通过插件接入 PaddleOCR-json、RapidOCR-json 等离线引擎；识别后再做多栏自然段排序、竖排处理或保留代码缩进。批量任务可画忽略区域，排除页眉、页脚或固定水印，减少这些文字混入正文。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：整理一批带固定页眉的扫描资料时，先画忽略框再批量生成可搜索 PDF，可少做逐页删水印文字和重新排序的工作。本项关注桌面批处理及后处理，区别于近期 OCR 引擎部署和 MinerU 的完整结构解析。</p>
+<p><strong>限制与来源：</strong>忽略框只删除整块落入框内的文本，不按单字裁切；竖排仍需引擎支持。README 的表格转 Excel、离线翻译等仍在远期计划，CSV 输出不能等同表格结构还原。以上据当前 README，未测识别准确率。</p>
+<p class="meta">来源：<a href="https://github.com/hiroi-sora/Umi-OCR#文本后处理">README：文本后处理与忽略区域</a> · <a href="https://github.com/hiroi-sora/Umi-OCR#文档识别">文档与项目结构</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现补充</p><h3>06 · 工程技能集：先对齐领域词汇，再把需求拆成有依赖的任务</h3>
+<p><strong>简介：</strong>mattpocock/skills 为 Claude Code、Codex 等编码助手提供可单独采用的工程技能。它针对需求理解偏差、术语混乱、缺少测试反馈等常见问题，用访谈、领域建模、规格和任务拆分帮助开发者组织现有项目工作。</p>
+<p><strong>技术特点：</strong>setup 先记录议题系统、分诊标签与文档目录；grill-with-docs 在澄清需求时更新 GLOSSARY.md 术语表和 ADR 架构决策记录。to-spec 整理已有对话，to-tickets 再写出任务与阻塞关系；技能还区分仅由用户触发的流程与模型可自动采用的基础方法。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：给已有业务系统增加功能前，可先约定同一业务对象的名称，再把需求转成能追踪依赖的任务，减少模型用不同称呼误解同一概念。这里关注领域知识与需求衔接，区别于近日报告插件市场的分发检查。</p>
+<p><strong>限制与来源：</strong>插件自动更新，复制到项目的可编辑文件则要手动维护；两种方式同时安装会重复出现技能。作者明确架构扫描只给改进候选，不会自动理顺老系统；工作流效果属于作者经验，未获本期独立评测。</p>
+<p class="meta">来源：<a href="https://github.com/mattpocock/skills#why-these-skills-exist">README：安装与动机</a> · <a href="https://github.com/mattpocock/skills#reference">技能触发与任务分工</a></p></article>
+<article data-kind="official"><p class="meta">窗口外近期官方发布 · 2026-12-24 · 补充编译工具链信息，不是今日发布</p><h3>07 · Rust 1.101：按函数选择优化倾向，并可清理构建路径</h3>
+<p><strong>事件简介：</strong>Rust 团队在 12 月 24 日发布 1.101.0，本期补充其函数级优化与 Cargo 构建控制。Rust 开发者可为个别函数标记偏向体积、速度或少优化，而不必只用整个项目同一种取舍。</p>
+<p><strong>技术机制：</strong>稳定的 optimize(size)、optimize(speed)、optimize(none) 属性作用于已开启优化的构建；Cargo 新增 build.profile 和 install.profile 选择默认配置。另可在 release profile 设置 trim-paths=&quot;object&quot;，清理产物中的绝对路径，减少用户名和目录被带入构建输出。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：体积受限程序可只对热点函数偏向速度，低频路径仍偏向体积；发布团队可把路径清理加入配置，减少每次分发二进制前另做路径检查。这与近日解释器跑分展示、GPU 实验语言不同，关注稳定编译工具链的控制能力。</p>
+<p><strong>限制与来源：</strong>优化属性只是编译器提示，不保证某个函数一定更小或更快，在 opt-level=0 时无效。路径清理需显式启用，可能影响调试、剖析或覆盖率工具；以上据官方发布正文，未做二进制对照实验。</p>
+<p class="meta">来源：<a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/">官方发布：优化属性与 trim-paths</a></p></article>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · 项目发现补充</p><h3>08 · Maigret：枚举公开用户名时，把检查失败与真实命中分开</h3>
+<p><strong>简介：</strong>soxoj/maigret 是按用户名检查公开站点账户的命令行与 Python 工具，可输出 HTML、逐行 JSON、CSV 和关系图，也有网页界面。基础检查不需 API 密钥；默认检查流量排名靠前的五百站，而非完整站点库。</p>
+<p><strong>技术特点：</strong>工具用站点数据库匹配页面并抽取公开资料，可按类别或国家标签缩小范围。confidence 根据资料提取、页面标记或仅状态码等证据分级；脚本应读机器可读报告，并用 print-errors 区分被阻断与未找到，避免只分析终端文字。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：审查本人公开昵称的跨站暴露时，可先得到待核对的账户列表，再回到原页确认归属，减少逐站检索与整理链接的工作。证据分级便于优先复核薄弱结果，同名账户仍不能直接合并为同一人。</p>
+<p><strong>限制与来源：</strong>README 明确站点规则会随时间失效，需要维护。可选 AI 模式会把内部报告发往配置的兼容接口，需要密钥，不能当成本地离线处理；PDF 报告另需可选依赖。机制与边界据当前 README，未进行个人检索或验证命中率。</p>
+<p class="meta">来源：<a href="https://github.com/soxoj/maigret#main-features">README：默认范围与特性</a> · <a href="https://github.com/soxoj/maigret#scripts-and-ai-agents">程序使用与错误处理</a></p></article>
+</section><section id="watch"><h2>值得继续观察 · 2 项</h2>
+<article data-kind="project_trending"><p class="meta">当前 GitHub Trending Daily 全语言前十 · project_trending · Alpha 采用观察</p><h3>09 · Ladybird：独立浏览器引擎进入实际网站兼容性观察</h3>
+<p><strong>简介：</strong>LadybirdBrowser/ladybird 是使用独立引擎的通用网页浏览器，面向愿意测试新浏览器的用户与开发者。README 提供 Linux、macOS、Windows 的 Alpha 下载及源码构建入口，目标是运行现代网站。</p>
+<p><strong>技术特点：</strong>主界面、WebContent 渲染器以及网络、图片解码、合成和媒体辅助进程分开；不同站点文档放在各自沙箱渲染进程中，网络与图片解码也按站点隔离。LibWeb 负责网页渲染，LibJS 执行 JavaScript，复用多项来自 SerenityOS 的基础库。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：网站维护者可用它复查页面是否依赖特定浏览器行为，并从浏览器直接报告坏站。它关注完整浏览器的站点隔离与交互兼容，区别于近日 Blood Browser 的无界面自动化协议。</p>
+<p><strong>限制与来源：</strong>作者明确仍是 Alpha，有些网站不能工作，也会崩溃；崩溃报告由用户查看后决定是否发送。多进程和沙箱是架构说明，不代表本期已验证安全效果，依据当前 README，未安装测试。</p>
+<p><strong>后续观察：</strong>需看常用登录、音视频与复杂应用的公开回归结果、崩溃率及独立安全审查，再评估日常使用范围；当前功能说明不足以确认能承担主浏览器工作。</p>
+<p class="meta">来源：<a href="https://github.com/LadybirdBrowser/ladybird#features">README：Alpha、进程设计与运行平台</a></p></article>
+<article data-kind="project"><p class="meta">当前 HN 发现补充 · 提交 2027-01-02 02:14:05 UTC，晚于主窗口 · 单机研究原型</p><h3>10 · Zafarayla：把人类接管后的实际动作作为在线学习标签</h3>
+<p><strong>简介：</strong>VeritySH/zafarayla 是在 Linux 上学习单人离线《尼尔：自动人形》的反射代理原型。人可以随时接管移动，机器保留部分动作通道；它研究人机共享控制和在线自模仿，不是调用大语言模型的游戏助手。</p>
+<p><strong>技术特点：</strong>Vulkan 捕获层把画面以映射缓冲区交给四帧卷积网络，输出十四类意图及危险、价值预测。独立输入进程仲裁人与机器动作，并把实际执行的标签反馈训练；每轮玩九十秒，筛选回报较好的片段，给人类纠正较高权重，再训练、验证和保存。</p>
+<p><strong>适用场景与价值：</strong>编辑判断：研究交互式模仿学习时，可记录纠正后真正执行的动作，减少只保存模型提议、却误当监督标签的问题。它有持续训练与接管反馈，区别于近日 NES 小网络的固定推理演示。</p>
+<p><strong>限制与来源：</strong>当前要求 Linux、NVIDIA CUDA、可加载 uinput 模块及管理权限；不含检查点和回放数据，后台训练器已停用，训练在轮次之间发生。关面板不会停代理，中途急停丢本轮回放；以上均据 README，未运行。</p>
+<p><strong>后续观察：</strong>需公开固定存档下多轮奖励曲线、未见场景测试与人类教学量，再看独立复现能否稳定进步；单机演示尚不能说明泛化能力或学习效率。</p>
+<p class="meta">来源：<a href="https://github.com/VeritySH/zafarayla#learning-loop">README：仲裁、学习循环与限制</a></p></article>
+</section><footer><p>七日去重：已读取 2026-12-26 至 2027-01-01 七份现存日报，按去片段、跟踪参数及尾斜线后的主 URL、GitHub owner/repository 和底层主题比较。排除已报 Firecrawl、LangBot、Bili23；CowAgent、Kirara 与近期个人助手或聊天适配、Shannon 和 fscan 与近期自动安全测试、ruoyi-vue-pro 与近日 Java 企业低代码主题接近，未重复占位。项目汇编、资讯目录及缺少机制展开的候选不优先采用。入选邻近主题的具体差异已在条目中说明，无同一仓库或主 URL 重复；未凭榜单刷新声称发生新发布。</p><p>来源与失败：采集器发现 105 个候选，JSON 保留 50 项，来源组失败列表为空。16 次 orz_fetch 请求被环境以“interactive approval is unavailable in exec mode”取消，未返回正文，属于 MCP 通道不可用，不表示源站下线。随后通过工作流提供的 .github/bin/curl 内置重试封装核读两榜及原文、README 和文档，未使用自定义缓存或原始 GitHub 内容地址。Steam 调查报道页在内置重试后仍为 HTTP 403，Hello 算法的运行代码补充页仍为 HTTP 429，均跳过且不再重试；算法根 README 可读，但未据此填充薄弱条目。</p><p>九个入选仓库均核读当前 README 的定位、机制、用法与相关限制，llmfit 另读估算文档，MiniCPM-o 另读其链接的本地部署指南。原始页面、正文摘录、URL 对照和筛选记录保存在 work/tech-trends-2027-01-02/。本期未安装运行项目、审计源码或独立复测；推断均标注“编辑判断”，两项观察均列出后续证据。原始预览和候选 JSON 仅供采集取证，未作为最终报告发布。</p><p>日报、轻量入口与首页索引留在工作树供后续工作流提交；未暂存、提交、推送或执行线上发布。</p></footer></main></body></html>
